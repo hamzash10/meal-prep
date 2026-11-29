@@ -661,6 +661,20 @@ button,a,label{-webkit-tap-highlight-color:transparent}
   #grid:not(.filtered) > .card:nth-child(4)::after{content:"";position:absolute;z-index:3;pointer-events:none;opacity:.9;top:-26px;left:50%;width:min(150px,92%);height:22px;
     transform:translateX(-50%);background:url(chalk/o-B8.webp) center/contain no-repeat}
 }
+
+/* ---------- every card and every box of writing has its own slate: a patch of board wiped clean to write on, so the
+   busy board behind (which stays still while the page scrolls) never runs under the text. The slate tiles without
+   seams, and the cards each show a different part of it. */
+html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2F}
+.grid > .card{background:var(--slate);border-radius:12px}
+.grid > .card:nth-child(7n+2){background-position:-131px -233px}
+.grid > .card:nth-child(7n+3){background-position:-247px -71px}
+.grid > .card:nth-child(7n+4){background-position:-59px -389px}
+.grid > .card:nth-child(7n+5){background-position:-199px -463px}
+.grid > .card:nth-child(7n+6){background-position:-311px -157px}
+.grid > .card:nth-child(7n+7){background-position:-83px -301px}
+.controls,.empty,.foodi,.nutri{background:var(--slate);border-radius:20px}
+.stat,.tip,.pair,.schip,.pn a,.trow,.steps4 li,.rules li,.key > div,.dials div,.checks,.tblwrap,.meal,.week div{background:var(--slate);border-image-outset:4px}
 </style>
 </head>
 <body>

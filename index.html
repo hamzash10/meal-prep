@@ -751,10 +751,11 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
 
 /* ---------- any number of meals; hide what is ticked ---------- */
 .mcount{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
-.mcount input{width:64px;height:38px;font:400 22px/1 var(--font-display);text-align:center;padding:0 4px;border:1.5px solid var(--chalk-2,var(--line));border-radius:11px;background:transparent;color:var(--ink);-moz-appearance:textfield}
+.mcount input{width:96px;height:48px;font:400 28px/1 var(--font-display);text-align:center;padding:0 4px;border:1.5px solid var(--chalk-2,var(--line));border-radius:13px;background:transparent;color:var(--ink);-moz-appearance:textfield}
 .mcount input::-webkit-outer-spin-button,.mcount input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .mcount input:focus{outline:none;border-color:var(--accent)}
-.mcount input.on{border-color:var(--gold,var(--accent));color:var(--gold,var(--accent))}
+.mcount .wstep{gap:8px}
+.mcount .wstep button{width:48px;height:48px;font-size:26px;border-radius:13px}
 .ckbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
 .ckbar .wtog{font-size:14px}
 .ckbar .linkbtn[hidden],.ckdone[hidden]{display:none}
@@ -1510,8 +1511,7 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
     $('s-kc').innerHTML = '<b>' + e.m[0] + '</b><span>' + kcalWord(e.m[0]) + ' لكل وجبة</span>';
     $('s-pr').innerHTML = '<b>' + e.m[1] + '<small>غ</small></b><span>بروتين لكل وجبة</span>';
     $('s-nutri').innerHTML = nutriHtml(e.m, optTag(e), 'هذه الدفعة: ' + kc.toLocaleString('en') + ' ' + kcalWord(kc) + ' و' + (e.m[1] * n) + ' غ بروتين، موزّعة على ' + mealsTxt(n) + '.');
-    Array.prototype.forEach.call(document.querySelectorAll('#s-meals .meal'), function (b) { b.setAttribute('aria-pressed', String(+b.dataset.n === n)); });
-    var ni = $('s-n'); if (ni) { if (document.activeElement !== ni) ni.value = n; ni.classList.toggle('on', n > 7); }
+    var ni = $('s-n'); if (ni && document.activeElement !== ni) ni.value = n;
     Array.prototype.forEach.call(document.querySelectorAll('#sheet [data-goal]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.goal === e.o.goal)); });
     if ((el = $('s-mchips'))) el.innerHTML = mchips(r, e);
     if ((el = $('s-goalnote'))) el.textContent = goalWhat(e);
@@ -1545,8 +1545,8 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
       '<div class="stat"><b>' + r.active + '<small>' + pl(r.active, 'دقيقة', 'دقائق') + '</small></b><span>وقت العمل</span></div><div class="stat"><b>' + r.total + '<small>' + pl(r.total, 'دقيقة', 'دقائق') + '</small></b><span>الوقت الكلي</span></div>' +
       '<div class="stat" id="s-kc"></div><div class="stat" id="s-pr"></div>' + (dt ? '<div class="stat done"><b>' + dt + '°</b><span>دليل النضج: حرارة الداخل التي ترفعه عندها عن النار</span></div>' : '') + '</div>' +
       foodi +
-      '<section class="scaler"><h3>كم وجبة؟</h3><div class="meals" id="s-meals" role="group" aria-label="عدد الوجبات">' + [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<button type="button" class="meal" data-n="' + n + '" aria-pressed="false" aria-label="' + mealsTxt(n) + '">' + n + '</button>'; }).join('') + '</div>' +
-      '<div class="mcount"><span>أو اكتب أي عدد</span><span class="wstep"><button type="button" data-mstep="-1" aria-label="وجبة أقل">−</button><input id="s-n" type="number" min="1" step="1" inputmode="numeric" aria-label="عدد الوجبات"><button type="button" data-mstep="1" aria-label="وجبة أكثر">+</button></span></div><p class="tip" id="s-tip"></p></section>' + goalSec(r) + swapSec(r) +
+      '<section class="scaler"><h3>كم وجبة؟</h3>' +
+      '<div class="mcount"><span class="wstep"><button type="button" data-mstep="-1" aria-label="وجبة أقل">−</button><input id="s-n" type="number" min="1" step="1" inputmode="numeric" aria-label="عدد الوجبات"><button type="button" data-mstep="1" aria-label="وجبة أكثر">+</button></span></div><p class="tip" id="s-tip"></p></section>' + goalSec(r) + swapSec(r) +
       '<div class="cols"><section class="sec"><div class="hd"><h3 id="s-for">المكوّنات</h3><button class="btn" type="button" id="s-copy">انسخ القائمة</button></div>' + chkBar() + '<div id="s-ings" class="ckl"></div></section>' +
       '<section class="sec"><div class="hd"><h3>طريقة التحضير</h3></div><div id="s-adj"></div>' + stepsHtml(r.steps, 'st-') + '</section></div>' +
       (r.foodi.nocook ? '' : '<section class="sec"><div class="hd"><h3>ميزان التقسيم</h3><span class="hdn" id="s-pzn"></span></div><div id="s-pz"></div></section>') +
@@ -1919,7 +1919,7 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
         route(); return;
       }
     }
-    var t = e.target.closest('[data-ckclr],[data-mstep],[data-wk],[data-goal],#s-week,#s-share,[data-cat],[data-chip],[data-level],[data-fav],[data-n],[data-scat],[data-star],[data-unrate],[data-tsort],#clear,#s-close,#s-copy,#fbtn');
+    var t = e.target.closest('[data-ckclr],[data-mstep],[data-wk],[data-goal],#s-week,#s-share,[data-cat],[data-chip],[data-level],[data-fav],[data-scat],[data-star],[data-unrate],[data-tsort],#clear,#s-close,#s-copy,#fbtn');
     if (!t) { if (e.target === $('sheet')) back(); return; }
     if (t.dataset.ckclr) clearChecks(t);
     else if (t.dataset.mstep) { if (!byId[openId]) return; S.meals = Math.max(1, S.meals + (+t.dataset.mstep)); persist(); renderScaled(byId[openId]); }
@@ -1931,7 +1931,6 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
     else if (t.dataset.chip) { S[t.dataset.chip] = !S[t.dataset.chip]; sync(); renderGrid(); }
     else if (t.dataset.level) { var l = t.dataset.level; if (S.levels[l]) delete S.levels[l]; else S.levels[l] = 1; sync(); renderGrid(); }
     else if (t.dataset.fav) { e.preventDefault(); toggleFav(t.dataset.fav); }
-    else if (t.dataset.n) { S.meals = +t.dataset.n; persist(); renderScaled(byId[openId]); }
     else if (t.dataset.scat) { S.scat = t.dataset.scat; renderSauceGrid(); }
     else if (t.dataset.star) { var k = openKey(); if (!k) return; var was = !!rated(k); saveRating(k, { s: +t.dataset.star }); paintRatings(); toast(was ? 'حُفظ تقييمك' : isSauceKey(k) ? 'أُضيف إلى «جرّبتها»' : 'أُضيفت إلى «جرّبتها»'); }
     else if (t.dataset.unrate) { var uk = t.dataset.unrate; if (!isKey(uk)) return; saveRating(uk, { s: 0 }); paintRatings(); toast(isSauceKey(uk) ? 'أُزيل من «جرّبتها»' : 'أُزيلت من «جرّبتها»'); }

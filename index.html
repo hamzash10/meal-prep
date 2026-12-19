@@ -761,6 +761,30 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
 .ckbar .linkbtn[hidden],.ckdone[hidden]{display:none}
 .ckdone{margin:6px 0 10px;color:var(--ink-2);font-size:14px}
 .hidechk .ckl li.done,.hidechk .ckl .grp.alldone{display:none}
+.mixl{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:4px}
+.mixl li{font-size:14.5px;line-height:1.55}
+.mixl li::before{content:"•";margin-inline-end:7px;color:var(--accent)}
+.steps .mixl li{counter-increment:none;border-bottom:0}
+.fdtog{font-size:13px;white-space:nowrap}
+.lunch{margin-top:12px}
+.pcol{display:grid;gap:26px;align-content:start}
+.opts{display:grid;gap:18px;margin-top:26px;padding:20px 16px 18px;border:1.5px solid transparent;border-image:url(chalk/o-E1.webp) 112 / 27px / 5px stretch;border-radius:20px;background:var(--slate)}
+.opts .lbl{margin:0 0 9px}
+.opts .mcount{display:block}
+.opts .mcount .wstep{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;width:100%}
+.opts .mcount .wstep button,.opts .mcount input{width:100%;height:50px;border:1.5px solid transparent;border-image:url(chalk/box2.svg) 20 / 20px / 2px stretch;border-radius:13px;background:transparent}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.seg .tab{padding:11px 4px;text-align:center}
+.swl{display:grid}
+.swr{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px dashed rgba(237,234,226,.2);font-size:15.5px;font-weight:600;cursor:pointer}
+.swr:last-child{border-bottom:0;padding-bottom:2px}
+.macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.mac{display:grid;justify-items:center;gap:3px;padding:10px 2px 9px;border:1.5px solid transparent;border-image:url(chalk/box2.svg) 20 / 20px / 2px stretch;border-radius:13px;min-width:0;text-align:center}
+.mac b{display:flex;align-items:baseline;gap:3px;font:400 23px/1.25 var(--font-display);letter-spacing:.01em}
+.mac b small{font-size:14px}
+.mac b i{font:700 13px/1 system-ui,sans-serif;color:var(--gold,var(--accent))}
+.mac span{font-size:12px;color:var(--ink-2);white-space:nowrap}
+#s-ckn{color:var(--gold,var(--accent));font-weight:700}
 </style>
 </head>
 <body>
@@ -1083,8 +1107,8 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
 
   // ---------- saved state (one browser only; the page works without it)
   var S = { cat: 'all', foodi: false, freeze: false, cold: false, quick: false, fav: false, untried: false, levels: {}, q: '', qw: [], sort: 'book', meals: 3, favs: {}, scat: 'all', tsort: 'stars', view: 'recipes' };
-  try { var saved = JSON.parse(localStorage.getItem('prepbook.ar.v1') || '{}'); if (saved.meals >= 1) S.meals = Math.round(saved.meals); S.hideChk = !!saved.hideChk; (saved.favs || []).forEach(function (id) { if (byId[id]) S.favs[id] = 1; }); } catch (e) {}
-  function persist() { try { localStorage.setItem('prepbook.ar.v1', JSON.stringify({ meals: S.meals, favs: Object.keys(S.favs), hideChk: !!S.hideChk })); } catch (e) {} }
+  try { var saved = JSON.parse(localStorage.getItem('prepbook.ar.v1') || '{}'); if (saved.meals >= 1) S.meals = Math.round(saved.meals); S.hideChk = !!saved.hideChk; S.useFoodi = !!saved.useFoodi; S.sp = {}; for (var spk in saved.sp || {}) if (saved.sp[spk] >= 1 && saved.sp[spk] <= 4) S.sp[spk] = Math.round(saved.sp[spk]); (saved.favs || []).forEach(function (id) { if (byId[id]) S.favs[id] = 1; }); } catch (e) {}
+  function persist() { try { localStorage.setItem('prepbook.ar.v1', JSON.stringify({ meals: S.meals, favs: Object.keys(S.favs), hideChk: !!S.hideChk, useFoodi: !!S.useFoodi, sp: S.sp })); } catch (e) {} }
   // ticks on recipe and sauce ingredients, kept until cleared, so a half-done shopping trip survives closing the app
   var ICK = 'prepbook.ar.ick', IC = {};
   try { IC = JSON.parse(localStorage.getItem(ICK) || '{}') || {}; } catch (e) { IC = {}; }
@@ -1133,8 +1157,8 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
       '<text x="24" y="29.6" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="12.5" fill="var(--ink)">' + level + '</text></svg>';
   }
   function foodiBadge(r) {
-    if (r.foodi.mode === 'full') return '<span class="badge">' + ICON.foodi + 'Foodi</span>';
-    if (r.foodi.mode === 'part') return '<span class="badge part">' + ICON.foodi + 'Foodi + موقد</span>';
+    if (S.useFoodi && r.foodi.mode === 'full') return '<span class="badge">' + ICON.foodi + 'Foodi</span>';
+    if (S.useFoodi && r.foodi.mode === 'part') return '<span class="badge part">' + ICON.foodi + 'Foodi + موقد</span>';
     if (r.foodi.nocook) return '<span class="badge plain">بلا طبخ</span>';
     return '';
   }
@@ -1228,7 +1252,7 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
   }
   function renderControls() {
     $('tabs').innerHTML = CATS.map(function (c) { var n = c[0] === 'all' ? R.length : R.filter(function (r) { return r.cat === c[0]; }).length; return '<button type="button" class="tab" data-cat="' + c[0] + '" aria-pressed="' + (S.cat === c[0]) + '">' + c[1] + '<small>' + n + '</small></button>'; }).join('');
-    var chips = [['foodi', ICON.foodi + 'Ninja Foodi'], ['freeze', ICON.snow + 'تصلح للتجميد'], ['cold', 'بلا ميكروويف'], ['quick', '30 دقيقة أو أقل'], ['fav', 'المحفوظة'], ['untried', 'لم أجرّبها بعد']];
+    var chips = (S.useFoodi ? [['foodi', ICON.foodi + 'Ninja Foodi']] : []).concat([['freeze', ICON.snow + 'تصلح للتجميد'], ['cold', 'بلا ميكروويف'], ['quick', '30 دقيقة أو أقل'], ['fav', 'المحفوظة'], ['untried', 'لم أجرّبها بعد']]);
     $('chips').innerHTML = chips.map(function (c) { return '<button type="button" class="chip" data-chip="' + c[0] + '" aria-pressed="' + (!!S[c[0]]) + '">' + c[1] + '</button>'; }).join('');
     $('levels').innerHTML = [1, 2, 3, 4, 5].map(function (l) { return '<button type="button" class="level" data-level="' + l + '" aria-pressed="' + (!!S.levels[l]) + '" aria-label="الصعوبة ' + l + ' من 5، ' + LEVEL[l] + '">' + dial(l, 40) + '<span>' + LEVEL[l] + '</span></button>'; }).join('');
   }
@@ -1443,12 +1467,16 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
   function spic(s) { return 'img/sauce-' + (s.pic || s.id) + '.webp'; }   // a sauce without a picture of its own borrows one
   var SGROUPS = []; SAU.forEach(function (s) { if (SGROUPS.indexOf(s.group) < 0) SGROUPS.push(s.group); });
   var HEAT = ['غير حار', 'خفيف الحرارة', 'حار', 'حار جدًا'];
+  // one meal's sauce is N tablespoons (he picks 1 to 4 on the sauce page, s.tb by default); a batch in data.js makes s.ml millilitres
+  function tbOf(s) { return S.sp[s.id] || s.tb || 2; }
+  function sq(s) { return tbOf(s) * 15 / s.ml; }
+  function sm(s) { var f = s.makes * sq(s); return s.m.map(function (v) { return Math.round(v * f); }); }
   function scard(s) {
     var n = s._recipes.length;
     return '<article class="card scard"><a class="hit" href="#sauce-' + s.id + '" aria-label="' + esc(s.name) + '"></a>' +
       '<div class="pic"><img src="' + spic(s) + '" alt="" width="960" height="720" loading="lazy">' + (s.heat ? '<span class="badge heat">' + HEAT[s.heat] + '</span>' : '') + rbadgeK(SK + s.id) + '</div>' +
       '<div class="body"><span class="cat">' + esc(s.group) + '</span><h3>' + esc(s.name) + '</h3>' +
-      '<div class="nums"><b>' + s.m[0] + '</b> ' + kcalWord(s.m[0]) + ' للحصة · تبقى ' + daysTxt(s.fridge) + '</div>' +
+      '<div class="nums"><b>' + sm(s)[0] + '</b> ' + kcalWord(sm(s)[0]) + ' للوجبة · تبقى ' + daysTxt(s.fridge) + '</div>' +
       (n ? '<div class="line">مقترح مع ' + recipesTxt(n) + '</div>' : '') + '</div></article>';
   }
   function renderSauceGrid() {
@@ -1456,13 +1484,12 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
     Array.prototype.forEach.call(document.querySelectorAll('#stabs .tab'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.scat === S.scat)); });
   }
   function renderSauces() {
-    var col = function (k) { return SAU.map(function (s) { return k === 'kc' ? s.m[0] : s[k]; }); };
+    var col = function (k) { return SAU.map(function (s) { return k === 'kc' ? sm(s)[0] : s[k]; }); };
     var lo = function (a) { return Math.min.apply(0, a); }, hi = function (a) { return Math.max.apply(0, a); };
-    var k = col('kc'), mk = col('makes'), fr = col('fridge');
+    var k = col('kc'), fr = col('fridge');
     $('sauce-count').textContent = SAU.length >= 11 ? SAU.length + ' صوصًا' : SAU.length + ' ' + pl(SAU.length, 'صوص', 'صوصات');
     $('sfacts').innerHTML = '<li><b>' + SAU.length + '</b><span>' + (SAU.length >= 11 ? 'صوصًا مشهورًا' : pl(SAU.length, 'صوص مشهور', 'صوصات مشهورة')) + ' بنسخة بيتية</span></li>' +
-      '<li><b>' + lo(k) + '–' + hi(k) + '</b><span>' + kcalWord(hi(k)) + ' للحصة</span></li>' +
-      '<li><b>' + lo(mk) + '–' + hi(mk) + '</b><span>' + pl(hi(mk), 'حصة', 'حصص') + ' في كل عبوة</span></li>' +
+      '<li><b>' + lo(k) + '–' + hi(k) + '</b><span>' + kcalWord(hi(k)) + ' للوجبة</span></li>' +
       '<li><b>' + lo(fr) + '–' + hi(fr) + '</b><span>' + pl(hi(fr), 'يومًا', 'أيام') + ' في الثلاجة</span></li>';
     $('stabs').innerHTML = [['all', 'الكل']].concat(SGROUPS.map(function (g) { return [g, g]; })).map(function (c) {
       var n = c[0] === 'all' ? SAU.length : SAU.filter(function (s) { return s.group === c[0]; }).length;
@@ -1503,25 +1530,72 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
   }
   function renderScaled(r) {
     var n = S.meals, e = eff(r), kc = e.m[0] * n, el;
-    $('s-ings').innerHTML = ingHtml(e.groups, n, 'r:' + r.id + '|'); syncDone($('s-ings'));
+    $('s-ings').innerHTML = mergedHtml(r, e, n); syncDone($('s-ings'));
+    if ((el = $('s-prep'))) el.innerHTML = dynSteps(r, r.prep, 'pp-', e, n);
+    $('s-steps').innerHTML = fdOn(r) ? dynSteps(r, r.fsteps || legacyF(r), 'fs-', e, n) : dynSteps(r, r.steps, 'st-', e, n);
     $('s-for').textContent = 'مكوّنات ' + mealsTxt(n);
-    $('s-tip').innerHTML = storeTip(r, n) + (n >= 5 && !r.foodi.nocook ? '<span class="more">الأوقات والمقالي والصواني في الطريقة مكتوبة لدفعة من 3 إلى 4 وجبات. لـ' + mealsTxt(n) + ': حمّر اللحم على دفعات وامسح المقلاة بينها إن اسودّ قاعها، ووزّع ما يدخل الفرن على صينيتين وما زاد فجولة ثانية، واعتمد في تكثيف الصلصات على الوصف المكتوب لا على الدقائق.</span>' : '');
     // the Foodi's basket takes three to four meals at a time
-    if ((el = $('s-fbatch'))) { var fb = Math.ceil(n / 4); el.textContent = 'لـ' + mealsTxt(n) + ': ' + (fb === 1 ? 'دفعة واحدة في الـFoodi.' : (fb === 2 ? 'دفعتان' : fb + ' ' + pl(fb, 'دفعة', 'دفعات')) + ' في الـFoodi، فسلّته تتّسع لـ3 إلى 4 وجبات في المرة. اطبخ كل دفعة حتى تنضج وتتحمّص.'); }
-    $('s-kc').innerHTML = '<b>' + e.m[0] + '</b><span>' + kcalWord(e.m[0]) + ' لكل وجبة</span>';
-    $('s-pr').innerHTML = '<b>' + e.m[1] + '<small>غ</small></b><span>بروتين لكل وجبة</span>';
-    $('s-nutri').innerHTML = nutriHtml(e.m, optTag(e), 'هذه الدفعة: ' + kc.toLocaleString('en') + ' ' + kcalWord(kc) + ' و' + (e.m[1] * n) + ' غ بروتين، موزّعة على ' + mealsTxt(n) + '.');
     var ni = $('s-n'); if (ni && document.activeElement !== ni) ni.value = n;
     Array.prototype.forEach.call(document.querySelectorAll('#sheet [data-goal]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.goal === e.o.goal)); });
-    if ((el = $('s-mchips'))) el.innerHTML = mchips(r, e);
-    if ((el = $('s-goalnote'))) el.textContent = goalWhat(e);
-    if ((el = $('s-adj'))) el.innerHTML = adjHtml(e);
+    if ((el = $('s-macros'))) el.innerHTML = macHtml(r, e);
+    Array.prototype.forEach.call(document.querySelectorAll('#sheet [data-cook]'), function (b) { b.setAttribute('aria-pressed', String((b.dataset.cook === 'foodi') === fdOn(r))); });
+    if ((el = $('s-ckn'))) el.textContent = fdOn(r) ? 'Ninja Foodi' : '';
     Array.prototype.forEach.call(document.querySelectorAll('#sheet [data-sw]'), function (c) { c.checked = !!e.o.sw[c.dataset.sw]; });
     var sel = W.sel[r.id] || {};
     Array.prototype.forEach.call(document.querySelectorAll('#sheet [data-ssel]'), function (c) { c.checked = !!sel[c.dataset.ssel]; });
     if ((el = $('s-stotal'))) { var st = sauceTotal(r, e); el.hidden = !st; el.innerHTML = st; }
-    if ((el = $('s-pz'))) { el.innerHTML = pzHtml(r, n, e); $('s-pzn').textContent = n < 2 ? '' : n === 2 ? 'علبتان متساويتان' : n + ' علب متساوية'; }
+    if ((el = $('s-pz'))) { el.innerHTML = pzHtml(r, n, e); $('s-pzsec').hidden = n < 2; }
     if ((el = $('s-week'))) el.textContent = weekBtnTxt(r);
+  }
+  // one list for the whole recipe: an ingredient used in two parts of the dish is one line with the total
+  function mergedHtml(r, e, n) {
+    var order = [], by = {};
+    e.groups.forEach(function (g) { g[1].forEach(function (it) {
+      var u = it[2] === 'tbsp' || it[2] === 'pinch' ? 'tsp' : it[2], f = it[2] === 'tbsp' ? 3 : it[2] === 'pinch' ? 0.0625 : 1, k = it[0] + '|' + u;
+      if (!by[k]) { by[k] = [it[0], 0, u, it[3] || '', it[4] || '', 0]; order.push(k); }
+      else { if ((it[3] || '') !== by[k][3]) by[k][3] = ''; if ((it[4] || '') !== by[k][4]) by[k][4] = ''; }
+      by[k][1] += it[1] * f; by[k][5] += (it[5] || 0) * f;
+    }); });
+    return '<ul class="ings">' + order.map(function (k, i) { var it = by[k]; if (r.prep) it[3] = it[4] = ''; return ingLi(it, n, 'ing-' + i, 'r:' + r.id + '|m:' + k); }).join('') + '</ul>';
+  }
+  // steps follow the options: [[rq|with quinoa|without]] picks a text by a swap (tb, bt, rq, kb), the Foodi (fd) or a goal (cut, bulk);
+  // a step left empty is skipped. Amounts follow the meal count, the goal and the swaps: {{2}} lists group 2's spices with
+  // their amounts, {{0:lime}} is the amount of one ingredient of group 0, {{fb}} says in how many batches the Foodi takes it
+  // (four meals a batch; {{fb3}}: three).
+  var STC = {};
+  function fdOn(r) { return !!S.useFoodi && r.foodi.mode !== 'none' && !r.foodi.nocook; }
+  function legacyF(r) { var f = r.foodi; return ['Ninja Foodi · ' + f.fn + ' · ' + f.set + ' · ' + f.time + ': ' + f.how].concat(r.steps); }
+  function condTxt(s, e, r) {
+    return String(s).replace(/\[\[(\w+)\|([^\]|]*)(?:\|([^\]]*))?\]\]/g, function (x, k, on, off) {
+      var v = k === 'fd' ? fdOn(r) : GOALS[k] ? e.o.goal === k : !!e.o.sw[k];
+      return v ? on : (off || '');
+    }).replace(/\s+/g, ' ').trim();
+  }
+  function tokAmt(it, n) { return amount(it[1] + (it[5] || 0) / n, it[2], n).t; }
+  function isSpice(it) { return !ING[it[0]] && it[0] !== 'ماء' && (it[2] === 'tsp' || it[2] === 'pinch'); }
+  function bidi(t) { return String(t).split(/([A-Za-z][A-Za-z0-9 .\-]*[A-Za-z0-9]|[A-Za-z])/).map(function (x, i) { return i % 2 ? '<bdi>' + esc(x) + '</bdi>' : esc(x); }).join(''); }
+  function stepTxt(s, e, n) {
+    var out = '', list = '';
+    String(s).split(/(\{\{(?:\d+(?::[^}]+)?|fb\d?)\}\})/).forEach(function (p) {
+      var fbm = /^\{\{fb(\d?)\}\}$/.exec(p);
+      if (fbm) { var b = Math.ceil(n / (+fbm[1] || 4)); if (b > 1) out += ' على ' + (b === 2 ? 'دفعتين' : b + ' ' + pl(b, 'دفعة', 'دفعات')); return; }
+      var m = /^\{\{(\d+)(?::([^}]+))?\}\}$/.exec(p), g;
+      if (!m) { out += bidi(p); return; }
+      g = e.groups[+m[1]]; if (!g) return;
+      if (m[2]) { var kk = m[2].split('#'), it = g[1].filter(function (x) { return (x.k0 || x[0]) === kk[0]; })[(+kk[1] || 1) - 1]; if (it) out += '<b>' + tokAmt(it, n) + '</b>'; return; }   // {{0:ملح#2}}: the second salt of group 0
+      list += '<ul class="mixl">' + g[1].filter(isSpice).map(function (x) { return '<li><b>' + tokAmt(x, n) + '</b> ' + esc(ingName(x[0], false)) + '</li>'; }).join('') + '</ul>';
+    });
+    return out + list;
+  }
+  function dynSteps(r, list, pre, e, n) {
+    var out = '', c = 0;
+    (list || []).forEach(function (s, i) {
+      s = condTxt(s, e, r); if (!s) return;
+      if (e.o.sw.kb) s = s.replace(/الفاصولياء السوداء/g, 'الفاصولياء الحمراء');
+      var id = pre + i, k = r.id + '|' + id;
+      out += '<li><label for="' + id + '"><span>' + stepTxt(s, e, n) + '</span><input type="checkbox" id="' + id + '" data-stc="' + esc(k) + '"' + (STC[k] ? ' checked' : '') + ' aria-label="تمّت الخطوة ' + (++c) + '"></label></li>';
+    });
+    return '<ol class="steps">' + out + '</ol>';
   }
   function stepsHtml(steps, pre) {
     return '<ol class="steps">' + steps.map(function (s, i) { return '<li><label for="' + pre + i + '"><span>' + esc(s) + '</span><input type="checkbox" id="' + pre + i + '" aria-label="تمّت الخطوة ' + (i + 1) + '"></label></li>'; }).join('') + '</ol>';
@@ -1530,9 +1604,6 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
     var f = r.foodi, list = current(), idx = list.map(function (x) { return x.id; }).indexOf(r.id), order = idx >= 0 ? list : R, i = idx >= 0 ? idx : r._i;
     var prev = order[(i - 1 + order.length) % order.length], next = order[(i + 1) % order.length];
     var dt = doneTemp(r);
-    var foodi = f.mode === 'none'
-      ? '<div class="foodi none"><div class="hd">' + ICON.foodi + 'Ninja Foodi</div><p>' + (f.nocook ? 'لا طبخ في هذه الوصفة، فيبقى الـFoodi في الخزانة.' : 'ليست وصفة Foodi. تحتاج قدرًا أو مقلاة على الموقد.') + '</p></div>'
-      : '<div class="foodi"><div class="hd">' + ICON.foodi + 'Ninja Foodi<span class="pill">' + (f.mode === 'full' ? 'الوصفة كاملة' : 'الجزء الرئيسي') + '</span></div><div class="set"><bdi>' + esc(f.fn) + '</bdi> · <bdi>' + esc(f.set) + '</bdi> · <bdi>' + esc(f.time) + '</bdi></div><p>' + esc(f.how) + '</p>' + (f.also ? '<p class="also">يلزمك أيضًا: ' + esc(f.also) + '.</p>' : '') + '<p class="fb" id="s-fbatch"></p></div>';
     return '<div class="sbar"><button class="close" type="button" id="s-close" aria-label="رجوع إلى القائمة">' + ICON.back + '</button><b class="sbar-t">' + esc(r.name) + '</b>' +
       '<button class="sfav" type="button" id="s-share" aria-label="شارك الوصفة">' + ICON.share + '</button><button class="sfav" type="button" data-fav="' + r.id + '" aria-pressed="' + (S.favs[r.id] ? 'true' : 'false') + '" aria-label="احفظ الوصفة">' + ICON.heart + '</button></div>' +
       '<div class="s-top"><div class="s-pic"><img src="' + pic(r.id) + '" alt="صورة ' + esc(r.name) + '" width="960" height="720"><span class="tape">' + catOf(r) + '</span></div>' +
@@ -1543,18 +1614,15 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
       '<div class="s-body">' +
       '<div class="stats"><div class="stat diff">' + dial(r.level, 66) + '<div class="t"><b>' + r.level + ' من 5 · ' + LEVEL[r.level] + '</b><span>' + esc(r.why) + '</span></div></div>' +
       '<div class="stat"><b>' + r.active + '<small>' + pl(r.active, 'دقيقة', 'دقائق') + '</small></b><span>وقت العمل</span></div><div class="stat"><b>' + r.total + '<small>' + pl(r.total, 'دقيقة', 'دقائق') + '</small></b><span>الوقت الكلي</span></div>' +
-      '<div class="stat" id="s-kc"></div><div class="stat" id="s-pr"></div>' + (dt ? '<div class="stat done"><b>' + dt + '°</b><span>دليل النضج: حرارة الداخل التي ترفعه عندها عن النار</span></div>' : '') + '</div>' +
-      foodi +
-      '<section class="scaler"><h3>كم وجبة؟</h3>' +
-      '<div class="mcount"><span class="wstep"><button type="button" data-mstep="-1" aria-label="وجبة أقل">−</button><input id="s-n" type="number" min="1" step="1" inputmode="numeric" aria-label="عدد الوجبات"><button type="button" data-mstep="1" aria-label="وجبة أكثر">+</button></span></div><p class="tip" id="s-tip"></p></section>' + goalSec(r) + swapSec(r) +
+      (dt ? '<div class="stat done"><b>' + dt + '°</b><span>حرارة النضج من الداخل</span></div>' : '') + '</div>' +
+      optSec(r) +
       '<div class="cols"><section class="sec"><div class="hd"><h3 id="s-for">المكوّنات</h3><button class="btn" type="button" id="s-copy">انسخ القائمة</button></div>' + chkBar() + '<div id="s-ings" class="ckl"></div></section>' +
-      '<section class="sec"><div class="hd"><h3>طريقة التحضير</h3></div><div id="s-adj"></div>' + stepsHtml(r.steps, 'st-') + '</section></div>' +
-      (r.foodi.nocook ? '' : '<section class="sec"><div class="hd"><h3>ميزان التقسيم</h3><span class="hdn" id="s-pzn"></span></div><div id="s-pz"></div></section>') +
-      '<section class="sec"><div class="hd"><h3>التعبئة والتخزين</h3></div><div class="store"><div class="stat"><b>' + (r.fridge === 2 ? 'يومان' : daysTxt(r.fridge)) + '</b><span>في الثلاجة</span></div><div class="stat"><b>' + (r.freeze ? 'نعم' : 'لا') + '</b><span>في الفريزر</span></div><div class="stat"><b>' + SERVE[r.serve] + '</b><span>وقت الغداء</span></div></div>' +
-      '<p class="para">' + esc(r.reheat) + '</p><p class="para">' + esc(r.freezeNote) + '</p></section>' +
-      ((r.sauces || []).length ? '<section class="sec"><div class="hd"><h3>صوصات تليق بها</h3></div><div class="schips">' + r.sauces.map(function (id) { var s = bySauce[id]; return '<span class="sck"><input class="ck" type="checkbox" data-ssel="' + s.id + '" aria-label="احسب ' + esc(s.name) + ' مع الوجبة"><a class="schip" href="#sauce-' + s.id + '"><img src="' + spic(s) + '" alt="" width="52" height="39" loading="lazy"><span>' + esc(s.name) + '</span><small>' + s.m[0] + ' ' + kcalWord(s.m[0]) + '</small></a></span>'; }).join('') + '</div><p class="tip stotal" id="s-stotal" hidden></p><p class="snote">السعرات لحصة الصوص، أي ملعقتين كبيرتين، وهي غير محسوبة في قيم الوصفة. علّم المربّع بجانب الصوص الذي ستعصره، فتدخل سعراته في حساب وجبتك ويُضاف معها إلى خطة الأسبوع. اضغط على اسمه لترى طريقته.</p></section>' : '') +
-      '<section class="sec"><div class="hd"><h3>نصائح وبدائل</h3></div><ul class="tips">' + r.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>' +
-      '<section class="nutri" id="s-nutri" aria-label="القيم الغذائية لكل وجبة"></section>' +
+      '<div class="pcol">' + (r.prep ? '<section class="sec"><div class="hd"><h3>التحضير</h3></div><div id="s-prep"></div></section>' : '') +
+      '<section class="sec"><div class="hd"><h3>' + (r.prep ? 'الطبخ' : 'الطريقة') + '</h3><span class="hdn" id="s-ckn"></span></div>' +
+      '<div id="s-steps"></div>' +
+      (r.reheat ? '<p class="snote lunch"><b>وقت الغداء:</b> ' + esc(r.reheat) + '</p>' : '') + '</section></div></div>' +
+      (r.foodi.nocook ? '' : '<section class="sec" id="s-pzsec"><div class="hd"><h3>كم غرام بكل علبة؟</h3></div><div id="s-pz"></div></section>') +
+      ((r.sauces || []).length ? '<section class="sec"><div class="hd"><h3>صوصات تليق بها</h3></div><div class="schips">' + r.sauces.map(function (id) { var s = bySauce[id]; return '<span class="sck"><input class="ck" type="checkbox" data-ssel="' + s.id + '" aria-label="احسب ' + esc(s.name) + ' مع الوجبة"><a class="schip" href="#sauce-' + s.id + '"><img src="' + spic(s) + '" alt="" width="52" height="39" loading="lazy"><span>' + esc(s.name) + '</span><small>' + sm(s)[0] + ' ' + kcalWord(sm(s)[0]) + '</small></a></span>'; }).join('') + '</div><p class="tip stotal" id="s-stotal" hidden></p><p class="snote">علّم الصوص الذي ستأكله لتُحسب سعراته مع الوجبة.</p></section>' : '') +
       '<nav class="pn" aria-label="وصفات أخرى"><a href="#' + prev.id + '"><span>السابقة</span><b>' + esc(prev.name) + '</b></a><a href="#' + next.id + '"><span>التالية</span><b>' + esc(next.name) + '</b></a></nav>' +
       '</div><div class="weekbar"><button class="btn solid" type="button" id="s-week"></button></div>';
   }
@@ -1564,18 +1632,31 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
       '<div class="s-top"><div class="s-pic"><img src="' + spic(s) + '" alt="صورة ' + esc(s.name) + ' ومكوّناته" width="960" height="720"><span class="tape">' + esc(s.group) + '</span></div>' +
       '<div class="s-head"><h2 id="s-title">' + esc(s.name) + '</h2><p class="blurb">' + esc(s.blurb) + '</p>' + rateHtml(SK + s.id) + '</div></div>' +
       '<div class="s-body">' +
-      '<div class="stats sstats"><div class="stat"><b>' + s.m[0] + '</b><span>' + kcalWord(s.m[0]) + ' للحصة</span></div>' +
-      '<div class="stat"><b>' + s.makes + '</b><span>' + pl(s.makes, 'حصة', 'حصص') + ' في العبوة</span></div>' +
-      '<div class="stat"><b>' + s.fridge + '</b><span>' + pl(s.fridge, 'يومًا', 'أيام') + ' في الثلاجة</span></div>' +
+      '<div class="stats sstats"><div class="stat"><b>' + s.fridge + '</b><span>' + pl(s.fridge, 'يومًا', 'أيام') + ' في الثلاجة</span></div>' +
       '<div class="stat"><b>' + HEAT[s.heat || 0] + '</b><span>الحرارة</span></div></div>' +
-      '<div class="cols"><section class="sec"><div class="hd"><h3>المكوّنات</h3><span class="hdn">لعبوة واحدة</span></div>' + chkBar() + '<ul class="ings ckl">' + s.items.map(function (it, k) { return ingLi(it, 1, 'sing-' + k, 's:' + s.id + '|' + k + ':' + it[0]); }).join('') + '</ul></section>' +
-      '<section class="sec"><div class="hd"><h3>الطريقة</h3></div>' + stepsHtml(s.steps, 'sst-') + '</section></div>' +
-      '<section class="sec"><div class="hd"><h3>يليق مع</h3></div><p class="para">' + esc(s.goes) + '</p>' + (s.tip ? '<p class="stip">' + esc(s.tip) + '</p>' : '') + '</section>' +
+      '<section class="opts" aria-label="كمية الصوص">' +
+      '<div class="og"><p class="lbl">عدد الوجبات</p><div class="mcount"><span class="wstep"><button type="button" data-mstep="-1" aria-label="وجبة أقل">−</button><input id="s-n" type="number" min="1" step="1" inputmode="numeric" aria-label="عدد الوجبات"><button type="button" data-mstep="1" aria-label="وجبة أكثر">+</button></span></div></div>' +
+      '<div class="og"><p class="lbl">ملاعق كبيرة بالوجبة</p><div class="seg" role="group" aria-label="ملاعق كبيرة بالوجبة">' + [1, 2, 3, 4].map(function (t) { return '<button type="button" class="tab" data-stb="' + t + '" aria-pressed="false">' + t + '</button>'; }).join('') + '</div></div>' +
+      '<div class="og"><p class="lbl">لكل وجبة</p><div class="macros" id="s-macros"></div></div></section>' +
+      '<div class="cols"><section class="sec"><div class="hd"><h3 id="s-for">المكوّنات</h3></div>' + chkBar() + '<div id="s-ings" class="ckl"></div></section>' +
+      '<div class="pcol">' + (s.prep ? '<section class="sec"><div class="hd"><h3>التحضير</h3></div><div id="s-prep"></div></section>' : '') +
+      '<section class="sec"><div class="hd"><h3>الطريقة</h3></div><div id="s-steps"></div></section></div></div>' +
       (s._recipes.length ? '<section class="sec"><div class="hd"><h3>مقترح مع هذه الوصفات</h3><span class="hdn">' + recipesTxt(s._recipes.length) + '</span></div><div class="pairs">' + s._recipes.map(function (r) { return '<a class="pair" href="#' + r.id + '"><img src="' + pic(r.id) + '" alt="" width="960" height="720" loading="lazy"><span>' + esc(r.name) + '</span></a>'; }).join('') + '</div></section>' : '') +
-      '<section class="nutri" aria-label="القيم الغذائية للحصة"><h3>القيم الغذائية</h3><div class="per">للحصة، أي ملعقتين كبيرتين، تقديرية</div><div class="cal"><span>السعرات</span><b>' + s.m[0] + '</b></div>' +
-      '<div class="row"><span><b>البروتين</b></span><span>' + s.m[1] + ' غ</span></div><div class="row"><span><b>الكربوهيدرات</b></span><span>' + s.m[2] + ' غ</span></div><div class="row"><span><b>الدهون</b></span><span>' + s.m[3] + ' غ</span></div></section>' +
       '<nav class="pn" aria-label="صوصات أخرى"><a href="#sauce-' + prev.id + '"><span>السابق</span><b>' + esc(prev.name) + '</b></a><a href="#sauce-' + next.id + '"><span>التالي</span><b>' + esc(next.name) + '</b></a></nav>' +
       '</div>';
+  }
+  // the sauce for n meals: its items scaled to one meal's tablespoons, in the shape the recipe steps use (one group)
+  function sauceE(s) { var f = sq(s); return { groups: [['', s.items.map(function (it) { var c = it.slice(); c.k0 = it[0]; c[1] = it[1] * f; return c; })]], o: { goal: 'bal', sw: {} }, m: sm(s) }; }
+  function openSauceObj() { return openKind === 'sauce' ? bySauce[openId] || null : null; }
+  function renderSauceScaled(s) {
+    var n = S.meals, e = sauceE(s), rr = { id: SK + s.id, foodi: { mode: 'none' } }, el;
+    $('s-ings').innerHTML = '<ul class="ings">' + e.groups[0][1].map(function (it, k) { if (s.prep) it[3] = it[4] = '';   /* the prep says how to cut it */ return ingLi(it, n, 'sing-' + k, 's:' + s.id + '|' + k + ':' + it[0]); }).join('') + '</ul>'; syncDone($('s-ings'));
+    if ((el = $('s-prep'))) el.innerHTML = dynSteps(rr, s.prep, 'spp-', e, n);
+    $('s-steps').innerHTML = dynSteps(rr, s.steps, 'sst-', e, n);
+    $('s-for').textContent = 'مكوّنات ' + mealsTxt(n);
+    var ni = $('s-n'); if (ni && document.activeElement !== ni) ni.value = n;
+    Array.prototype.forEach.call(document.querySelectorAll('#sheet [data-stb]'), function (b) { b.setAttribute('aria-pressed', String(+b.dataset.stb === tbOf(s))); });
+    $('s-macros').innerHTML = macHtml({ m: e.m }, e);
   }
   function showSheet(kind, id, html, title) {
     flushNote();
@@ -1587,7 +1668,7 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
     var c = $('s-close'); if (c) c.focus({ preventScroll: true });
   }
   function openRecipe(id) { var r = byId[id]; if (!r) return; showSheet('recipe', id, sheetHtml(r), r.name); renderScaled(r); }
-  function openSauce(id) { var s = bySauce[id]; if (!s) return; showSheet('sauce', id, sauceSheetHtml(s), s.name); syncAll(); }
+  function openSauce(id) { var s = bySauce[id]; if (!s) return; showSheet('sauce', id, sauceSheetHtml(s), s.name); renderSauceScaled(s); syncAll(); }
   function closeSheet() {
     if (!openId) return;
     flushNote(); openId = null; openKind = null;
@@ -1617,18 +1698,18 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
   function goalWhat(e) { return e.o.goal === 'bal' ? 'الوصفة كما كُتبت.' : 'البروتين +' + Math.round((e.f[0] - 1) * 100) + '%، والنشويات ' + (e.f[1] < 1 ? '−' + Math.round((1 - e.f[1]) * 100) : '+' + Math.round((e.f[1] - 1) * 100)) + '%' + (e.o.goal === 'cut' ? '، والسعرات كما هي.' : '، والسعرات أعلى.') + GOALKEEP; }
   var GOALKEEP = ' الكميات في القائمة تغيّرت معه والطريقة نفسها. البروتين أكثر: اطبخه على دفعات إن ضاق المكان، واعتمد على حرارة النضج لا على الدقائق. يبقى هذا الهدف مختارًا في كل وصفة تقبله حتى تعيده إلى «متوازن».';
   var SWAPS = {
-    tb: ['صدور دجاج بدل الأفخاذ', 'الصدر أنشف من الفخذ: شقّه أو اطرقه حتى تصير سماكته 2 سم، وارفعه عن النار عند 74 درجة بالضبط. يحتاج دقيقة إلى دقيقتين أقل لكل جانب.'],
-    bt: ['أفخاذ دجاج بدل الصدور', 'الفخذ أدسم ويتحمّل النار: انزع الدهن الظاهر، وزِد دقيقتين إلى 3 على وقت الطبخ حتى يصل داخله إلى 74 درجة.'],
-    rq: ['نصف الأرز كينوا', 'الكينوا أبطأ من الأرز: اغسلها معه، واطبخ القدر 15 دقيقة بدل 10 إلى 12، ثم اتركها مغطّاة 5 دقائق. الماء في القائمة محسوب للخليط، وفيها ألياف أكثر.'],
-    kb: ['فاصولياء حمراء بدل السوداء', 'بالوزن نفسه، معلّبة ومصفّاة ومشطوفة، وحيث تذكر الطريقة الفاصولياء السوداء ضع الحمراء. حبّها أكبر وقشرتها أسمك وطعمها ألطف. إن طبختها من حبّ ناشف فانقعها 5 ساعات على الأقل، وارمِ ماءها، واسلقها في ماء جديد غليًا قويًا 30 دقيقة، فالفاصولياء الحمراء التي لم تُطبخ جيدًا تسمّم. المعلّبة مطبوخة وآمنة.']
+    tb: ['صدور دجاج بدل الأفخاذ', 'اطرقها حتى تصير سماكتها 2 سم، وأنقص دقيقة لكل جانب، وارفعها عن النار عند 74 درجة.'],
+    bt: ['أفخاذ دجاج بدل الصدور', 'انزع الدهن الظاهر، وزِد دقيقتين إلى 3 حتى يصل داخلها إلى 74 درجة.'],
+    rq: ['نصف الأرز كينوا', 'اغسلها مع الأرز، واطبخ القدر 15 دقيقة بدل 10 إلى 12.'],
+    kb: ['فاصولياء حمراء بدل السوداء', 'معلّبة ومصفّاة. وإن كانت ناشفة فانقعها 5 ساعات، واسلقها 30 دقيقة في ماء جديد.']
   };
   var WKK = 'prepbook.ar.week.v1';
-  var W = { items: [], sauces: {}, chk: {}, hide: false, packs: {}, log: {}, sel: {}, goal: 'bal', sw: {} };
+  var W = { items: [], sauces: {}, chk: {}, hide: false, packs: {}, log: {}, sel: {}, goal: 'bal', sw: {}, sv: 2 };
   function cleanSw(r, x) { var o = {}; if (r && r.sw && x) Object.keys(r.sw).forEach(function (k) { if (x[k]) o[k] = 1; }); return o; }
   try {
     var ws = JSON.parse(localStorage.getItem(WKK) || '{}'), k0;
     (ws.items || []).forEach(function (p) { var r = p && byId[p.id]; if (r && p.n >= 1 && !W.items.some(function (q) { return q.id === r.id; })) W.items.push({ id: r.id, n: Math.round(p.n), goal: GOALS[p.goal] && r.goal ? p.goal : 'bal', sw: cleanSw(r, p.sw) }); });
-    for (k0 in ws.sauces || {}) if (bySauce[k0] && ws.sauces[k0] >= 1 && ws.sauces[k0] <= 4) W.sauces[k0] = Math.round(ws.sauces[k0]);
+    for (k0 in ws.sauces || {}) if (bySauce[k0] && ws.sauces[k0] >= 1 && ws.sauces[k0] <= 99) W.sauces[k0] = ws.sv === 2 ? Math.round(ws.sauces[k0]) : Math.min(99, Math.round(ws.sauces[k0]) * S.meals);   // before Dec 19 a sauce was counted in batches
     for (k0 in ws.chk || {}) W.chk[k0] = 1;
     W.hide = !!ws.hide;
     for (k0 in ws.packs || {}) if (ING[k0] && ING[k0].pk && ws.packs[k0] >= 50 && ws.packs[k0] <= 5000) W.packs[k0] = Math.round(ws.packs[k0]);
@@ -1655,7 +1736,7 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
     var groups = r.groups.map(function (g, gi) {
       var x = gf[gi], its = [], rq = sw.rq && g[1][0][0] === 'rice_white' && g[1].some(function (it) { return it[0] === 'ماء' && it[5] === 90; });
       g[1].forEach(function (it, ii) {
-        var c = it.slice(); c[1] = it[1] * x;
+        var c = it.slice(); c.k0 = it[0]; c[1] = it[1] * x;
         if (sw.tb && it[0] === 'chicken_thigh') { c[0] = 'chicken_breast'; bump(S2.tb, x); }
         else if (sw.bt && it[0] === 'chicken_breast') { c[0] = 'chicken_thigh'; bump(S2.bt, x); }
         else if (sw.kb && it[0] === 'black_beans') { c[0] = 'kidney_beans'; bump(S2.kb, x); }
@@ -1676,32 +1757,26 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
     var kc = Math.round(d[0] / 5) * 5; if (kc) t.push((kc > 0 ? '+' : '−') + Math.abs(kc) + ' ' + kcalWord(Math.abs(kc)));
     return t.join('، ') || 'القيم تبقى قريبة من الأصل';
   }
-  function goalSec(r) {
-    if (!r.goal) return '';
-    return '<section class="sec"><div class="hd"><h3>هدف الوجبة</h3></div><div class="tabs goals" role="group" aria-label="هدف الوجبة">' + ['bal', 'cut', 'bulk'].map(function (k) { return '<button type="button" class="tab" data-goal="' + k + '" aria-pressed="false">' + GOALN[k] + '</button>'; }).join('') +
-      '</div><div class="mchips" id="s-mchips"></div><p class="snote" id="s-goalnote"></p></section>';
+  var GSHORT = { bal: 'متوازن', cut: 'تنشيف', bulk: 'تضخيم' };
+  function optSec(r) {
+    var fd = r.foodi.mode !== 'none' && !r.foodi.nocook;
+    return '<section class="opts" aria-label="خيارات الوجبة">' +
+      '<div class="og"><p class="lbl">عدد الوجبات</p><div class="mcount"><span class="wstep"><button type="button" data-mstep="-1" aria-label="وجبة أقل">−</button><input id="s-n" type="number" min="1" step="1" inputmode="numeric" aria-label="عدد الوجبات"><button type="button" data-mstep="1" aria-label="وجبة أكثر">+</button></span></div></div>' +
+      (r.goal ? '<div class="og"><p class="lbl">الهدف</p><div class="seg" role="group" aria-label="هدف الوجبة">' + ['bal', 'cut', 'bulk'].map(function (k) { return '<button type="button" class="tab" data-goal="' + k + '" aria-pressed="false">' + GSHORT[k] + '</button>'; }).join('') + '</div></div>' : '') +
+      (fd ? '<div class="og"><p class="lbl">الطبخ</p><div class="seg" role="group" aria-label="طريقة الطبخ"><button type="button" class="tab" data-cook="stove" aria-pressed="false">على الموقد</button><button type="button" class="tab" data-cook="foodi" aria-pressed="false"><bdi>Ninja Foodi</bdi></button></div></div>' : '') +
+      (r.sw ? '<div class="og"><p class="lbl">بدائل</p><div class="swl">' + Object.keys(r.sw).map(function (k) { return '<label class="swr"><input class="ck" type="checkbox" data-sw="' + k + '"><span>' + SWAPS[k][0] + '</span></label>'; }).join('') + '</div></div>' : '') +
+      '<div class="og"><p class="lbl">لكل وجبة</p><div class="macros" id="s-macros"></div></div></section>';
   }
-  function swapSec(r) {
-    if (!r.sw) return '';
-    return '<section class="sec"><div class="hd"><h3>بدائل جاهزة</h3></div><div class="swaps">' + Object.keys(r.sw).map(function (k) {
-      return '<label class="tip swap"><input class="ck" type="checkbox" data-sw="' + k + '"><span><b>' + SWAPS[k][0] + '</b><small>' + dTxt(r.sw[k]) + '</small><em>' + SWAPS[k][1] + '</em></span></label>'; }).join('') +
-      '</div><p class="snote">البديل يغيّر الكميات والقيم هنا وفي خطة الأسبوع. محسوب من جداول الكتاب، ولم يُطبخ للتجربة.</p></section>';
-  }
-  // what the chosen goal and swaps change in the cooking, said where he cooks: above the steps
-  function adjHtml(e) {
-    var li = [];
-    if (e.o.goal !== 'bal') li.push('<li><b>' + GOALN[e.o.goal] + ':</b> ' + (e.o.goal === 'cut' ? 'البروتين أكثر والنشويات أقل.' : 'البروتين والنشويات أكثر.') + ' اطبخ على دفعات إن ضاق المكان، واعتمد على حرارة النضج لا على الدقائق.</li>');
-    Object.keys(e.o.sw).forEach(function (k) { li.push('<li><b>' + SWAPS[k][0] + ':</b> ' + SWAPS[k][1] + '</li>'); });
-    return li.length ? '<div class="tip adj"><b>تعديلاتك على هذه الوصفة</b><ul>' + li.join('') + '</ul><p>الخطوات مكتوبة للوصفة الأصلية: طبّق هذه الملاحظات فوقها، والكميات خذها من القائمة.</p></div>' : '';
-  }
-  function mchips(r, e) {
-    function chip(v, base, label, unit) { var d = v - base; return '<span class="mchip' + (d > 0 ? ' up' : d < 0 ? ' down' : '') + '"><b>' + v + '</b>' + unit + ' ' + label + (d > 0 ? ' ↑' : d < 0 ? ' ↓' : '') + '</span>'; }
-    return chip(e.m[1], r.m[1], 'بروتين', ' غ') + chip(e.m[2], r.m[2], 'كربوهيدرات', ' غ') + chip(e.m[3], r.m[3], 'دهون', ' غ') + chip(e.m[0], r.m[0], kcalWord(e.m[0]), '');
+  // the numbers for one meal, with an arrow where the goal or a swap moved them away from the recipe as written
+  function macHtml(r, e) {
+    function t(i, label, unit) { var d = e.m[i] - r.m[i], a = Math.abs(d) >= (i ? 1 : 10) ? (d > 0 ? '↑' : '↓') : '';
+      return '<div class="mac"><b>' + e.m[i] + (unit ? '<small>' + unit + '</small>' : '') + (a ? '<i>' + a + '</i>' : '') + '</b><span>' + label + '</span></div>'; }
+    return t(0, kcalWord(e.m[0]), '') + t(1, 'بروتين', 'غ') + t(2, 'كربوهيدرات', 'غ') + t(3, 'دهون', 'غ');
   }
   function sauceTotal(r, e) {
     var sel = selSauces(r); if (!sel.length) return '';
     var m = e.m.slice(), parts = [String(e.m[0])], names = [];
-    sel.forEach(function (id) { var s = bySauce[id]; parts.push(String(s.m[0])); names.push(s.name); for (var k = 0; k < 4; k++) m[k] += s.m[k]; });
+    sel.forEach(function (id) { var s = bySauce[id], sv = sm(s); parts.push(String(sv[0])); names.push(s.name); for (var k = 0; k < 4; k++) m[k] += sv[k]; });
     return '<b>' + parts.join(' + ') + ' = ' + m[0] + ' ' + kcalWord(m[0]) + '</b> مع ' + esc(names.join(' و')) + '<br>بروتين ' + m[1] + ' غ · كربوهيدرات ' + m[2] + ' غ · دهون ' + m[3] + ' غ';
   }
   function nutriHtml(m, tag, totalTxt) {
@@ -1712,15 +1787,14 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
       '<small>السعرات من البروتين ' + pk + '%، ومن الكربوهيدرات ' + ck + '%، ومن الدهون ' + fk + '%.</small><small>' + totalTxt + '</small>';
   }
   // portion scale: what the protein and the grain should weigh cooked (from the raw amounts), and a divider for whatever is put on the scale
-  function pzIn(k, ph, n) { return '<label class="pzin"><input type="number" inputmode="numeric" min="0" step="5" data-pz="' + k + '" placeholder="' + ph + '" aria-label="وزنه كله بعد الطبخ بالغرام"><span>غ</span><output data-pzo="' + k + '">÷ ' + n + '</output></label>'; }
+  function pzIn(k, ph, d) { return '<label class="pzin"><input type="number" inputmode="numeric" min="0" step="5" data-pz="' + k + '" placeholder="' + ph + '" aria-label="وزنه كله بعد الطبخ بالغرام"><span>غ</span><output data-pzo="' + k + '" data-d="' + d + '">' + d + '</output></label>'; }
   function pzHtml(r, n, e) {
-    if (n < 2) return '<p class="snote">وجبة واحدة: لا شيء يُقسَّم.</p>';
     var rows = (r.pz || []).map(function (z) {
-      var per = Math.round(z[1] * e.gf[z[0]] * (e.o.sw.rq && r.groups[z[0]][1][0][0] === 'rice_white' ? 1.1 : 1) / 5) * 5, tot = per * n; if (tot >= 250) tot = Math.round(tot / 10) * 10;   // the same figure in the sentence and in the box
-      return '<div class="pzrow"><div><b>' + esc(r.groups[z[0]][0]) + '</b><span>نحو ' + amount(per, 'g', 1).t + ' لكل علبة، والمجموع نحو ' + amount(tot, 'g', 1).t + '</span></div>' + pzIn(z[0], tot, n) + '</div>';
+      var per = Math.round(z[1] * e.gf[z[0]] * (e.o.sw.rq && r.groups[z[0]][1][0][0] === 'rice_white' ? 1.1 : 1) / 5) * 5, tot = per * n; if (tot >= 250) tot = Math.round(tot / 10) * 10;
+      return '<div class="pzrow"><div><b>' + esc(r.groups[z[0]][0]) + '</b><span>زِنه كله بعد الطبخ</span></div>' + pzIn(z[0], tot, '≈ ' + Math.round(tot / n) + ' غ بالعلبة') + '</div>';
     });
-    rows.push('<div class="pzrow"><div><b>أي مكوّن آخر</b><span>الخضار، الصلصة، أو القدر كله</span></div>' + pzIn('x', 'وزنه', n) + '</div>');
-    return rows.join('') + '<p class="snote">ضع الوعاء فارغًا على الميزان وصفّره، ثم زِن ما طبخته واكتب الرقم: يقسمه التطبيق على ' + n + '. الأرقام التقريبية محسوبة من الكميات النيئة، والميزان هو الحكم.</p>';
+    rows.push('<div class="pzrow"><div><b>أي شيء آخر</b><span>زِنه كله واكتب الرقم</span></div>' + pzIn('x', 'وزنه', '') + '</div>');
+    return rows.join('');
   }
 
   // ---------- the week: what is planned, one shopping list for all of it, what will be left of opened packs, and what to cook next
@@ -1743,7 +1817,7 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
       e.src[src][u] = (e.src[src][u] || 0) + q;
     }
     W.items.forEach(function (p) { var r = byId[p.id]; eff(r, p).groups.forEach(function (g) { g[1].forEach(function (it) { add(it[0], it[2], it[1] * p.n + (it[5] || 0), r.name); }); }); });
-    Object.keys(W.sauces).forEach(function (id) { var s = bySauce[id]; s.items.forEach(function (it) { add(it[0], it[2], it[1] * W.sauces[id], s.name); }); });
+    Object.keys(W.sauces).forEach(function (id) { var s = bySauce[id], f = sq(s) * W.sauces[id]; s.items.forEach(function (it) { add(it[0], it[2], it[1] * f, s.name); }); });
     return order.map(function (k) { return map[k]; });
   }
   function partsTxt(u) {
@@ -1766,7 +1840,7 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
     var shown = list.filter(function (e) { return !(W.hide && e.aisle === PANTRY); });
     var aisles = AISLES.concat([PANTRY]).filter(function (a) { return shown.some(function (e) { return e.aisle === a; }); }), k = 0;
     return '<section class="sec ckl"><div class="hd"><h3>قائمة التسوّق الموحّدة</h3><span class="hdn">' + shown.length + ' ' + pl(shown.length, 'صنفًا', 'أصناف') + ' · ' + aisles.length + ' ' + pl(aisles.length, 'قسمًا', 'أقسام') + '</span></div>' +
-      '<p class="snote">مرتّبة حسب أقسام السوبرماركت. ما تشترك فيه وجبتان، أو وجبة وصوص، مجموع في سطر واحد. الدجاج واللحم المفروم والسمك لا تصمد نيئة في الثلاجة أكثر من يومين، فما ستطبخه بعد ذلك جمّده يوم الشراء، أو اشترِه يوم طبخه.</p>' +
+      '<p class="snote">مرتّبة حسب أقسام السوبرماركت. ما تشترك فيه وجبتان، أو وجبة وصوص، مجموع في سطر واحد.</p>' +
       '<div class="wbtns"><button class="btn" type="button" data-wk="copy">انسخ القائمة</button><button class="btn" type="button" data-wk="share">شارك القائمة</button></div>' +
       '<label class="wtog"><input class="ck" type="checkbox" id="wk-hide"' + (W.hide ? ' checked' : '') + '><span>أخفِ البهارات والمؤن المتوفّرة في البيت</span></label>' + chkBar() +
       aisles.map(function (a) {
@@ -1791,15 +1865,15 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
       Object.keys(W.sauces).map(function (id) {
         var s = bySauce[id], b = W.sauces[id];
         return '<div class="tip wrow"><a class="wpic" href="#sauce-' + s.id + '"><img src="' + spic(s) + '" alt="" width="960" height="720" loading="lazy"></a><div class="wt"><a href="#sauce-' + s.id + '"><b>' + esc(s.name) + '</b></a>' +
-          '<small>صوص · ' + (b === 1 ? 'عبوة واحدة' : b === 2 ? 'عبوتان' : b + ' عبوات') + ' · ' + (s.makes * b) + ' ' + pl(s.makes * b, 'حصة', 'حصص') + '</small>' +
-          '</div><div class="wctl">' + stepper('sinc', 'sdec', s.id, b, 'عبوة') + '<button type="button" class="linkbtn" data-wk="sdel" data-id="' + s.id + '">احذف</button></div></div>';
+          '<small>صوص · ' + mealsTxt(b) + '</small>' +
+          '</div><div class="wctl">' + stepper('sinc', 'sdec', s.id, b, 'وجبة') + '<button type="button" class="linkbtn" data-wk="sdel" data-id="' + s.id + '">احذف</button></div></div>';
       }).join('') + '</div></section>';
   }
   // an opened tub or tin: how much of it the plan leaves, and what else in the book would finish it
   function leftSug(key, left) {
     var sa = [], re = [];
     function used(items) { var q = 0; items.forEach(function (it) { if (it[0] === key && (it[2] === 'g' || it[2] === 'ml')) q += it[1]; }); return q; }
-    SAU.forEach(function (s) { if (W.sauces[s.id]) return; var q = used(s.items); if (q >= 30 && q <= left * 1.1) sa.push({ s: s, q: q }); });
+    SAU.forEach(function (s) { if (W.sauces[s.id]) return; var q = used(s.items) * sq(s) * S.meals; if (q >= 30 && q <= left * 1.1) sa.push({ s: s, q: q }); });
     R.forEach(function (r) { if (planOf(r.id)) return; var q = used([].concat.apply([], r.groups.map(function (g) { return g[1]; }))); if (q < 20) return; var n = Math.min(7, Math.floor(left * 1.1 / q)); if (n >= 2 && q * n >= left * 0.5) re.push({ r: r, n: n, q: q * n, per: q }); });
     sa.sort(function (a, b) { return Math.abs(left - a.q) - Math.abs(left - b.q); });
     re.sort(function (a, b) { return b.per - a.per || a.r._i - b.r._i; });
@@ -1869,7 +1943,7 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
     if (planSame(r)) { location.replace('#week'); return; }
     var p = planOf(r.id), e = eff(r); if (!p) { p = { id: r.id }; W.items.push(p); }
     p.n = S.meals; p.goal = e.o.goal; p.sw = e.o.sw;
-    selSauces(r).forEach(function (id) { if (!W.sauces[id]) W.sauces[id] = 1; });
+    selSauces(r).forEach(function (id) { W.sauces[id] = Math.max(W.sauces[id] || 0, S.meals); });
     wSave(); toast('في خطة الأسبوع: ' + mealsTxt(S.meals)); renderScaled(r);
   }
   function wkAct(a, id, t) {
@@ -1877,11 +1951,11 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
     if (a === 'inc' || a === 'dec') { p = planOf(id); if (!p) return; p.n = Math.max(1, p.n + (a === 'inc' ? 1 : -1)); }
     else if (a === 'del') W.items = W.items.filter(function (q) { return q.id !== id; });
     else if (a === 'done') { if (!byId[id]) return; W.log[id] = today(); W.items = W.items.filter(function (q) { return q.id !== id; }); toast('سُجّلت: طبختها اليوم'); }
-    else if (a === 'sinc' || a === 'sdec') { if (!W.sauces[id]) return; W.sauces[id] = Math.max(1, Math.min(4, W.sauces[id] + (a === 'sinc' ? 1 : -1))); }
+    else if (a === 'sinc' || a === 'sdec') { if (!W.sauces[id]) return; W.sauces[id] = Math.max(1, Math.min(99, W.sauces[id] + (a === 'sinc' ? 1 : -1))); }
     else if (a === 'sdel') delete W.sauces[id];
     else if (a === 'clear') { W.items = []; W.sauces = {}; W.chk = {}; }
     else if (a === 'add' || a === 'addr') { r = byId[id]; if (!r || planOf(id)) return; W.items.push({ id: id, n: a === 'addr' ? Math.max(1, Math.round(+t.dataset.k || S.meals)) : S.meals, goal: r.goal ? W.goal : 'bal', sw: cleanSw(r, W.sw[id]) }); toast('أُضيفت إلى خطة الأسبوع'); }
-    else if (a === 'adds') { if (!bySauce[id]) return; W.sauces[id] = W.sauces[id] || 1; toast('أُضيف الصوص إلى الخطة'); }
+    else if (a === 'adds') { if (!bySauce[id]) return; W.sauces[id] = W.sauces[id] || S.meals; toast('أُضيف الصوص إلى الخطة'); }
     else if (a === 'copy') { copyTxt(shopText(weekList()), 'نُسخت قائمة التسوّق'); return; }
     else if (a === 'share') { shareTxt({ text: shopText(weekList()) }, ''); return; }
     else return;
@@ -1921,12 +1995,14 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
         route(); return;
       }
     }
-    var t = e.target.closest('[data-ckclr],[data-mstep],[data-wk],[data-goal],#s-week,#s-share,[data-cat],[data-chip],[data-level],[data-fav],[data-scat],[data-star],[data-unrate],[data-tsort],#clear,#s-close,#s-copy,#fbtn');
+    var t = e.target.closest('[data-ckclr],[data-mstep],[data-stb],[data-wk],[data-goal],[data-cook],#s-week,#s-share,[data-cat],[data-chip],[data-level],[data-fav],[data-scat],[data-star],[data-unrate],[data-tsort],#clear,#s-close,#s-copy,#fbtn');
     if (!t) { if (e.target === $('sheet')) back(); return; }
     if (t.dataset.ckclr) clearChecks(t);
-    else if (t.dataset.mstep) { if (!byId[openId]) return; S.meals = Math.max(1, S.meals + (+t.dataset.mstep)); persist(); renderScaled(byId[openId]); }
+    else if (t.dataset.mstep) { var so = openSauceObj(); if (!so && !byId[openId]) return; S.meals = Math.max(1, S.meals + (+t.dataset.mstep)); persist(); if (so) renderSauceScaled(so); else renderScaled(byId[openId]); }
+    else if (t.dataset.stb) { var so2 = openSauceObj(); if (!so2) return; var tb = +t.dataset.stb; if (tb === so2.tb) delete S.sp[so2.id]; else S.sp[so2.id] = tb; persist(); renderSauceScaled(so2); renderSauceGrid(); renderSauces(); }
     else if (t.dataset.wk) { e.preventDefault(); wkAct(t.dataset.wk, t.dataset.id, t); }
     else if (t.dataset.goal) { W.goal = t.dataset.goal; wSave(); renderScaled(byId[openId]); }
+    else if (t.dataset.cook) { S.useFoodi = t.dataset.cook === 'foodi'; if (!S.useFoodi) S.foodi = false; persist(); renderControls(); sync(); renderGrid(); if (byId[openId]) renderScaled(byId[openId]); }
     else if (t.id === 's-week') { weekBtn(); }
     else if (t.id === 's-share') { var sr = byId[openId]; if (sr) shareTxt({ title: sr.name, text: sr.name + ' · ' + sr.m[0] + ' ' + kcalWord(sr.m[0]) + ' · ' + sr.m[1] + ' غ بروتين', url: location.href.split('#')[0] + '#' + sr.id }, 'نُسخ رابط الوصفة'); }
     else if (t.dataset.cat) { S.cat = t.dataset.cat; sync(); renderGrid(); }
@@ -1945,10 +2021,10 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
       try { navigator.clipboard.writeText(txt).then(function () { toast('نُسخت قائمة التسوّق'); }, function () { toast('النسخ غير متاح هنا. حدّد القائمة وانسخها بنفسك.'); }); } catch (err) { toast('النسخ غير متاح هنا. حدّد القائمة وانسخها بنفسك.'); }
     }
   });
-  document.addEventListener('input', function (e) { var t = e.target; if (!t || t.id !== 's-n' || !byId[openId]) return; var v = Math.round(+t.value); if (v >= 1) { S.meals = v; persist(); renderScaled(byId[openId]); } });
+  document.addEventListener('input', function (e) { var t = e.target; if (!t || t.id !== 's-n') return; var so = openSauceObj(); if (!so && !byId[openId]) return; var v = Math.round(+t.value); if (v >= 1) { S.meals = v; persist(); if (so) renderSauceScaled(so); else renderScaled(byId[openId]); } });
   document.addEventListener('input', function (e) { if (e.target && e.target.id === 's-note') { clearTimeout(noteT); noteT = setTimeout(flushNote, 700); } });
   document.addEventListener('focusout', function (e) { if (e.target && e.target.id === 's-note') flushNote(); });
-  document.addEventListener('input', function (e) { var t = e.target; if (!t || !t.dataset || !t.dataset.pz) return; var o = document.querySelector('[data-pzo="' + t.dataset.pz + '"]'), v = +t.value; if (o) o.textContent = v > 0 ? '= ' + Math.round(v / S.meals) + ' غ لكل علبة' : '÷ ' + S.meals; });
+  document.addEventListener('input', function (e) { var t = e.target; if (!t || !t.dataset || !t.dataset.pz) return; var o = document.querySelector('[data-pzo="' + t.dataset.pz + '"]'), v = +t.value; if (o) o.textContent = v > 0 ? '= ' + Math.round(v / S.meals) + ' غ بالعلبة' : (o.dataset.d || ''); });
   document.addEventListener('change', function (e) {
     var t = e.target, r = byId[openId]; if (!t || !t.dataset) return;
     if (t.dataset.sw && r) { var x = W.sw[r.id] = cleanSw(r, W.sw[r.id]); if (t.checked) x[t.dataset.sw] = 1; else delete x[t.dataset.sw]; wSave(); renderScaled(r); }
@@ -1956,6 +2032,8 @@ html:root:not(#chalk){--slate:url(chalk/slate.webp) 0 0/360px auto repeat #2D2D2
     else if (t.dataset.wchk) { if (t.checked) W.chk[t.dataset.wchk] = 1; else delete W.chk[t.dataset.wchk]; wSave(); syncDone(t.closest('.ckl')); }
     else if (t.dataset.ick) { if (t.checked) IC[t.dataset.ick] = 1; else delete IC[t.dataset.ick]; icSave(); syncDone(t.closest('.ckl')); }
     else if (t.dataset.hidechk) { S.hideChk = t.checked; persist(); applyHide(); }
+    else if (t.dataset.usefoodi) { S.useFoodi = t.checked; if (!t.checked) S.foodi = false; persist(); var fd = $('s-foodi'); if (fd) fd.hidden = !t.checked; renderControls(); sync(); renderGrid(); }
+    else if (t.dataset.stc) { if (t.checked) STC[t.dataset.stc] = 1; else delete STC[t.dataset.stc]; }
     else if (t.id === 's-n') t.value = S.meals;
     else if (t.id === 'wk-hide') { W.hide = t.checked; wSave(); renderWeek(); }
     else if (t.dataset.pack) { var v = Math.round(+t.value); if (v >= 50 && v <= 5000) { W.packs[t.dataset.pack] = v; wSave(); } renderWeek(); }

@@ -4,9 +4,9 @@
 // and an unchanged one never is. In the installed app the page asks for all of them once ('warm').
 // Every file is checked against the hash it should have before it is kept, so a copy that is still
 // stale somewhere on the way (a cache, the CDN right after a change) is never stored as the new one.
-const VERSION = '90874db1b43f';
+const VERSION = 'cf17dedbdc0e';
 const CORE = {
-"index.html": "6e5fb35456",
+"index.html": "2c358452d8",
 "data.js": "956605e552",
 "credits.js": "a3e484977d",
 "manifest.webmanifest": "e8e22675ad",

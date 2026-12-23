@@ -248,12 +248,12 @@ textarea:focus-visible{outline-offset:0}
 .pn b{display:block;font:400 23px/29px var(--rk);color:var(--d)}
 .pn a:last-child{text-align:left}
 
-/* ---------- an enamel dish: what is in it is cut out of the book's own pictures; a plate holds a drawing or a figure */
-.ds{--z:54px;position:relative;flex:none;display:inline-block;width:var(--z);height:var(--z);border-radius:50%;background:linear-gradient(157deg,#A4A8B0 5%,#D3D6DC 30%,#FAFBFC 66%,#fff);box-shadow:0 0 0 max(1.6px,calc(var(--z)*.024)) var(--rim),0 calc(var(--z)*.055) calc(var(--z)*.09) calc(var(--z)*.014) rgba(60,35,15,.32)}
-.ds i{position:absolute;inset:7.5%;border-radius:50%;background:url(food.webp) calc(var(--x)*10%) calc(var(--y)*9.0909%)/1100% auto}
+/* ---------- an enamel dish: a painted bowl (food/) inside the rim that is drawn here; a plate holds a drawing or a figure */
+.ds{--z:54px;position:relative;flex:none;display:inline-block;width:var(--z);height:var(--z);border-radius:50%;background:linear-gradient(157deg,#C9CDD4 5%,#E2E5E9 30%,#F6F7F8 66%,#FBFBFB);box-shadow:0 0 0 max(1.6px,calc(var(--z)*.024)) var(--rim),0 calc(var(--z)*.055) calc(var(--z)*.09) calc(var(--z)*.014) rgba(60,35,15,.32)}
+.ds img{position:absolute;inset:0;width:100%;max-width:none;height:100%;margin:0;border-radius:50%;pointer-events:none}   /* a long press belongs to the row */
+.ds i{position:absolute;inset:11%;border-radius:50%}
+.ds img+i{display:none}
 .ds i::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 calc(var(--z)*.035) calc(var(--z)*.07) rgba(30,15,5,.42)}
-.ds.sp{background:none;box-shadow:none}
-.ds.sp img{position:absolute;width:125%;max-width:none;height:auto;inset:-10.500% auto auto -12.500%}
 .ds.pl i{inset:6%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,#fff 0 62%,#F1F2F6 84%,#E4E7ED);color:var(--d);font-style:normal}
 .ds.pl i::before{box-shadow:inset 0 calc(var(--z)*.02) calc(var(--z)*.05) rgba(30,15,5,.2)}
 .ds.pl svg{width:66%;height:66%;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
@@ -321,8 +321,8 @@ textarea:focus-visible{outline-offset:0}
 .tchips{display:flex;gap:8px;padding:12px 16px 0;overflow:hidden}
 .tchips:empty{display:none}
 .tchip{flex:none;display:flex;align-items:center;gap:9px;height:44px;padding:0 15px;border-radius:23px;background:var(--w);color:var(--ink);font-size:15px}
-.tchip img{width:44px;height:auto;margin:0 -4px}
-.tchip .ds{margin-right:-8px}.tchip .ds img{width:125%;margin:0}
+.tchip>img{width:44px;height:auto;margin:0 -4px}
+.tchip .ds{margin-right:-8px}
 .tchip bdi{font-size:18px;font-weight:700;color:var(--d);font-variant-numeric:tabular-nums}
 .tchip.end{background:var(--d);color:#fff}.tchip.end bdi{color:#fff}
 .cbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:0 20px}
@@ -882,19 +882,17 @@ textarea:focus-visible{outline-offset:0}
   var TR = [[/ملح|سكر/, '#A6A29A'], [/فلفل (أسود|أبيض)/, '#4A4340'], [/بابريكا مدخّنة/, '#A8391F'], [/بابريكا|رقائق فلفل|فلفل (حار|كايين|أحمر)/, '#C9481F'], [/كمون|غارام|كراوية/, '#8B6236'], [/كركم|كاري/, '#D98E12'], [/ثوم|بصل/, '#B09A64'], [/قرفة|قرنفل|جوزة|بهار/, '#8A5230'], [/سماق/, '#7E2236'], [/هيل|حلبة/, '#94904E'], [/قشر (ليمون أخضر)/, '#7E9A3E'], [/ليمون/, '#CFAA1E'], [/برتقال/, '#E08A2C'], [/مخلل|قبّار|مكبوس/, '#8A9A3A'], [/ماء/, '#5E9DB8']];
   function tint(k) { if (TINT[k]) return TINT[k]; if (ING[k]) return ''; for (var i = 0; i < TR.length; i++) if (TR[i][0].test(k)) return TR[i][1]; return '#5E8A3E'; }
 
-  // ---------- pictures of the ingredients: one sheet (food.webp, 11 across), cut out of the book's own dishes and sauces.
-  // Each stands in a white enamel dish with a blue rim, like the painted bowls of the spices.
-  var FI = {}, FC = 11;
-  'chicken_breast chicken_thigh chicken_mince turkey_mince beef_mince beef_steak beef_chuck salmon salmon_smoked tuna_can tuna_steak white_fish egg yogurt feta mozzarella cheddar_light parmesan butter milk cream cream_cheese_light cottage coconut_milk_light light_mayo rice_white rice_sushi quinoa bulgur couscous orzo pasta_ww noodles soba vermicelli lasagna_sheets tortilla_ww tortilla_mini pita_ww bun_ww breadcrumbs cornflakes chickpeas black_beans kidney_beans white_beans lentils_cooked lentils_red edamame peas corn hummus tahini garlic red_onion onion spring_onion lemon lime orange tomato cherry_tomato canned_tomato passata tomato_paste sundried_tomato pepper pepper_whole roasted_pepper red_chili green_chili broccoli cauliflower carrot cucumber courgette eggplant mushrooms spinach cabbage lettuce celery green_beans potato sweet_potato avocado olives pickles ginger nori mango apple raisins almonds pine_nuts sesame_seeds olive_oil sesame_oil soy honey vinegar_acv vinegar_rice mustard ketchup sriracha hot_sauce harissa peanut_butter date_syrup pineapple_juice cornflour stock_powder _parsley _dill _basil _lemonzest _limezest _orangezest _gari _jalapeno _mint _turnip _capers oats _water'.split(' ').forEach(function (k, i) { FI[k] = i; });
-  // what is written out in the recipes instead of coming from the ingredient table: fresh herbs, zest, jars, water
-  var FX = [[/بقدونس/, '_parsley'], [/شبت/, '_dill'], [/نعناع/, '_mint'], [/ريحان/, '_basil'], [/قشر (?:ال)?(?:ليمون أخضر|لايم)/, '_limezest'], [/قشر (?:ال)?ليمون/, '_lemonzest'], [/قشر (?:ال)?برتقال/, '_orangezest'], [/شرائح ليمون/, 'lemon'], [/هالبينو/, '_jalapeno'], [/غاري|زنجبيل مخلل/, '_gari'], [/لفت/, '_turnip'], [/قبّار/, '_capers'], [/ماء المخلل/, 'pickles'], [/^ماء/, '_water']];
-  var BOWL = [[/^ملح/, 'salt'], [/^سكر/, 'sugar'], [/فلفل أبيض/, 'whitepepper'], [/فلفل أسود/, 'pepper'], [/^ثوم/, 'garlic'], [/^بصل/, 'onion'], [/بابريكا مدخّنة/, 'paprika'], [/بابريكا/, 'sweetpaprika'], [/بذور كمون/, 'cuminseed'], [/كمون/, 'cumin'], [/رقائق فلفل|مجروش/, 'flakes'], [/^فلفل|كايين/, 'chili'], [/كركم/, 'turmeric'], [/بهار/, 'allspice'], [/قرفة/, 'cinnamon'], [/هيل/, 'cardamom'], [/سماق/, 'sumac'], [/غارام/, 'garam'], [/كاري/, 'curry'], [/قرنفل/, 'cloves'], [/جوزة/, 'nutmeg'], [/حلبة/, 'fenugreek'], [/كراوية/, 'caraway'], [/^زعتر/, 'zaatar'], [/نعناع مجفف/, 'mint'], [/أوريغانو|صعتر|أعشاب|ريحان مجفف/, 'oregano']];
+  // ---------- pictures of the ingredients: food/<name>.webp, each a painted enamel bowl seen from above, up to its blue rim (the page draws the rim).
+  // An ingredient of the table has its picture under its own key. What the recipes write out instead (spices, herbs, zest, jars, water) has it
+  // under a name of this list, read from the top: dried goes before fresh, and of "dill or parsley" the one named first counts.
+  var FX = [[/^بهارات$/, 'mix'], [/^ملح/, 'salt'], [/^سكر/, 'sugar'], [/فلفل أبيض/, 'whitepepper'], [/فلفل أسود/, 'pepper'], [/^ثوم/, 'garlic'], [/^بصل/, 'onion'], [/بابريكا مدخّنة/, 'paprika'], [/بابريكا/, 'sweetpaprika'], [/بذور كمون/, 'cuminseed'], [/كمون/, 'cumin'], [/رقائق فلفل|مجروش/, 'flakes'], [/^فلفل|كايين/, 'chili'], [/كركم/, 'turmeric'], [/بهار/, 'allspice'], [/قرفة/, 'cinnamon'], [/هيل/, 'cardamom'], [/سماق/, 'sumac'], [/غارام/, 'garam'], [/كاري/, 'curry'], [/قرنفل/, 'cloves'], [/جوزة/, 'nutmeg'], [/ورق (?:ال)?حلبة/, 'fenuleaf'], [/حلبة/, 'fenugreek'], [/كراوية/, 'caraway'], [/^زعتر/, 'zaatar'], [/نعناع مجفف/, 'mint'], [/أوريغانو|صعتر|أعشاب|ريحان مجفف/, 'oregano']].map(function (x) { return x[1] === 'mix' ? x : [x[0], 'spice-' + x[1]]; }).concat([
+    [/بقدونس/, 'parsley'], [/شبت/, 'dill'], [/نعناع/, 'mint'], [/ريحان/, 'basil'], [/قشر (?:ال)?(?:ليمون أخضر|لايم)/, 'limezest'], [/قشر (?:ال)?ليمون/, 'lemonzest'], [/قشر (?:ال)?برتقال/, 'orangezest'], [/شرائح ليمون/, 'lemon'], [/هالبينو/, 'jalapeno'], [/غاري|زنجبيل مخلل/, 'gari'], [/لفت/, 'turnip'], [/قبّار/, 'capers'], [/ماء المخلل/, 'pickles'], [/^ماء/, 'water']]);
   function firstOf(list, k) { for (var i = 0; i < list.length; i++) if (list[i][0].test(k)) return list[i][1]; return ''; }
-  function bowlOf(k) { return ING[k] ? '' : firstOf(BOWL, k); }
+  function picOf(k) { return ING[k] ? k : firstOf(FX, k.replace(/ أو .+$/, '')) || firstOf(FX, k); }
+  // the picture, and under it the plain colour of the thing for when there is none (or it cannot be loaded)
   function dish(k, z, cls) {
-    var b = bowlOf(k), f = ING[k] ? k : firstOf(FX, k), i = FI[f], st = z ? '--z:' + z + ';' : '', c = 'ds' + (b ? ' sp' : '') + (cls ? ' ' + cls : '');
-    if (b) return '<span class="' + c + '" style="' + st + '"><img src="spice/' + b + '.webp" alt="" width="420" height="420"></span>';
-    return '<span class="' + c + '" style="' + st + (i == null ? '' : '--x:' + i % FC + ';--y:' + Math.floor(i / FC)) + '"><i' + (i == null ? ' style="background:' + (tint(k) || '#7A9A4A') + '"' : '') + '></i></span>';
+    var f = picOf(k);
+    return '<span class="ds' + (cls ? ' ' + cls : '') + '"' + (z ? ' style="--z:' + z + '"' : '') + '>' + (f ? '<img src="food/' + f + '.webp" alt="" width="512" height="512"' + (z ? ' decoding="sync"' : ' loading="lazy"') + '>' : '') + '<i style="background:' + (tint(k) || '#7A9A4A') + '"></i></span>';
   }
   // one or two words for the caption under a dish
   var SHORT = {};
@@ -1607,7 +1605,10 @@ textarea:focus-visible{outline-offset:0}
     return stepList(c, c.prep).map(function (s, i) {
       var d = s.its.filter(function (x) { return x.k !== 'بهارات'; })[0], id = 'q' + i, g = s.its.filter(function (x) { return x.a; });
       if (!s.mix.length && (g.length < 3 || !/اخلط|اخفق|قلّب|تبّل|رجّ|اطحن|ذوّب|اعجن|افرك/.test(s.p))) g = [];   // a sauce or a marinade: each part in its dish
-      return '<li class="row"><label for="' + id + '"><input type="checkbox" id="' + id + '" data-ptk="' + i + '"' + (k.pt[i] ? ' checked' : '') + '>' + (d && !s.mix.length ? dish(d.k) : s.mix.length ? dish(s.mix.slice().sort(function (a, b) { return b.tsp - a.tsp; })[0].k) : plate(mot(s.act))) + '<span class="nm">' + s.h + (s.need.length && !g.length ? '<small>' + s.need.join('، ') + '</small>' : '') + '</span></label>' + (s.w ? '<button type="button" class="tb" data-timer="p' + i + '" data-w="' + s.w + '"' + fOf(s) + '></button>' : '') + (g.length || s.mix.length ? '<div class="bowls">' + captions(g.concat(s.mix)) + '</div>' : '') + '</li>';
+      // the dish in front: the food that is named first; a mixture of spices when only spices go into it, or the largest of two
+      var all = g.length > 2 && g.every(function (x) { return /^spice-/.test(picOf(x.k)); }), n0 = s.its[0] && s.its[0].k,
+        lead = !all && n0 && n0 !== 'بهارات' ? n0 : all || s.mix.length > 2 ? 'بهارات' : s.mix.length ? s.mix.slice().sort(function (a, b) { return b.tsp - a.tsp; })[0].k : d ? d.k : '';
+      return '<li class="row"><label for="' + id + '"><input type="checkbox" id="' + id + '" data-ptk="' + i + '"' + (k.pt[i] ? ' checked' : '') + '>' + (lead ? dish(lead) : plate(mot(s.act))) + '<span class="nm">' + s.h + (s.need.length && !g.length ? '<small>' + s.need.join('، ') + '</small>' : '') + '</span></label>' + (s.w ? '<button type="button" class="tb" data-timer="p' + i + '" data-w="' + s.w + '"' + fOf(s) + '></button>' : '') + (g.length || s.mix.length ? '<div class="bowls">' + captions(g.concat(s.mix)) + '</div>' : '') + '</li>';
     }).join('');
   }
   function sauceTotal(r, e) {
@@ -1704,6 +1705,9 @@ textarea:focus-visible{outline-offset:0}
     if (s.its.length) return '<div class="stage">' + playHtml(s.its) + '</div>';
     return '<div class="stage">' + plate(mot(s.act), '', 'xl') + '</div>';
   }
+  // the bowls of the next step are fetched while this one is read, so that they are full when it comes
+  var AHEAD = [];
+  function ahead(nx) { AHEAD = nx ? nx.its.concat(nx.mix).map(function (x) { var m = new Image(), f = picOf(x.k); if (f) { m.src = 'food/' + f + '.webp'; if (m.decode) m.decode().catch(function () {}); } return m; }) : []; }
   function paintStep(dir) {
     var el = $('cook'), i = CK.i, n = steps.length, s = steps[i], c = cur(), nx = steps[i + 1];
     if (!s) { paintDone(c); return; }
@@ -1712,7 +1716,7 @@ textarea:focus-visible{outline-offset:0}
       '<div class="prog" aria-hidden="true">' + steps.map(function (x, j) { return '<i class="' + (j < i ? 'ok' : j === i ? 'on' : '') + '"></i>'; }).join('') + '</div><div class="tchips" id="tchips"></div>' +
       '<div class="cbody' + (dir ? dir > 0 ? ' fwd' : ' bwd' : '') + '">' + (short ? '<h2 class="mh" style="--fs:' + fit([s.p.replace(/[:：]\s*$/, '')], 346, 42, 27) + '">' + s.h + '</h2>' : '') + stageHtml(s, c) + (short ? '' : '<h2 class="stx" style="font-size:calc(' + sizeOf(s.p.length) + '*max(var(--k,1),.74)*var(--u))">' + s.h + '</h2>') + '</div>' +
       '<p class="nxt">' + (nx ? 'بعدها: ' + nx.p.replace(/[:：]$/, '') : 'هذه آخر خطوة.') + '</p><div class="cact">' + (s.w ? '<button type="button" class="rb" data-timer="' + i + '" data-w="' + s.w + '"' + fOf(s) + '></button>' : '') + '<button type="button" class="go" data-step="1"><span>' + (nx ? (s.mix.length ? 'خلطتها' : 'التالي') : 'خلصت') + '</span></button></div></div>';
-    paintTimers();
+    paintTimers(); ahead(nx);
     // on a small phone the dishes and the clock give way first
     var bd = el.querySelector('.cbody'), k = 1; el.style.setProperty('--k', 1); while (k > .4 && bd.scrollHeight > bd.clientHeight + 1) { k -= .05; el.style.setProperty('--k', k.toFixed(2)); }
   }
@@ -1951,6 +1955,7 @@ textarea:focus-visible{outline-offset:0}
     else if (t.id === 's-note') { clearTimeout(noteT); noteT = setTimeout(flushNote, 700); }
     else if (t.id === 'q') { S.q = t.value.trim(); S.qw = words(S.q); renderGrid(); }
   });
+  document.addEventListener('error', function (e) { var t = e.target, p = t && t.tagName === 'IMG' && t.parentNode; if (p && p.classList.contains('ds')) p.removeChild(t); }, true);
   document.addEventListener('focusout', function (e) { if (e.target && e.target.id === 's-note') flushNote(); });
   document.addEventListener('change', function (e) {
     var t = e.target, r = byId[openId]; if (!t || !t.dataset) return;

@@ -4,10 +4,11 @@
 // and an unchanged one never is. In the installed app the page asks for all of them once ('warm').
 // Every file is checked against the hash it should have before it is kept, so a copy that is still
 // stale somewhere on the way (a cache, the CDN right after a change) is never stored as the new one.
-const VERSION = '691673d4e9dc';
+const VERSION = 'd68c49909dea';
 const CORE = {
-"index.html": "afc7617a5c",
-"data.js": "4fc1add96c",
+"index.html": "a6524d9db4",
+"data.js": "abfd424bb5",
+"food.webp": "9bc6bf7559",
 "credits.js": "a3e484977d",
 "manifest.webmanifest": "55f7dcc3b2",
 "icons/favicon-32.png": "f1b949d692",
@@ -160,7 +161,6 @@ const IMGS = {
 "spice/flakes.webp": "18ac8e9b7d",
 "spice/garam.webp": "ba1e24ed5a",
 "spice/garlic.webp": "5ca5072b75",
-"spice/heap.webp": "8983a1702f",
 "spice/mint.webp": "43a9d48193",
 "spice/nutmeg.webp": "b6fb3c72d8",
 "spice/onion.webp": "c59ce01665",
@@ -171,7 +171,6 @@ const IMGS = {
 "spice/sugar.webp": "89fe9ce3ee",
 "spice/sumac.webp": "5679fdea19",
 "spice/sweetpaprika.webp": "d1d856157b",
-"spice/thread.webp": "0c928bb381",
 "spice/turmeric.webp": "b1bf38f713",
 "spice/whitepepper.webp": "2a9cc288b5",
 "spice/zaatar.webp": "1483b2fa6f"

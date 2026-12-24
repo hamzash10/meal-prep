@@ -64,6 +64,13 @@ img{display:block}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:calc(52*var(--u));padding:4px;border-radius:30px;background:var(--t)}
 .seg button{border-radius:26px;font-size:17px;line-height:1.2}
 .seg button[aria-pressed="true"]{background:var(--w);font-weight:600}
+/* where a part of the dish is cooked: a row for each part */
+.ways{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:calc(10*var(--u)) 14px}
+.ways b{font-size:17px;font-weight:600;line-height:1.3;white-space:nowrap}
+.two .seg{height:calc(46*var(--u))}
+.two .ways{gap:calc(8*var(--u)) 14px}
+.cook .ways{gap:8px 14px;padding:14px 20px 0}
+.cook .ways .seg{height:48px}
 .swt{display:flex;align-items:center;gap:12px;min-height:48px;font-size:16.5px;cursor:pointer}
 .swt input{appearance:none;flex:none;width:50px;height:30px;margin:0;border-radius:16px;background:var(--t);position:relative;cursor:pointer;transition:background-color .15s}
 .swt input::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(60,30,20,.3);transition:transform .15s}
@@ -148,7 +155,8 @@ img{display:block}
 .pane{position:relative;max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
 .x1{position:absolute;top:16px;right:16px;z-index:6}
 .x2{position:absolute;top:16px;left:16px;z-index:6}
-.hero{--hb:clamp(calc(172*var(--u)),calc(var(--vh) - 91px - (493 + var(--x,0))*var(--u)),calc(266*var(--u)));position:relative;display:flex;flex-direction:column;flex:1 0 auto;padding:calc(58*var(--u)) 0 0;overflow:hidden}
+.hero{--hb:clamp(calc(164*var(--u)),calc(var(--vh) - 91px - (493 + var(--x,0))*var(--u)),calc(266*var(--u)));position:relative;display:flex;flex-direction:column;flex:1 0 auto;padding:calc(58*var(--u)) 0 0;overflow:hidden}
+.two .hero{--hb:clamp(calc(118*var(--u)),calc(var(--vh) - 91px - (493 + var(--x,0))*var(--u)),calc(266*var(--u)))}
 .first{display:flex;flex-direction:column;min-height:calc(var(--vh) - 94px - var(--safe))}
 .pad{padding-bottom:calc(var(--nav) + var(--safe))}
 .dt{font-size:16px;font-weight:500;white-space:nowrap}
@@ -194,6 +202,7 @@ img{display:block}
 .nut .k::before{background:var(--l)}.nut .f::before{background:var(--t);box-shadow:inset 0 0 0 1.5px var(--l)}
 .nut li b{font:400 30px/1 var(--rk);color:var(--d);margin-inline-end:2px}
 .nut li em{margin-right:7px}
+@media (max-width:380px){.nut{gap:12px;padding-left:0;padding-right:0}.rim{width:132px;height:132px}.rim b{font-size:41px}.rim em{bottom:20px}}
 .why{padding-top:14px;text-align:center;font-size:16px;color:var(--ink2);text-wrap:balance}
 .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;padding-top:18px}
 .fx b{display:block;font-size:19px;font-weight:700;line-height:26px}
@@ -459,7 +468,7 @@ textarea:focus-visible{outline-offset:0}
 .gfoot p{max-width:720px}
 .gfoot p+p{margin-top:8px}
 
-.toast{position:fixed;z-index:900;left:50%;bottom:calc(104px + var(--safe));transform:translateX(-50%);max-width:calc(100vw - 40px);padding:13px 22px;border-radius:26px;background:var(--ink);color:#fff;font-size:16px;font-weight:500;text-align:center;box-shadow:0 8px 24px rgba(40,20,10,.3)}
+.toast{position:fixed;z-index:900;left:50%;bottom:calc(104px + var(--safe));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);padding:13px 22px;border-radius:26px;background:var(--ink);color:#fff;font-size:16px;font-weight:500;text-align:center;box-shadow:0 8px 24px rgba(40,20,10,.3)}
 .noscroll{overflow:hidden}
 
 /* ---------- wider than a phone: the shelf stands up, one column for each dish */
@@ -623,6 +632,8 @@ textarea:focus-visible{outline-offset:0}
   </section>
   <section class="gb c-paprika" data-c="paprika"><button type="button" class="gh" aria-expanded="false"><h2>جهاز <bdi>Ninja Foodi</bdi></h2><span data-mot="heat"></span></button>
     <div class="gc" hidden>
+      <label class="swt"><input type="checkbox" data-allf="1"><span>ابدأ به في كل الوصفات</span></label>
+      <p>وفي كل وصفة، وفي خطوات طبخها، تختار لكل جزء مكانه: البطاطا فيه مثلًا، والأقراص في المقلاة.</p>
       <p>الإعدادات في هذا الكتاب مخصّصة لجهاز <bdi>Foodi MAX Health Grill and Air Fryer</bdi>.</p>
       <p id="g-foodi"></p>
       <ul>
@@ -1276,16 +1287,28 @@ textarea:focus-visible{outline-offset:0}
   }
   var GSHORT = { bal: 'متوازن', cut: 'تنشيف', bulk: 'تضخيم' };
   var SWAPS = { tb: 'صدور دجاج بدل الأفخاذ', bt: 'أفخاذ دجاج بدل الصدور', rq: 'نصف الأرز كينوا', kb: 'فاصولياء حمراء بدل السوداء' };
+  // A dish that uses the Foodi has parts (data.js, ways: what it is, and where it is cooked the normal way), and each part goes where the reader
+  // puts it: the chips in the Foodi and the patties in the pan. Its steps are one list for all of that. A dish that still comes with two lists
+  // (steps and fsteps) has one part, and what both lists say stays one step
+  R.forEach(function (r) {
+    var f = r.foodi || (r.foodi = { mode: 'none' }), F = r.fsteps || (f.how && f.mode !== 'none' && !f.nocook ? ['Ninja Foodi · ' + f.fn + ' · ' + f.set + ' · ' + f.time + ': ' + f.how].concat(r.steps) : null), a = r.steps, i = 0, out = [];
+    if (r.ways || !F) return;
+    function normal() { out.push('{{w1}}[[n1|' + a[i++] + ']]'); }
+    F.forEach(function (s) { var k = a.indexOf(s, i); if (k < 0) { out.push('{{w1}}[[f1|' + s + ']]'); return; } while (i < k) normal(); out.push(s); i++; });
+    while (i < a.length) normal();
+    r.ways = [['الطبق', 'الموقد']]; r.steps = out; r.prep = (r.prep || []).map(function (s) { return s.replace(/\[\[fd\|/g, '[[f1|'); });
+  });
   // kept under the old name. The store may still hold a week plan of an earlier version: it is left as it is, only no longer shown.
-  var WKK = 'prepbook.ar.week.v1', WOLD = store(WKK) || {}, W = { goal: 'bal', sw: {}, sel: {}, log: {} };   // log: the day a dish was last cooked
+  var WKK = 'prepbook.ar.week.v1', WOLD = store(WKK) || {}, W = { goal: 'bal', sw: {}, sel: {}, log: {}, way: {} };   // log: the day a dish was last cooked; way: which parts of a dish go into the Foodi
   function cleanSw(r, x) { var o = {}; if (r && r.sw && x) Object.keys(r.sw).forEach(function (k) { if (x[k]) o[k] = 1; }); return o; }
   (function (x) {
     var k; if (GOALS[x.goal]) W.goal = x.goal;
     for (k in x.sw || {}) if (byId[k]) W.sw[k] = cleanSw(byId[k], x.sw[k]);
     for (k in x.sel || {}) if (byId[k]) { W.sel[k] = {}; (byId[k].sauces || []).forEach(function (id) { if (x.sel[k] && x.sel[k][id]) W.sel[k][id] = 1; }); }
+    for (k in x.way || {}) if (byId[k] && byId[k].ways) { W.way[k] = {}; byId[k].ways.forEach(function (w, j) { var v = x.way[k] && x.way[k][j]; if (v === 0 || v === 1) W.way[k][j] = v; }); }
     for (k in x.log || {}) if (isKey(k) && /^\d{4}-\d{2}-\d{2}$/.test(x.log[k])) W.log[k] = x.log[k];
   })(WOLD);
-  function wSave() { ['goal', 'sw', 'sel', 'log'].forEach(function (k) { WOLD[k] = W[k]; }); store(WKK, WOLD); }
+  function wSave() { ['goal', 'sw', 'sel', 'log', 'way'].forEach(function (k) { WOLD[k] = W[k]; }); store(WKK, WOLD); }
   function selSauces(r) { var s = W.sel[r.id] || {}; return (r.sauces || []).filter(function (id) { return s[id] && bySauce[id]; }); }
   function eff(r, o) {
     o = o || { goal: W.goal, sw: W.sw[r.id] || {} };
@@ -1416,18 +1439,34 @@ textarea:focus-visible{outline-offset:0}
   // ---------- one recipe or sauce over the page it was opened from: its page, what it needs, getting it ready, then step by step
   var openId = null, openKind = null, lastFocus = null;
   function here() { return (openKind === 'sauce' ? SK : '') + openId; }
-  // steps follow the options: [[rq|with quinoa|without]] picks a text by a swap (tb, bt, rq, kb), the Foodi (fd) or a goal (cut, bulk);
-  // a step left empty is skipped. Amounts follow the meal count, the goal and the swaps: {{2}} lists group 2's spices with
+  // steps follow the options: [[rq|with quinoa|without]] picks a text by a swap (tb, bt, rq, kb), a goal (cut, bulk) or the place of a part:
+  // f1 is "part 1 is in the Foodi", n1 "it is cooked the normal way", t "both parts the normal way and together", s1 "part 1 the normal way by
+  // itself"; n1/n2 one of them, f1+n2 both; one may stand inside another.
+  // A step left empty is skipped. {{w1}} in front: part 1 is cooked here, so its choice stands on this step ({{w12}}: that of both parts).
+  // Amounts follow the meal count, the goal and the swaps: {{2}} lists group 2's spices with
   // their amounts, {{0:lime}} is the amount of one ingredient of group 0, {{fb}} says in how many batches the Foodi takes it
   // (four meals a batch; {{fb3}}: three).
-  function fdOn(r) { return !!S.useFoodi && r.foodi.mode !== 'none' && !r.foodi.nocook; }
-  function legacyF(r) { var f = r.foodi; return ['Ninja Foodi · ' + f.fn + ' · ' + f.set + ' · ' + f.time + ': ' + f.how].concat(r.steps); }
-  function condTxt(s, e, r) {
-    return String(s).replace(/\[\[(\w+)\|([^\]|]*)(?:\|([^\]]*))?\]\]/g, function (x, k, on, off) {
-      var v = k === 'fd' ? fdOn(r) : GOALS[k] ? e.o.goal === k : !!e.o.sw[k];
-      return v ? on : (off || '');
-    }).replace(/\s+/g, ' ').trim();
+  // is part j of the dish in the Foodi? As it was chosen for this dish, or else by the switch for all dishes (in the guide)
+  function inF(r, j) { var x = W.way[r.id]; return x && x[j] != null ? !!x[j] : !!S.useFoodi; }
+  // two parts the normal way go together, on one tray; not when one of them was begun while the other was still meant for the Foodi
+  function both(r) { return !inF(r, 0) && !inF(r, 1) && !(CKS[r.id] && CKS[r.id].apart); }
+  function holds(k, e, r) {
+    return k.split('/').some(function (a) { return a.split('+').every(function (x) { var m = /^([fns])(\d)$/.exec(x); return x === 't' ? both(r) : m ? inF(r, m[2] - 1) === (m[1] === 'f') && !(m[1] === 's' && both(r)) : GOALS[x] ? e.o.goal === x : !!e.o.sw[x]; }); });
   }
+  function condTxt(s, e, r) {
+    var was; s = String(s).replace(/^\{\{w\d+\}\}/, '');
+    do { was = s; s = s.replace(/\[\[([\w+\/]+)\|([^\[\]|]*)(?:\|([^\[\]|]*))?\]\]/g, function (x, k, on, off) { return holds(k, e, r) ? on : off || ''; }); } while (s !== was);   // from the inside out
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  // the choice, a row for each part: its name, the normal way, the Foodi
+  function waysHtml(r, list) {
+    var e = eff(r);
+    return '<div class="ways">' + list.map(function (j) {
+      var w = r.ways[j], f = inF(r, j);
+      return '<b>' + w[0] + '</b><div class="seg" role="group" aria-label="أين تطبخ ' + w[0] + '"><button type="button" data-way="' + j + '" data-to="0"' + press(!f) + '>' + condTxt(w[1], e, r) + '</button><button type="button" data-way="' + j + '" data-to="1"' + press(f) + '><bdi>Ninja Foodi</bdi></button></div>';
+    }).join('') + '</div>';
+  }
+  function partsOf(r) { return (r.ways || []).map(function (w, j) { return j; }); }
   function tokAmt(it, n, d) { return amount((it[1] + (it[5] || 0) / n) / (d === 'n' ? n : +d || 1), it[2], n).t; }
   function isSpice(it) { return !ING[it[0]] && it[0] !== 'ماء' && (it[2] === 'tsp' || it[2] === 'pinch'); }
   function bidi(t) { return String(t).split(/([A-Za-z][A-Za-z0-9 .\-]*[A-Za-z0-9]|[A-Za-z])/).map(function (x, i) { return i % 2 ? '<bdi>' + esc(x) + '</bdi>' : esc(x); }).join(''); }
@@ -1455,7 +1494,7 @@ textarea:focus-visible{outline-offset:0}
     return v >= 20 && v <= 4 * 3600 ? v : 0;
   }
   function cur() {   // what is open, with the numbers for the chosen count of boxes
-    if (openKind === 'recipe') { var r = byId[openId], e = eff(r); return { o: r, e: e, r: r, prep: r.prep || [], main: fdOn(r) ? (r.fsteps || legacyF(r)) : r.steps, L: rl(r), img: pic(r.id), name: r.name }; }
+    if (openKind === 'recipe') { var r = byId[openId], e = eff(r); return { o: r, e: e, r: r, prep: r.prep || [], main: r.steps, L: rl(r), img: pic(r.id), name: r.name }; }
     if (openKind === 'sauce') { var s = bySauce[openId]; return { o: s, e: sauceE(s), r: { id: SK + s.id, foodi: { mode: 'none' } }, prep: s.prep || [], main: s.steps, L: sl(s), img: spic(s), name: s.name, sauce: 1 }; }
     return null;
   }
@@ -1486,11 +1525,11 @@ textarea:focus-visible{outline-offset:0}
     c.e.groups.forEach(function (g, i) { g[1].forEach(function (it) { if (!mix[i] && isSpice(it) && !named[it[0]] && A.loose.indexOf(it[0]) < 0) A.loose.push(it[0]); }); });
     return A;
   }
-  function stepList(c, src) {
+  function stepList(c, src, ord) {
     var out = [], n = S.meals, pot = null, A = amountsOf(c), met = {}, hot = {}, cook = src !== c.prep;
     if (cook) c.prep.forEach(function (s) { s = condTxt(s, c.e, c.r); if (s) readStep(s, c.e, n, A.wet).its.forEach(function (y) { if (y.part !== 'f') met[y.k] = 1; }); });
-    src.forEach(function (s) {
-      s = condTxt(s, c.e, c.r); if (!s) return;
+    (ord || src.map(function (x, i) { return i; })).forEach(function (id) {
+      var s = condTxt(src[id], c.e, c.r), wm = /^\{\{w(\d+)\}\}/.exec(src[id]); if (!s) return;
       if (c.e.o.sw.kb) s = s.replace(/الفاصولياء السوداء/g, 'الفاصولياء الحمراء');
       var t = stepTxt(s, c.e, n, c.r), x = readStep(s, c.e, n, A.wet), plain, need = [];
       if (t.mix.length) t.h = t.h.replace(/[:：]\s*$/, '').replace(/ (و?مع)$/, ' $1 هذه البهارات');
@@ -1509,7 +1548,7 @@ textarea:focus-visible{outline-offset:0}
       });
       if (!x.its.length && pot && POT.test(s)) x.its = [{ k: pot, a: null }];
       plain = t.h.replace(/<[^>]+>/g, '').replace(/&\w+;/g, ' ');
-      out.push({ h: t.h, p: plain, mix: t.mix, w: t.mix.length ? 0 : waitOf(plain), its: x.its, pack: x.pack, temp: x.temp, act: x.act, need: need.length === 1 && x.its.length === 1 && !/^قشر/.test(need[0][0]) ? [esc(need[0][1])] : need.map(function (q) { return esc((q[0] + ' ' + q[1]).trim()); }) });
+      out.push({ id: id, ways: wm ? wm[1].split('').map(function (x) { return x - 1; }) : [], h: t.h, p: plain, mix: t.mix, w: t.mix.length ? 0 : waitOf(plain), its: x.its, pack: x.pack, temp: x.temp, act: x.act, need: need.length === 1 && x.its.length === 1 && !/^قشر/.test(need[0][0]) ? [esc(need[0][1])] : need.map(function (q) { return esc((q[0] + ' ' + q[1]).trim()); }) });
     });
     return out;
   }
@@ -1568,13 +1607,13 @@ textarea:focus-visible{outline-offset:0}
   var MORE_ = '<details class="det"><summary>الطريقة كاملة' + ico('chev', 26) + '</summary><div id="s-all"></div></details>';
   function actHtml() { return '<div class="act"><button type="button" class="soft" data-pane="i">المكوّنات</button><button type="button" class="go" data-start="1"><span class="s-start"></span></button></div>'; }
   function recipeHtml(r) {
-    var L = rl(r), list = current(), idx = list.indexOf(r), o = idx >= 0 ? list : R, i = idx >= 0 ? idx : r._i, prev = o[(i - 1 + o.length) % o.length], next = o[(i + 1) % o.length], fd = r.foodi.mode !== 'none' && !r.foodi.nocook, dt = doneTemp(r);
+    var L = rl(r), list = current(), idx = list.indexOf(r), o = idx >= 0 ? list : R, i = idx >= 0 ? idx : r._i, prev = o[(i - 1 + o.length) % o.length], next = o[(i + 1) % o.length], nw = partsOf(r).length, dt = doneTemp(r);
     var nm = bigName(L, true);
-    return '<div class="pane" id="p-main"><div class="first"><div class="hero" style="--x:' + (bigName.x - (r.goal ? 0 : 62) - (fd ? 0 : 62)) + ';--py:' + bigName.y + '">' + rb('رجوع', 'back', 'data-back="1"', 'x1') + rb('احفظ الوصفة', 'heart', 'data-fav="' + r.id + '"' + press(S.favs[r.id]), 'x2') +
+    return '<div class="pane" id="p-main"><div class="first' + (nw > 1 ? ' two' : '') + '"><div class="hero" style="--x:' + (bigName.x + [-62, 0, 42][nw] - (r.goal ? 0 : nw > 1 ? 56 : 62)) + ';--py:' + bigName.y + '">' + rb('رجوع', 'back', 'data-back="1"', 'x1') + rb('احفظ الوصفة', 'heart', 'data-fav="' + r.id + '"' + press(S.favs[r.id]), 'x2') +
       nm + '<p class="prot"><b id="s-pr"></b> غ بروتين</p><div class="pic"><img src="' + pic(r.id) + '" alt="' + esc(r.name) + '" width="880" height="652"></div></div>' +
       '<div class="ctl">' + stepperHtml() +
       (r.goal ? '<div class="seg" role="group" aria-label="الهدف">' + ['bal', 'cut', 'bulk'].map(function (k) { return '<button type="button" data-goal="' + k + '">' + GSHORT[k] + '</button>'; }).join('') + '</div>' : '') +
-      (fd ? '<div class="seg" role="group" aria-label="طريقة الطبخ"><button type="button" data-cook="stove">على الموقد</button><button type="button" data-cook="foodi"><bdi>Ninja Foodi</bdi></button></div>' : '') + '</div></div>' +
+      (nw ? waysHtml(r, partsOf(r)) : '') + '</div></div>' +
       '<div class="more"><p class="blurb">' + esc(r.blurb) + '</p><div class="nut" id="s-macros"></div>' +
       '<div class="fx"><div><b>' + minTxt(r.total) + '</b><span>منها ' + r.active + ' شغل</span></div><div><b>' + LEVEL[r.level] + '</b><span>الصعوبة</span></div>' + (dt ? '<div><b>' + dt + '°</b><span>النضج من الداخل</span></div>' : '<div><b>' + daysTxt(r.fridge) + '</b><span>في الثلاجة</span></div>') + '</div>' + (r.why ? '<p class="why">' + esc(r.why) + '</p>' : '') +
       (r.sw ? '<div class="sec"><h3>بدائل</h3>' + Object.keys(r.sw).map(function (k) { return '<label class="swt"><input type="checkbox" data-sw="' + k + '"><span>' + SWAPS[k] + '</span></label>'; }).join('') + '</div>' : '') +
@@ -1602,8 +1641,8 @@ textarea:focus-visible{outline-offset:0}
   // everything that is done before the stove is lit, on one page
   function prepHtml(c) {
     var k = ses();
-    return stepList(c, c.prep).map(function (s, i) {
-      var d = s.its.filter(function (x) { return x.k !== 'بهارات'; })[0], id = 'q' + i, g = s.its.filter(function (x) { return x.a; });
+    return stepList(c, c.prep).map(function (s) {
+      var i = s.id, d = s.its.filter(function (x) { return x.k !== 'بهارات'; })[0], id = 'q' + i, g = s.its.filter(function (x) { return x.a; });
       if (!s.mix.length && (g.length < 3 || !/اخلط|اخفق|قلّب|تبّل|رجّ|اطحن|ذوّب|اعجن|افرك/.test(s.p))) g = [];   // a sauce or a marinade: each part in its dish
       // the dish in front: the food that is named first; a mixture of spices when only spices go into it, or the largest of two
       var all = g.length > 2 && g.every(function (x) { return /^spice-/.test(picOf(x.k)); }), n0 = s.its[0] && s.its[0].k,
@@ -1634,7 +1673,7 @@ textarea:focus-visible{outline-offset:0}
     if (c.sauce) return;
     var r = c.o, e = c.e; $('s-pr').textContent = e.m[1];
     each('#sheet [data-goal]', function (b) { b.setAttribute('aria-pressed', String(b.dataset.goal === e.o.goal)); });
-    each('#sheet [data-cook]', function (b) { b.setAttribute('aria-pressed', String((b.dataset.cook === 'foodi') === fdOn(r))); });
+    each('#sheet [data-way]', function (b) { var j = +b.dataset.way, n = b.dataset.to === '0'; b.setAttribute('aria-pressed', String(inF(r, j) !== n)); if (n) b.textContent = condTxt(r.ways[j][1], e, r); });
     each('#sheet [data-sw]', function (x) { x.checked = !!e.o.sw[x.dataset.sw]; });
     var sel = W.sel[r.id] || {}; each('#sheet [data-ssel]', function (b) { b.setAttribute('aria-pressed', String(!!sel[b.dataset.ssel])); });
     if ((el = $('s-stotal'))) { var st = sauceTotal(r, e); el.hidden = !st; el.innerHTML = st; }
@@ -1670,18 +1709,41 @@ textarea:focus-visible{outline-offset:0}
 
   // ---------- cooking. Every dish and every sauce keeps its own place and its own clocks, so two can be on the stove at once;
   // a clock keeps running whatever page is open. A place is kept for twelve hours.
-  var CKK = 'prepbook.ar.cook.v2', CKS = {}, CK = null, steps = [], tick = null, lock = null, au = null;
-  (function () { var x = store(CKK) || {}; Object.keys(x).forEach(function (k) { if (isKey(k) && x[k] && Date.now() - (x[k].at || 0) < 432e5) { x[k].t = x[k].t || {}; x[k].pt = x[k].pt || {}; CKS[k] = x[k]; } }); try { localStorage.removeItem('prepbook.ar.cook.v1'); } catch (e) {} })();
-  function sig() { return openKind === 'recipe' ? JSON.stringify([eff(byId[openId]).o, fdOn(byId[openId])]) : ''; }
+  // Kept of a dish: i, the step he is at; t, its clocks, and pt, what is ready, both under the number the step has in the book; ord, the order of
+  // the steps if a change of place has moved some.
+  var CKK = 'prepbook.ar.cook.v3', CKS = {}, CK = null, steps = [], tick = null, lock = null, au = null;
+  (function () {
+    var x = store(CKK), old = !x && store('prepbook.ar.cook.v2');
+    Object.keys(x || old || {}).forEach(function (h) {
+      var s = (x || old)[h], r = byId[h], o, t = {}, pt = {}; if (!isKey(h) || !s || Date.now() - (s.at || 0) >= 432e5) return; s.t = s.t || {}; s.pt = s.pt || {};
+      if (old && r) {   // until Dec 24 they went by the number on the page, and all of a dish was in the Foodi or none of it
+        try { o = JSON.parse(s.o); } catch (e) {} if (!o || !o[0] || !!o[1] !== !!(r.ways && S.useFoodi)) return;
+        var num = function (l) { return l.map(function (z, i) { return i; }).filter(function (i) { return condTxt(l[i], { o: o[0] }, r); }); }, a = num(r.steps), p = num(r.prep || []);
+        Object.keys(s.t).forEach(function (j) { var q = j.charAt(0) === 'p', n = q ? p[+j.slice(1)] : a[+j]; if (n != null) t[(q ? 'p' : '') + n] = s.t[j]; });
+        Object.keys(s.pt).forEach(function (j) { if (p[+j] != null) pt[p[+j]] = 1; }); s.t = t; s.pt = pt; s.o = JSON.stringify(o[0]);
+      }
+      CKS[h] = s;
+    });
+    if (old) store(CKK, CKS); try { localStorage.removeItem('prepbook.ar.cook.v1'); localStorage.removeItem('prepbook.ar.cook.v2'); } catch (e) {}
+  })();
+  function sig() { return openKind === 'recipe' ? JSON.stringify(eff(byId[openId]).o) : ''; }
+  // the steps of a dish as things stand now, by their numbers in the book
+  function idsOf(h, s) {
+    var so = isSauceKey(h), o = so ? bySauce[h.slice(SK.length)] : byId[h], e = so ? { o: { goal: 'bal', sw: {} } } : eff(o); s = s || CKS[h];
+    return ((s && s.ord) || o.steps.map(function (x, i) { return i; })).filter(function (i) { return condTxt(o.steps[i], e, o); });
+  }
+  function stands(h, j) { var o = isSauceKey(h) ? null : byId[h]; return !o || (j.charAt(0) === 'p' ? !!condTxt((o.prep || [])[+j.slice(1)] || '', eff(o), o) : idsOf(h).indexOf(+j) >= 0); }
+  function curId() { return steps[CK.i] ? String(steps[CK.i].id) : ''; }
   // the place in the open dish; other options mean other steps, so they start afresh
   function ses() { var k = CKS[here()], g = sig(); CK = k && k.o === g ? k : { o: g, i: 0, t: {}, pt: {}, pd: 0, at: 0 }; return CK; }
   function saveCook() { CK.at = Date.now(); if (live(CK)) CKS[here()] = CK; else if (CKS[here()] === CK) delete CKS[here()]; store(CKK, CKS); }
   function live(k) { return !!(k.i || k.pd || Object.keys(k.pt).length || Object.keys(k.t).length); }
   function mmss(s) { s = Math.max(0, Math.ceil(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = ('0' + s % 60).slice(-2); return h ? h + ':' + ('0' + m).slice(-2) + ':' + x : m + ':' + x; }
   function left(t) { return t.end ? (t.end - Date.now()) / 1000 : t.left; }
-  function clocks(k) { return Object.keys(k.t).filter(function (j) { return k.t[j].end && !k.t[j].seen; }).map(function (j) { return { j: j, l: left(k.t[j]) }; }).sort(function (a, b) { return a.l - b.l; }); }
+  // (the clock of a way that is not taken now is silent, and is there again when he goes back to it)
+  function clocks(h) { var k = CKS[h]; return Object.keys(k.t).filter(function (j) { return k.t[j].end && !k.t[j].seen && stands(h, j); }).map(function (j) { return { j: j, l: left(k.t[j]) }; }).sort(function (a, b) { return a.l - b.l; }); }
   function openCook() {
-    var c = cur(); ses(); steps = stepList(c, c.main); if (CK.i > steps.length) CK.i = 0; if (!CK.pd) { CK.pd = 1; saveCook(); }
+    var c = cur(); ses(); steps = stepList(c, c.main, CK.ord); if (CK.i > steps.length) CK.i = 0; if (!CK.pd) { CK.pd = 1; saveCook(); }
     var el = $('cook'); el.className = 'cook c-' + c.L[1]; el.hidden = false; paintStep(); startBeat();
   }
   function closeCook() { if ($('cook').hidden) return; $('cook').hidden = true; $('cook').innerHTML = ''; }
@@ -1699,7 +1761,7 @@ textarea:focus-visible{outline-offset:0}
   function fOf(s) { var x = s.its.filter(function (y) { return y.k !== 'بهارات' && y.k !== 'ماء' && y.k !== 'olive_oil'; })[0]; return x ? ' data-f="' + esc(x.k) + '"' : ''; }
   function stageHtml(s, c) {
     if (s.mix.length) return mixHtml(s.mix, s.its);
-    if (s.w) return '<div class="stage"><button type="button" class="clk" data-timer="' + CK.i + '" data-w="' + s.w + '"' + fOf(s) + '><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94"/><circle class="arc" cx="100" cy="100" r="94" pathLength="100"/></svg><bdi class="clock' + (s.w >= 3600 ? ' h' : s.w >= 600 ? ' m' : '') + '"></bdi><small></small></button>' + (s.its.length ? playHtml(s.its, 1) : '') + '</div>';
+    if (s.w) return '<div class="stage"><button type="button" class="clk" data-timer="' + s.id + '" data-w="' + s.w + '"' + fOf(s) + '><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94"/><circle class="arc" cx="100" cy="100" r="94" pathLength="100"/></svg><bdi class="clock' + (s.w >= 3600 ? ' h' : s.w >= 600 ? ' m' : '') + '"></bdi><small></small></button>' + (s.its.length ? playHtml(s.its, 1) : '') + '</div>';
     if (s.pack) { var add = s.its.filter(function (y) { return y.box; }); return '<div class="stage' + (add.length ? ' two' : '') + '"><img class="pk" src="' + c.img + '" alt="">' + (add.length ? playHtml(add, 1) : '') + '</div>'; }
     if (s.temp) return '<div class="stage">' + plate('<b>' + s.temp + '</b><small>' + (/°/.test(s.temp) ? (/Foodi|Air Fry|Bake|Roast/.test(s.p) ? '<bdi>Foodi</bdi>' : 'الفرن') : '<bdi>Grill</bdi>') + '</small>', '', 'xl') + '</div>';
     if (s.its.length) return '<div class="stage">' + playHtml(s.its) + '</div>';
@@ -1713,9 +1775,9 @@ textarea:focus-visible{outline-offset:0}
     if (!s) { paintDone(c); return; }
     var short = s.mix.length && s.p.length < 40;   // "mix the spices of the rice in a small bowl": a heading over the bowls
     el.innerHTML = '<div class="in"><div class="ctop">' + rb('إغلاق', 'close', 'data-dish="1"') + '<button type="button" class="wh" data-ov="1" aria-label="كل الخطوات، أنت في ' + (i + 1) + ' من ' + n + '">' + (i + 1) + ' من ' + n + ico('list', 22) + '</button><span></span>' + (i ? rb('الخطوة السابقة', 'back', 'data-step="-1"') : '') + '</div>' +
-      '<div class="prog" aria-hidden="true">' + steps.map(function (x, j) { return '<i class="' + (j < i ? 'ok' : j === i ? 'on' : '') + '"></i>'; }).join('') + '</div><div class="tchips" id="tchips"></div>' +
+      '<div class="prog" aria-hidden="true">' + steps.map(function (x, j) { return '<i class="' + (j < i ? 'ok' : j === i ? 'on' : '') + '"></i>'; }).join('') + '</div><div class="tchips" id="tchips"></div>' + (s.ways.length ? waysHtml(c.o, s.ways) : '') +
       '<div class="cbody' + (dir ? dir > 0 ? ' fwd' : ' bwd' : '') + '">' + (short ? '<h2 class="mh" style="--fs:' + fit([s.p.replace(/[:：]\s*$/, '')], 346, 42, 27) + '">' + s.h + '</h2>' : '') + stageHtml(s, c) + (short ? '' : '<h2 class="stx" style="font-size:calc(' + sizeOf(s.p.length) + '*max(var(--k,1),.74)*var(--u))">' + s.h + '</h2>') + '</div>' +
-      '<p class="nxt">' + (nx ? 'بعدها: ' + nx.p.replace(/[:：]$/, '') : 'هذه آخر خطوة.') + '</p><div class="cact">' + (s.w ? '<button type="button" class="rb" data-timer="' + i + '" data-w="' + s.w + '"' + fOf(s) + '></button>' : '') + '<button type="button" class="go" data-step="1"><span>' + (nx ? (s.mix.length ? 'خلطتها' : 'التالي') : 'خلصت') + '</span></button></div></div>';
+      '<p class="nxt">' + (nx ? 'بعدها: ' + nx.p.replace(/[:：]$/, '') : 'هذه آخر خطوة.') + '</p><div class="cact">' + (s.w ? '<button type="button" class="rb" data-timer="' + s.id + '" data-w="' + s.w + '"' + fOf(s) + '></button>' : '') + '<button type="button" class="go" data-step="1"><span>' + (nx ? (s.mix.length ? 'خلطتها' : 'التالي') : 'خلصت') + '</span></button></div></div>';
     paintTimers(); ahead(nx);
     // on a small phone the dishes and the clock give way first
     var bd = el.querySelector('.cbody'), k = 1; el.style.setProperty('--k', 1); while (k > .4 && bd.scrollHeight > bd.clientHeight + 1) { k -= .05; el.style.setProperty('--k', k.toFixed(2)); }
@@ -1738,25 +1800,26 @@ textarea:focus-visible{outline-offset:0}
   }
   // the clocks of other steps and of other dishes, the one that ends first in front
   function chipsHtml() {
-    var el = $('tchips'), h = here(), on = []; if (!el) return;
-    Object.keys(CKS).forEach(function (k) { clocks(CKS[k]).forEach(function (x) { if (k !== h || x.j !== String(CK.i)) on.push({ k: k, j: x.j, l: x.l }); }); });
+    var el = $('tchips'), h = here(), on = [], me = curId(); if (!el) return;
+    Object.keys(CKS).forEach(function (k) { clocks(k).forEach(function (x) { if (k !== h || x.j !== me) on.push({ k: k, j: x.j, l: x.l }); }); });
     on = on.sort(function (a, b) { return a.l - b.l; }).slice(0, 3);
     var g = on.map(function (x) { return x.k + x.j + (x.l <= 0 ? '!' : ''); }).join();
     if (el.dataset.sig !== g) {
       el.dataset.sig = g; el.innerHTML = on.map(function (x) {
         var e = x.k === h ? null : entry(x.k), f = CKS[x.k].t[x.j].f;
-        return '<button type="button" class="tchip' + (x.l <= 0 ? ' end' : '') + (e ? ' c-' + e.c : '') + '" data-clock="' + x.k + '/' + x.j + '" aria-label="' + esc(whichStep(x.k, x.j)) + '">' + (e ? '<img src="' + e.img + '" alt="">' : f ? dish(f, '32px') + '<span>' + esc(nameOf(f)) + '</span>' : '<span>خطوة ' + (+x.j + 1) + '</span>') + '<bdi></bdi></button>';
+        return '<button type="button" class="tchip' + (x.l <= 0 ? ' end' : '') + (e ? ' c-' + e.c : '') + '" data-clock="' + x.k + '/' + x.j + '" aria-label="' + esc(whichStep(x.k, x.j)) + '">' + (e ? '<img src="' + e.img + '" alt="">' : f ? dish(f, '32px') + '<span>' + esc(nameOf(f)) + '</span>' : '<span>خطوة ' + stepNo(x.k, x.j) + '</span>') + '<bdi></bdi></button>';
       }).join('');
     }
     on.forEach(function (x, i) { el.children[i].lastChild.textContent = x.l <= 0 ? 'خلص' : mmss(x.l); });
   }
-  function whichStep(k, j) { return entry(k).name + (j.charAt(0) === 'p' ? '، التحضير' : '، الخطوة ' + (+j + 1)); }
+  function stepNo(h, j) { return idsOf(h).indexOf(+j) + 1; }
+  function whichStep(k, j) { return entry(k).name + (j.charAt(0) === 'p' ? '، التحضير' : '، الخطوة ' + stepNo(k, j)); }
   function beat() {
     var run = 0, rung = 0;
     Object.keys(CKS).forEach(function (k) {
       var s = CKS[k]; Object.keys(s.t).forEach(function (j) {
-        var t = s.t[j]; if (!t.end) return; if (left(t) > 0) { run = 1; return; } if (t.rung) return;
-        t.rung = 1; rung = 1; if (s === CK && openId && here() === k && (!$('cook').hidden && j === String(CK.i) || pane === 'p' && j.charAt(0) === 'p')) t.seen = 1;
+        var t = s.t[j]; if (!t.end || !stands(k, j)) return; if (left(t) > 0) { run = 1; return; } if (t.rung) return;
+        t.rung = 1; rung = 1; if (s === CK && openId && here() === k && (!$('cook').hidden && j === curId() || pane === 'p' && j.charAt(0) === 'p')) t.seen = 1;
         ring(); toast('خلص الوقت: ' + whichStep(k, j));
       });
     });
@@ -1785,7 +1848,34 @@ textarea:focus-visible{outline-offset:0}
     if (!on) { if (lock) { try { lock.release(); } catch (e) {} lock = null; } return; }
     if (navigator.wakeLock && !lock) navigator.wakeLock.request('screen').then(function (l) { if (pane !== 's' && pane !== 'p') l.release(); else { lock = l; l.addEventListener('release', function () { lock = null; }); } }).catch(function () {});
   }
-  function goStep(i) { var was = CK.i; CK.i = Math.max(0, Math.min(steps.length, i)); if (CK.t[CK.i] && CK.t[CK.i].rung) CK.t[CK.i].seen = 1; saveCook(); paintStep(CK.i - was); }
+  function goStep(i) { var was = CK.i, t; CK.i = Math.max(0, Math.min(steps.length, i)); t = CK.t[curId()]; if (t && t.rung) t.seen = 1; saveCook(); paintStep(CK.i - was); }
+  // a part of the dish changes places, on the dish's page or in the middle of cooking. The place in the steps stays; what the new way alone needs
+  // and what lies behind already (heating the oven) comes next; and changing back returns to where he was
+  function setWay(j, f) {
+    var r = byId[openId], h = here(), k, was, now, at, back, all, miss, to; if (inF(r, j) === f) return;
+    k = ses(); was = idsOf(h, k); at = was[k.i]; (W.way[h] = W.way[h] || {})[j] = f ? 1 : 0; wSave();
+    if (!f && r.ways[1] && !inF(r, 1 - j) && was.slice(0, k.i).some(function (i) { return r.steps[i].indexOf('{{w' + (2 - j) + '}}') === 0; })) k.apart = 1;   // the other part is on its way already
+    now = idsOf(h, k);
+    if (k.i && at == null) k.i = now.length;   // all done stays all done
+    else {
+      back = k.was && k.was[j]; all = k.ord || r.steps.map(function (x, i) { return i; }); to = now[0];
+      if (back && back.f === +f && back.to === at && now.indexOf(back.at) >= 0) to = back.at;
+      else if (k.i) {
+        miss = all.slice(0, all.indexOf(at)).filter(function (i) { return now.indexOf(i) >= 0 && was.indexOf(i) < 0; });
+        if (miss.length) { all = all.filter(function (i) { return miss.indexOf(i) < 0; }); all.splice.apply(all, [all.indexOf(at), 0].concat(miss)); k.ord = all; to = miss[0]; now = idsOf(h, k); }
+        else to = all.slice(all.indexOf(at)).filter(function (i) { return now.indexOf(i) >= 0; })[0];
+      }
+      k.i = to == null ? now.length : now.indexOf(to); (k.was = k.was || {})[j] = { f: +!f, at: at, to: to };
+    }
+    if (live(k)) saveCook();
+    if (pane !== 's') { renderScaled(); return; }
+    openCook(); var b = $('cook').querySelector('[data-way="' + j + '"][data-to="' + (+f) + '"]');
+    if (b) b.focus({ preventScroll: true }); else toast(r.ways[j][0] + ' الآن في ' + (f ? 'Ninja\u00a0Foodi' : condTxt(r.ways[j][1], eff(r), r)));
+  }
+  function setAll(f) {   // the switch in the guide: every dish, but a dish that is on the stove stays as it is
+    var keep = {}; Object.keys(CKS).forEach(function (h) { var r = byId[h]; if (r && r.ways) { keep[h] = {}; r.ways.forEach(function (w, j) { keep[h][j] = +inF(r, j); }); } });
+    W.way = keep; wSave(); S.useFoodi = f; if (!f) S.foodi = false; persist(); renderControls(); renderGrid();
+  }
   // all the steps at once, to look ahead or to jump
   function overview(on) {
     var el = $('cook').querySelector('.ov'); if (el) el.remove(); if (!on) { var w = $('cook').querySelector('.wh'); if (w) w.focus({ preventScroll: true }); return; }
@@ -1817,7 +1907,7 @@ textarea:focus-visible{outline-offset:0}
     var el = $('now'), best = null;
     Object.keys(CKS).forEach(function (k) {
       if (openId && (pane === 's' || here() === k)) return;
-      var s = CKS[k], t = clocks(s)[0], w = t ? (t.l <= 0 ? 0 : t.l) : 1e14 - s.at; if (!best || w < best.w) best = { k: k, w: w, t: t, s: s };
+      var s = CKS[k], t = clocks(k)[0], w = t ? (t.l <= 0 ? 0 : t.l) : 1e14 - s.at; if (!best || w < best.w) best = { k: k, w: w, t: t, s: s };
     });
     el.hidden = !best; document.documentElement.classList.toggle('cooking', !!best); if (!best) return;
     var e = entry(best.k), t = best.t, g = best.k + (t ? t.j + (t.l <= 0 ? '!' : '') : '') + best.s.i + (openId ? 'u' + pane : '');
@@ -1831,14 +1921,15 @@ textarea:focus-visible{outline-offset:0}
   function toClock(x) {
     var i = x.lastIndexOf('/'), k = x.slice(0, i), j = x.slice(i + 1), s = CKS[k]; if (!s) return;
     if (j && s.t[j] && s.t[j].rung) s.t[j].seen = 1;
-    var p = j.charAt(0) === 'p' || (!j && !s.pd && !s.i) ? '/p' : '/s'; if (p === '/s' && j) s.i = +j; store(CKK, CKS);
-    if (openId && here() === k) { if (p === '/p') go(k + p, pane === 's'); else if (pane === 's') paintStep(); else go(k + p, pane === 'p'); } else go(k + p, pane === 's' || pane === 'p');
+    var p = j.charAt(0) === 'p' || (!j && !s.pd && !s.i) ? '/p' : '/s'; if (p === '/s' && j) s.i = Math.max(0, idsOf(k).indexOf(+j)); store(CKK, CKS);
+    if (openId && here() === k) { if (p === '/p') go(k + p, pane === 's'); else if (pane === 's') openCook(); else go(k + p, pane === 'p'); } else go(k + p, pane === 's' || pane === 'p');
   }
 
   // ---------- the guide's numbers
   function renderGuide() {
     var p = R.map(function (r) { return r.m[1]; }), f = R.filter(function (r) { return r.foodi.mode !== 'none'; }).length, full = R.filter(function (r) { return r.foodi.mode === 'full'; }).length;
     $('g-protein').textContent = 'من ' + Math.min.apply(0, p) + ' إلى ' + Math.max.apply(0, p) + ' غ لكل وجبة، و' + Math.round(p.reduce(function (a, b) { return a + b; }, 0) / p.length) + ' غ في المتوسط،';
+    each('[data-allf]', function (x) { x.checked = !!S.useFoodi; });
     $('g-foodi').textContent = full + ' ' + pl(full, 'وصفة', 'وصفات') + ' تُطبخ فيه بالكامل، و' + (f - full) + ' أخرى تستخدمه للجزء الرئيسي. لكل منها إعداد ووقت خاصّان بها.';
     $('g-levels').innerHTML = [1, 2, 3, 4, 5].map(function (l) { return '<b>' + LEVEL[l] + '</b><span>' + LEVELWHAT[l] + '</span>'; }).join('');
     each('.gh [data-mot]', function (x) { x.outerHTML = plate(mot(x.dataset.mot)); });
@@ -1923,7 +2014,7 @@ textarea:focus-visible{outline-offset:0}
     else if (d.mstep) setMeals(S.meals + (+d.mstep));
     else if (d.setn) setMeals(+d.setn);
     else if (d.goal) { W.goal = d.goal; wSave(); renderControls(); renderGrid(); renderMine(); if (openId) renderScaled(); }
-    else if (d.cook) { S.useFoodi = d.cook === 'foodi'; if (!S.useFoodi) S.foodi = false; persist(); renderControls(); renderGrid(); renderScaled(); }
+    else if (d.way) setWay(+d.way, d.to === '1');
     else if (t.id === 's-share') { var sr = byId[openId], m = mOf(sr); shareTxt({ title: sr.name, text: sr.name + '، ' + m[0] + ' ' + kcalWord(m[0]) + ' و' + m[1] + ' غ بروتين', url: location.href.split('#')[0] + '#' + sr.id }, 'نُسخ رابط الوصفة'); }
     else if (t.id === 's-send') shareTxt({ text: listText(cur()) }, '');
     else if (t.id === 's-copy') copyTxt(listText(cur()).replace(/\*/g, ''), 'نُسخت القائمة');
@@ -1963,6 +2054,7 @@ textarea:focus-visible{outline-offset:0}
     else if (t.dataset.ick) { if (t.checked) IC[t.dataset.ick] = Date.now(); else delete IC[t.dataset.ick]; icSave(); syncDone(t.closest('.ckl')); }
     else if (t.dataset.ptk) { if (t.checked) CK.pt[t.dataset.ptk] = 1; else delete CK.pt[t.dataset.ptk]; saveCook(); syncDone(t.closest('.ckl')); }
     else if (t.dataset.hidechk) { S.hideChk = t.checked; persist(); applyHide(); }
+    else if (t.dataset.allf) setAll(t.checked);
     else if (t.id === 's-n') t.value = S.meals;
   });
   // in the kitchen a swipe turns the page, the way an Arabic book turns
@@ -1974,7 +2066,7 @@ textarea:focus-visible{outline-offset:0}
     if (x > 0 && CK.i < steps.length) goStep(CK.i + 1); else if (x < 0 && CK.i) goStep(CK.i - 1);
   }, { passive: true });
   document.addEventListener('visibilitychange', function () { if (document.hidden) flushNote(); else { if (pane === 's' || pane === 'p') wake(true); beat(); if (tickNeeded()) startBeat(); } });
-  function tickNeeded() { return Object.keys(CKS).some(function (k) { return clocks(CKS[k]).some(function (x) { return x.l > 0; }); }); }
+  function tickNeeded() { return Object.keys(CKS).some(function (k) { return clocks(k).some(function (x) { return x.l > 0; }); }); }
   window.addEventListener('pagehide', flushNote);
   document.addEventListener('keydown', function (e) {
     var cook = !$('cook').hidden, ov = cook && $('cook').querySelector('.ov');

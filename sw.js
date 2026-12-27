@@ -4,26 +4,24 @@
 // and an unchanged one never is. In the installed app the page asks for all of them once ('warm').
 // Every file is checked against the hash it should have before it is kept, so a copy that is still
 // stale somewhere on the way (a cache, the CDN right after a change) is never stored as the new one.
-const VERSION = '51ba4589022d';
+const VERSION = '609eb029a40c';
 const CORE = {
-"index.html": "a40ea10f3f",
+"index.html": "0961e84deb",
 "data.js": "e63f4ca899",
 "credits.js": "a3e484977d",
-"manifest.webmanifest": "2c1d2fbf08",
+"manifest.webmanifest": "082b1d5dd3",
 "icons/logo-32.png": "67e4becd32",
-"icons/logo-192.png": "3c940925a8",
-"icons/logo-mask-192.png": "d81d2264af",
-"fonts/fonts.css": "d5cadc5eac",
-"fonts/rakkas-arabic-400-normal.woff2": "01ac7bf284",
-"fonts/rakkas-latin-400-normal.woff2": "74ec677ee6",
-"fonts/readex-pro-arabic-400-normal.woff2": "2c23706a72",
-"fonts/readex-pro-arabic-500-normal.woff2": "5e3d5d429f",
-"fonts/readex-pro-arabic-600-normal.woff2": "39fb881337",
-"fonts/readex-pro-arabic-700-normal.woff2": "eb35ca966f",
-"fonts/readex-pro-latin-400-normal.woff2": "e846a3aa9f",
-"fonts/readex-pro-latin-500-normal.woff2": "c555ffb8c6",
-"fonts/readex-pro-latin-600-normal.woff2": "d6318c6fc4",
-"fonts/readex-pro-latin-700-normal.woff2": "35fe80e4ca"
+"icons/logo2-192.png": "4439314508",
+"icons/logo2-mask-192.png": "f02c09163f",
+"fonts/fonts.css": "f700055324",
+"fonts/baloo-bhaijaan-2-arabic-500-normal.woff2": "729c46a012",
+"fonts/baloo-bhaijaan-2-arabic-600-normal.woff2": "dfbc808243",
+"fonts/baloo-bhaijaan-2-arabic-700-normal.woff2": "75bd073fab",
+"fonts/baloo-bhaijaan-2-arabic-800-normal.woff2": "4a4b0fd181",
+"fonts/baloo-bhaijaan-2-latin-500-normal.woff2": "17e92182c2",
+"fonts/baloo-bhaijaan-2-latin-600-normal.woff2": "744505e5e4",
+"fonts/baloo-bhaijaan-2-latin-700-normal.woff2": "e565e8a39a",
+"fonts/baloo-bhaijaan-2-latin-800-normal.woff2": "2ae4cea76d"
 };
 const IMGS = {
 "cut/arayes-beef-pita.webp": "70b205a097",

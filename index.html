@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F7E9BC">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/logo-32.png">
-<link rel="apple-touch-icon" href="icons/logo-apple.png">
+<link rel="apple-touch-icon" href="icons/logo2-apple.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meal Prep">
@@ -20,7 +20,7 @@
 /* Every dish has its colour. The ground only hints at it (--g, and --t one step darker for controls);
    the lettering and the one main button carry it (--d, and --m for the second word); --l lies half way.
    What is cooked with stands in white enamel dishes with a blue rim (--rim), and so do the clock and the figures. */
-:root{--ink:#33241F;--ink2:#66534B;--w:#FFFFFF;--u:calc(min(100vw,460px)/390);--vh:100vh;--rk:'Rakkas','Aref Ruqaa',serif;--sans:'Readex Pro','Segoe UI',Tahoma,sans-serif;--nav:96px;--rim:#23406F;--safe:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root{--ink:#33241F;--ink2:#66534B;--w:#FFFFFF;--u:calc(min(100vw,460px)/390);--vh:100vh;--rk:'Baloo Big','Segoe UI',Tahoma,sans-serif;--sans:'Baloo Text','Segoe UI',Tahoma,sans-serif;--nav:96px;--rim:#23406F;--safe:env(safe-area-inset-bottom,0px);color-scheme:light}
 @supports (height:100svh){:root{--vh:100svh}}
 .c-paprika{--g:#F9DEC8;--t:#EECBAE;--d:#B23712;--m:#D35A2B;--l:#D89174}
 .c-saffron{--g:#F7E9BC;--t:#EAD79C;--d:#A56500;--m:#B67A0B;--l:#D1AC66}
@@ -48,7 +48,7 @@ img{display:block}
 :focus-visible{outline:3px solid var(--d);outline-offset:2px;border-radius:12px}
 .rb:focus-visible,.nav a:focus-visible,.go:focus-visible,.soft:focus-visible{border-radius:50px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.rk{font-family:var(--rk);font-weight:400}
+.rk{font-family:var(--rk);font-weight:800}
 .ic{flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- shared controls */
@@ -56,8 +56,7 @@ img{display:block}
 .rb .ic{stroke-width:2.3}
 .rb i{position:absolute;top:-3px;left:-3px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:var(--d);color:#fff;font:600 13px/21px var(--sans);text-align:center}
 .rb[aria-pressed="true"] .ic,.rb.on .ic{fill:currentColor}
-.go{display:flex;align-items:center;justify-content:center;min-height:62px;padding:0 24px;border-radius:33px;background:var(--d);color:#fff;font:400 29px/1 var(--rk);text-decoration:none;text-align:center}
-.go span{padding-bottom:7px}
+.go{display:flex;align-items:center;justify-content:center;min-height:62px;padding:0 24px;border-radius:33px;background:var(--d);color:#fff;font:800 29px/1 var(--rk);text-decoration:none;text-align:center}
 .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 20px;border-radius:26px;background:var(--t);color:var(--ink);font-size:16px;font-weight:600;line-height:1.35;text-decoration:none;text-align:center}
 .link{min-height:44px;padding:0 6px;font-size:15.5px;font-weight:600;color:var(--d);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .link.lng{text-align:right}
@@ -79,7 +78,8 @@ img{display:block}
 
 /* ---------- page head: name, two round buttons, words to choose a kind */
 .top{display:flex;align-items:center;gap:10px;min-height:66px;padding:14px 20px 0 16px;background:var(--g);transition:background-color .25s}
-.top h1{flex:1;font:400 40px/52px var(--rk);color:var(--ink);white-space:nowrap}
+.top h1{flex:1;font:800 40px/52px var(--rk);color:var(--ink);white-space:nowrap}
+#view-mine .top{padding-bottom:8px}   /* room for the dots under the last letter */
 .bar{position:sticky;top:0;z-index:300;display:flex;align-items:center;background:var(--g);transition:background-color .25s}
 .tabs{flex:1;display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding:0 20px}
 .tabs::-webkit-scrollbar{display:none}
@@ -105,7 +105,7 @@ img{display:block}
 /* ---------- what to cook next */
 .pick{position:relative;height:calc((352 + var(--up,0))*var(--u));overflow:hidden;background:var(--g);color:var(--d)}
 .pick small{position:absolute;right:calc(20*var(--u));top:calc(2*var(--u));font-size:16.5px;line-height:24px;font-weight:600;color:var(--ink)}
-.pick h2{position:absolute;z-index:2;right:calc(20*var(--u));top:calc((30 + var(--up,0))*var(--u));font:400 calc(var(--fs,60)*var(--u))/1.16 var(--rk);white-space:nowrap}
+.pick h2{position:absolute;z-index:2;right:calc(20*var(--u));top:calc((30 + var(--up,0))*var(--u));font:800 calc(var(--fs,60)*var(--u))/1.16 var(--rk);white-space:nowrap}
 .pick .bx{width:calc(352*var(--u));left:calc(-58*var(--u));top:auto;bottom:calc(-10*var(--u));transform:rotate(-8deg)}
 .pick div{position:absolute;right:calc(20*var(--u));bottom:calc(24*var(--u));z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:14px;pointer-events:none}
 .pick p{font-size:16.5px;line-height:1.4;font-weight:500;color:var(--ink)}
@@ -116,7 +116,7 @@ img{display:block}
 .band{position:relative;height:calc(172*var(--u));background:var(--g);color:var(--d);z-index:calc(250 - var(--i,0))}
 .band:last-child{height:calc(172*var(--u) + var(--nav) + var(--safe))}
 .hasq #grid .band:last-child{height:calc(172*var(--u))}
-.subh{position:relative;z-index:260;padding:22px 20px 12px;font:400 34px/44px var(--rk);color:var(--d);background:var(--g)}
+.subh{position:relative;z-index:260;padding:22px 20px 12px;font:800 34px/44px var(--rk);color:var(--d);background:var(--g)}
 /* the first one stands clear of the bar above it */
 .band:first-child{height:calc(190*var(--u))}
 .band:first-child:last-child{height:calc(190*var(--u) + var(--nav) + var(--safe))}
@@ -126,7 +126,7 @@ img{display:block}
 .bx{position:absolute;max-width:none;width:calc(311*var(--u));left:calc(-71*var(--u));top:calc(-18*var(--u));height:auto;aspect-ratio:1160/860;transform:rotate(9deg);pointer-events:none}
 .band:nth-child(odd) .bx{transform:rotate(-9deg)}
 .bt{position:absolute;right:calc(20*var(--u));top:0;height:calc(172*var(--u));display:flex;flex-direction:column;justify-content:center;gap:calc(7*var(--u))}
-.band h3{font:400 calc(var(--fs,46)*var(--u))/1.13 var(--rk);white-space:nowrap}
+.band h3{font:800 calc(var(--fs,46)*var(--u))/1.13 var(--rk);white-space:nowrap}
 .band h3 span{display:block}
 .band p{font-size:calc(16*var(--u));line-height:1.32;font-weight:500;color:var(--ink)}
 .mk{display:inline-flex;align-items:center;gap:7px;margin-inline-start:9px;color:var(--d);font-weight:700;vertical-align:-2px}
@@ -137,7 +137,7 @@ img{display:block}
 .sband:first-child .bx{top:calc(-9*var(--u))}
 .sband{z-index:calc(10 + var(--i,0))}
 .none{padding:46px 24px calc(60px + var(--nav));text-align:center;font-size:18px;line-height:1.6;background:var(--g)}
-.none b{display:block;margin-bottom:8px;font:400 34px/1.35 var(--rk);color:var(--d)}
+.none b{display:block;margin-bottom:8px;font:800 34px/1.35 var(--rk);color:var(--d)}
 .none .go,.none .soft{margin:18px auto 0;width:min(100%,320px);display:flex}
 
 /* ---------- bottom menu */
@@ -160,13 +160,13 @@ img{display:block}
 .first{display:flex;flex-direction:column;min-height:calc(var(--vh) - 94px - var(--safe))}
 .pad{padding-bottom:calc(var(--nav) + var(--safe))}
 .dt{font-size:16px;font-weight:500;white-space:nowrap}
-.big{position:relative;z-index:2;padding:0 calc(20*var(--u));font:400 16px/1 var(--rk);color:var(--d)}
+.big{position:relative;z-index:2;padding:0 calc(20*var(--u));font:800 16px/1 var(--rk);color:var(--d)}
 .big span{display:block;white-space:nowrap}
 .big .l1{font-size:calc(var(--f1,138)*var(--u));line-height:.9}
 .big .l2{font-size:calc(var(--f2,82)*var(--u));line-height:1.04;color:var(--m)}
 .prot{position:absolute;z-index:2;left:calc(22*var(--u));top:calc(var(--py,226)*var(--u) - 27px);display:flex;align-items:baseline;gap:6px;font-size:15px}
 .np+.prot{display:none}
-.prot b{font:400 38px/1 var(--rk);color:var(--d)}
+.prot b{font:800 38px/1 var(--rk);color:var(--d)}
 .pic{position:relative;flex:1 0 auto;height:var(--hb);display:flex;align-items:center}
 .pic img{position:absolute;max-width:none;width:calc(var(--hb)*1.43);left:calc(50% - var(--hb)*.715);top:calc(50% - var(--hb)*.53);height:auto;transform:rotate(9deg)}
 .pic.sp img{width:calc(var(--hb)*1.22);left:calc(50% - var(--hb)*.61);top:calc(50% - var(--hb)*.51);transform:none}
@@ -174,25 +174,25 @@ img{display:block}
 .stp{display:flex;align-items:center;justify-content:space-between;height:calc(62*var(--u))}
 .stp .rb{width:calc(58*var(--u));height:calc(58*var(--u))}
 .stp .rb .ic{width:28px;height:28px;stroke-width:2.8}
-.stp label{display:flex;align-items:baseline;justify-content:center;gap:10px;font:400 40px/60px var(--rk)}
-.stp input{width:1.4em;padding:0;border:0;background:none;text-align:center;font:400 64px/60px var(--rk);color:var(--d);appearance:textfield;-moz-appearance:textfield;border-radius:14px}
+.stp label{display:flex;align-items:baseline;justify-content:center;gap:10px;font:800 40px/60px var(--rk)}
+.stp input{width:1.4em;padding:0;border:0;background:none;text-align:center;font:800 64px/60px var(--rk);color:var(--d);appearance:textfield;-moz-appearance:textfield;border-radius:14px}
 .stp input::-webkit-inner-spin-button{appearance:none;margin:0}
 .stow{margin:calc(-9*var(--u)) 0 calc(2*var(--u));height:calc(23*var(--u));font-size:15.5px;line-height:calc(23*var(--u));font-weight:500;text-align:center;white-space:nowrap}
 .stow b{font-weight:700;color:var(--d)}
 .stow .link{min-height:0;padding:0 8px;font-size:15.5px;line-height:inherit}
 .act{position:sticky;z-index:8;bottom:0;display:flex;gap:10px;margin-top:auto;padding:10px 16px calc(18px + var(--safe));background:var(--g)}
 .act .go{flex:1;min-height:66px;font-size:32px}
-.act .go.lng{font-size:25px;padding:0 14px}
-.act .soft{flex:.86;min-height:66px;padding:0 12px 7px;border-radius:33px;font:400 27px/1 var(--rk);color:var(--d)}
+.act .go.lng{flex:1.3;font-size:min(23px,5.5vw);padding:0 10px;white-space:nowrap}
+.act .soft{flex:.86;min-height:66px;padding:0 12px;border-radius:33px;font:800 27px/1 var(--rk);color:var(--d)}
 .more{padding:6px 20px 16px}
 .sec{padding:22px 0 0}
-.sec>h3,.h3{font:400 33px/44px var(--rk);color:var(--d)}
+.sec>h3,.h3{font:800 33px/44px var(--rk);color:var(--d)}
 .sec p{font-size:17px;line-height:1.6}
 .blurb{font-size:18px;line-height:1.62;text-wrap:pretty}
 /* calories, with where they come from as the rim of the plate */
 .nut{display:flex;align-items:center;gap:22px;padding:22px 4px 4px}
 .rim{position:relative;flex:none;width:152px;height:152px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,#fff 0 60%,#EEF0F4 71%,#fff 74% 76%,transparent 76.6%),conic-gradient(var(--d) 0 calc(var(--a) - .9%),#fff 0 var(--a),var(--l) 0 calc(var(--b) - .9%),#fff 0 var(--b),var(--t) 0 99.1%,#fff 0);box-shadow:0 0 0 3.5px var(--rim),0 9px 18px 1px rgba(60,35,15,.26)}
-.rim b{font:400 46px/40px var(--rk);color:var(--d)}
+.rim b{font:800 46px/40px var(--rk);color:var(--d)}
 .rim span{font-size:14.5px;line-height:20px}
 .nut em{font-style:normal;font-size:14px;font-weight:600;color:var(--ink2);direction:ltr;unicode-bidi:isolate}
 .rim em{position:absolute;bottom:27px;font-size:13px;line-height:15px}
@@ -200,7 +200,7 @@ img{display:block}
 .nut li{position:relative;padding-inline-start:23px;font-size:17px;line-height:39px;white-space:nowrap}
 .nut li::before{content:"";position:absolute;right:0;top:13px;width:13px;height:13px;border-radius:50%;background:var(--d)}
 .nut .k::before{background:var(--l)}.nut .f::before{background:var(--t);box-shadow:inset 0 0 0 1.5px var(--l)}
-.nut li b{font:400 30px/1 var(--rk);color:var(--d);margin-inline-end:2px}
+.nut li b{font:800 30px/1 var(--rk);color:var(--d);margin-inline-end:2px}
 .nut li em{margin-right:7px}
 @media (max-width:380px){.nut{gap:12px;padding-left:0;padding-right:0}.rim{width:132px;height:132px}.rim b{font-size:41px}.rim em{bottom:20px}}
 .why{padding-top:14px;text-align:center;font-size:16px;color:var(--ink2);text-wrap:balance}
@@ -232,7 +232,7 @@ img{display:block}
 #s-tips p{padding:10px 0;border-bottom:1.5px solid var(--t)}
 #s-tips p:last-child{border:0;padding-bottom:0}
 .det{margin-top:22px;border-radius:26px;background:var(--t)}
-.det summary{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:0 20px 5px;font:400 27px/1 var(--rk);color:var(--d);cursor:pointer;list-style:none}
+.det summary{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:0 20px;font:800 25px/1 var(--rk);color:var(--d);cursor:pointer;list-style:none}
 .det summary::-webkit-details-marker{display:none}
 .det summary svg{transition:transform .2s;margin-top:6px}
 .det[open] summary svg{transform:rotate(180deg)}
@@ -254,7 +254,7 @@ textarea{display:block;width:100%;min-height:92px;margin-top:4px;padding:13px 16
 textarea:focus-visible{outline-offset:0}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:14px}
 .pn a{padding:12px 16px;border-radius:22px;background:var(--t);text-decoration:none;font-size:14.5px;line-height:21px}
-.pn b{display:block;font:400 23px/29px var(--rk);color:var(--d)}
+.pn b{display:block;font:800 20px/26px var(--rk);color:var(--d)}
 .pn a:last-child{text-align:left}
 
 /* ---------- an enamel dish: a painted bowl (food/) inside the rim that is drawn here; a plate holds a drawing or a figure */
@@ -276,12 +276,11 @@ textarea:focus-visible{outline-offset:0}
 
 /* ---------- lists */
 .ph{display:flex;align-items:center;gap:10px;min-height:104px;padding:26px 20px 10px 16px}
-#p-prep .ph{padding-top:36px}   /* the word on it is a tall one */
 .ph>div{flex:1;min-width:0}
-.ph h2{font:400 46px/52px var(--rk);color:var(--d);white-space:nowrap}
+.ph h2{font:800 46px/52px var(--rk);color:var(--d);white-space:nowrap}
 .ph span{display:block;font-size:16.5px;line-height:24px;font-weight:500}
 .aisle{background:var(--g);padding:16px 0 14px}
-.aisle h3{padding:0 20px 2px;font:400 32px/42px var(--rk);color:var(--d)}
+.aisle h3{padding:0 20px 2px;font:800 32px/42px var(--rk);color:var(--d)}
 .li{padding:0 20px}
 .li li+li{border-top:1.5px solid var(--t)}
 .li label{display:flex;align-items:center;gap:15px;min-height:74px;padding:9px 0;cursor:pointer}
@@ -300,7 +299,7 @@ textarea:focus-visible{outline-offset:0}
 .sg .am b{font-size:18px}
 .tools{padding:14px 20px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
 .tools .swt{flex:1 1 100%}
-.ckdone{padding:36px 20px 20px;font:400 32px/1.4 var(--rk);color:var(--d);text-align:center}
+.ckdone{padding:36px 20px 20px;font:800 32px/1.4 var(--rk);color:var(--d);text-align:center}
 
 /* ---------- getting it ready: everything before the stove is lit, on one page */
 .pr{padding:0 20px 14px}
@@ -338,13 +337,14 @@ textarea:focus-visible{outline-offset:0}
 .stage{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(18px*var(--k,1));padding:14px 0 10px}
 .xl.ds{--z:calc(214*var(--k,1)*var(--u))}
 .xl.ds svg{width:76%;height:76%;stroke-width:2.5}
-.xl.ds b{font:400 calc(78*var(--k,1)*var(--u))/.95 var(--rk);direction:ltr}
+.xl.ds b{font:800 calc(78*var(--k,1)*var(--u))/.95 var(--rk);direction:ltr}
 .xl.ds small{font-size:17px;font-weight:600;color:var(--ink)}
 .clk{position:relative;width:calc(246*var(--k,1)*var(--u));height:calc(246*var(--k,1)*var(--u));border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,#fff 0 66%,#EFF1F5 79%,#D9DCE3 86%,#FBFCFD 89%,#fff);box-shadow:0 0 0 1px var(--rim),0 calc(12*var(--u)) calc(24*var(--u)) 2px rgba(60,35,15,.28)}
 .clk>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke:var(--rim);stroke-width:4.500}
 .clk .arc{stroke:var(--d);stroke-width:12;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,100));opacity:0;transition:stroke-dashoffset .5s linear}
 .clk[data-st="on"] .arc,.clk[data-st="hold"] .arc{opacity:1}
-.clock{font:400 calc(88*var(--k,1)*var(--u))/.98 var(--rk);color:var(--d);direction:ltr}
+.clk[data-st="on"] .clock,.clk[data-st="hold"] .clock{font-variant-numeric:tabular-nums;letter-spacing:-.025em}   /* digits of one width: a running clock stands still */
+.clock{font:800 calc(88*var(--k,1)*var(--u))/.98 var(--rk);color:var(--d);direction:ltr}
 .clock.m{font-size:calc(77*var(--k,1)*var(--u))}
 .clock.h{font-size:calc(64*var(--k,1)*var(--u))}
 .clk small{display:flex;align-items:center;gap:6px;margin-bottom:calc(-10px*var(--k,1));font-size:16px;font-weight:600;color:var(--ink)}
@@ -376,14 +376,14 @@ textarea:focus-visible{outline-offset:0}
 .cact .rb{width:76px;height:76px;background:var(--w);color:var(--ink)}
 .cact .rb .ic{width:32px;height:32px;stroke-width:3}
 .cact .go{flex:1;min-height:76px;border-radius:38px;font-size:38px}
-.mh{padding-top:12px;font:400 calc(var(--fs,42)*var(--u))/1.32 var(--rk);color:var(--d)}
+.mh{padding-top:12px;font:800 calc(var(--fs,42)*var(--u))/1.32 var(--rk);color:var(--d)}
 .mix{flex:1 0 auto;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:calc(12px*max(var(--k,1),.4)) 8px;padding:8px 0 6px}
 .mix>div{min-width:calc(100*var(--u));max-width:180px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}
 .mix .ds{margin-bottom:7px}
 .mix>div>span:not(.ds){font-size:16px;line-height:20px;font-weight:600}
 .mix p b{font-size:22px;color:var(--d)}
 .fin{flex:1;min-height:0;overflow-y:auto;padding:calc(12*var(--u)) 20px 0;text-align:center}
-.fin h2{font:400 calc(74*var(--u))/1.15 var(--rk);color:var(--d)}
+.fin h2{font:800 calc(74*var(--u))/1.15 var(--rk);color:var(--d)}
 .fin .pk{width:min(78%,300px);margin:-4px auto 6px}
 .fin .keep{max-width:400px;margin:0 auto;text-align:right}
 .fin .link{min-height:32px;padding:0}
@@ -393,7 +393,7 @@ textarea:focus-visible{outline-offset:0}
 .ov>.in>.soft{align-self:flex-start;margin:0 20px 8px}
 .ov li button{display:flex;gap:14px;width:100%;padding:13px 20px;font-size:17px;line-height:1.5;text-align:right}
 .ov li b{color:var(--d);font-weight:700}
-.ov li button>b{flex:none;min-width:30px;font:400 32px/28px var(--rk)}
+.ov li button>b{flex:none;min-width:30px;font:800 32px/28px var(--rk)}
 .ov .ok{opacity:.55}
 .ov .on{background:var(--t);font-weight:600}
 
@@ -401,7 +401,7 @@ textarea:focus-visible{outline-offset:0}
 .now{position:fixed;z-index:450;left:50%;bottom:calc(92px + var(--safe));transform:translateX(-50%);width:min(calc(100vw - 28px),440px);display:flex;align-items:center;border-radius:36px;background:var(--d);color:#fff;box-shadow:0 8px 24px rgba(60,30,20,.3)}
 .now .nwb{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:66px;text-align:right}
 .now img{flex:none;width:104px;height:auto;margin:-14px -6px -14px 0;transform:rotate(-6deg)}
-.now b{display:block;overflow:hidden;margin:-9px 0 -3px;padding:9px 0 3px;font:400 24px/30px var(--rk);white-space:nowrap;text-overflow:ellipsis}   /* the tall letters need the room */
+.now b{display:block;overflow:hidden;margin:-9px 0 -3px;padding:9px 0 3px;font:800 min(23px,5.6vw)/30px var(--rk);white-space:nowrap;text-overflow:ellipsis}   /* the tall letters need the room */
 .now span{min-width:0}
 .now small{display:block;font-size:16px;font-weight:600;line-height:22px;font-variant-numeric:tabular-nums}
 .now .rb{width:52px;height:52px;margin-left:7px;background:none;color:#fff}
@@ -410,7 +410,7 @@ textarea:focus-visible{outline-offset:0}
 .now.up{z-index:520;top:14px;right:0;bottom:auto;left:0;width:max-content;max-width:calc(100vw - 148px);margin:0 auto;transform:none}
 .now.up .nwb{height:52px;padding-left:16px}
 .now.up img{width:78px}
-.now.up b{font-size:19px;line-height:22px}
+.now.up b{font-size:min(18px,4.4vw);line-height:22px}
 .now.up small{font-size:15px;line-height:19px;white-space:nowrap}
 .now.up .rb{display:none}
 .now.low{z-index:520;bottom:calc(106px + var(--safe))}
@@ -430,7 +430,7 @@ textarea:focus-visible{outline-offset:0}
 .tr{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;padding:14px 20px;background:var(--g);color:var(--ink);text-decoration:none}
 .tr img{width:122px;height:auto;margin:-8px -14px -12px 0}
 .tr.so img{width:98px;margin:-6px 2px -8px 10px}
-.tr h3{font:400 31px/1.2 var(--rk);color:var(--d)}
+.tr h3{font:800 31px/1.2 var(--rk);color:var(--d)}
 .tr .st{display:flex;align-items:center;gap:2px;font-size:15px;font-weight:500;flex-wrap:wrap}
 .tr .st svg{width:19px;height:19px;fill:var(--t)}
 .tr .st svg.y{fill:var(--d)}
@@ -439,8 +439,8 @@ textarea:focus-visible{outline-offset:0}
 
 /* ---------- the guide: a band for every subject, opened by a tap */
 .gb{position:relative;background:var(--g)}
-.gh{display:flex;align-items:center;gap:16px;width:100%;min-height:calc(118*var(--u));padding:14px 20px 18px 18px;text-align:right}
-.gh h2{flex:1;font:400 calc(39*var(--u))/1.18 var(--rk);color:var(--d);text-wrap:balance}
+.gh{display:flex;align-items:center;gap:12px;width:100%;min-height:calc(118*var(--u));padding:14px 20px 18px 18px;text-align:right}
+.gh h2{flex:1;font:800 calc(30*var(--u))/1.25 var(--rk);color:var(--d);text-wrap:balance}
 .gh .ds{--z:calc(82*var(--u));transition:transform .2s}
 .gh[aria-expanded="true"] .ds{transform:rotate(-12deg)}
 .gc{max-width:760px;padding:0 20px 34px}
@@ -452,7 +452,7 @@ textarea:focus-visible{outline-offset:0}
 .gc li b:first-child{display:block;font-weight:700;color:var(--d)}
 .gc ol{counter-reset:s}
 .gc ol li{counter-increment:s;padding-inline-start:50px;position:relative}
-.gc ol li::before{content:counter(s);position:absolute;right:0;top:6px;width:40px;font:400 44px/1 var(--rk);color:var(--m)}
+.gc ol li::before{content:counter(s);position:absolute;right:0;top:6px;width:40px;font:800 44px/1 var(--rk);color:var(--m)}
 .lv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline}
 .lv b{font-weight:700;color:var(--d)}
 .wk5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px;text-align:center;font-size:14.5px;line-height:22px}
@@ -503,6 +503,7 @@ textarea:focus-visible{outline-offset:0}
  #p-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);grid-template-rows:auto auto 1fr;column-gap:40px;padding:0 30px}
  .hero{grid-column:1;grid-row:1/4;position:sticky;top:0;height:100vh;min-height:560px;--hb:min(56vh,410px,calc((100vw - 460px)*.66));overflow:visible}
  .hero{--u:1.05px}
+ .two .hero{--hb:min(56vh,410px,calc((100vw - 460px)*.66))}
  .prot{left:0}
  .first{display:contents}
  .hero .x1{right:0}.hero .x2{left:0}
@@ -520,7 +521,7 @@ textarea:focus-visible{outline-offset:0}
  .pick div{right:28px;bottom:34px}
  .pick p{font-size:19px}
  .gh,.gc,.gfoot{padding-right:28px;padding-left:28px}
- .gh{justify-content:flex-start}.gh h2{flex:none}
+ .gh{justify-content:flex-start}.gh h2{flex:none;font-size:37px}
  #mine-ask{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
  .tr{padding:16px 28px}
  #tried-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
@@ -968,12 +969,12 @@ textarea:focus-visible{outline-offset:0}
 
   // ---------- big lettering: every word as large as its place allows
   var ctx = null;
-  function wide(t, px) { if (!ctx) ctx = document.createElement('canvas').getContext('2d'); ctx.font = px + 'px Rakkas'; return ctx.measureText(t).width; }
+  function wide(t, px) { if (!ctx) ctx = document.createElement('canvas').getContext('2d'); ctx.font = '800 ' + px + 'px "Baloo Big"'; return ctx.measureText(t).width; }
   function fit(words, room, max, min) { var w = 0; words.forEach(function (t) { w = Math.max(w, wide(t, 100)); }); return Math.max(min || 20, Math.min(max, Math.floor(room / w * 1000) / 10)); }
   // tall letters under a low tail: how much further down the second word has to sit (px at the given sizes and line heights)
   function clear2(a, fa, la, b, fb, lb) {
     wide(a, 100); var ma = ctx.measureText(a), mb = ctx.measureText(b), A = (ma.fontBoundingBoxAscent || 95) / 100, D = (ma.fontBoundingBoxDescent || 55) / 100;
-    var base = function (f, l) { return (l - (A + D) * f) / 2 + A * f; }, have = la - base(fa, la) + base(fb, lb), need = (ma.actualBoundingBoxDescent * fa + mb.actualBoundingBoxAscent * fb) / 100 + 1;
+    var base = function (f, l) { return (l - (A + D) * f) / 2 + A * f; }, have = la - base(fa, la) + base(fb, lb), need = (ma.actualBoundingBoxDescent * fa + mb.actualBoundingBoxAscent * fb) / 100 + 5;
     return Math.max(0, Math.round((need - have) * 10) / 10);
   }
   // where the letters stand in a line of the given height
@@ -982,7 +983,7 @@ textarea:focus-visible{outline-offset:0}
   function under(t, f, y0, both) {
     var iw = window.innerWidth, big = iw >= 760, u = big ? 1.05 : Math.min(iw, 460) / 390, k = .5, W = 230, H = 130, X = 205, B = 90, need = 0, r = 24 / u + 5, cy = 40 / u, cs = [(big ? 24 : 40) / u], c = under.c || (under.c = document.createElement('canvas')), g, d, x, y, s;
     if (both && !big) cs.push((iw - 40) / u);
-    c.width = W; c.height = H; g = c.getContext('2d', { willReadFrequently: true }); g.font = f * k + 'px Rakkas'; g.direction = 'rtl'; g.textAlign = 'right'; g.fillText(t, X, B);
+    c.width = W; c.height = H; g = c.getContext('2d', { willReadFrequently: true }); g.font = '800 ' + f * k + 'px "Baloo Big"'; g.direction = 'rtl'; g.textAlign = 'right'; g.fillText(t, X, B);
     try { d = g.getImageData(0, 0, W, H).data; } catch (e) { return 0; }
     for (x = 0; x < W; x++) {
       for (y = 0; y < H && d[(y * W + x) * 4 + 3] < 60; y++);
@@ -1552,10 +1553,11 @@ textarea:focus-visible{outline-offset:0}
     });
     return out;
   }
+  function second(b) { var f = fit([b], 234, 78, 30); return f >= 56 ? f : fit([b], 344, 78, 30); }   // a little smaller where that leaves room for the protein beside it
   function bigName(L, both) {
     var w = lines(L[0]); if (w.length < 2 && L[0].indexOf(' ') > 0) w = L[0].split(' ');
-    var f1 = fit([w[0]], 350, w[1] ? 138 : 104, 40), b = w.slice(1).join(' '), f2 = b ? fit([b], 344, 82, 34) : 0, g = b ? clear2(w[0], f1, f1 * .9, b, f2, f2 * 1.04) : 0, y = 58 + base(f1, f1 * .9), up = Math.max(rise(w[0], f1, f1 * .9, 10), under(w[0], f1, y, both));
-    bigName.x = g + up; bigName.y = Math.round(b ? 58 + up + f1 * .9 + g + base(f2, f2 * 1.04) : y + up + 60); return '<h2 class="big' + (b && wide(b, f2) > 226 ? ' np' : '') + '" id="s-title" style="--f1:' + f1 + ';--f2:' + f2 + '"><span class="l1"' + (up ? ' style="margin-top:calc(' + up + '*var(--u))"' : '') + '>' + esc(w[0]) + '</span>' + (b ? ' <span class="l2"' + (g ? ' style="margin-top:calc(' + g + '*var(--u))"' : '') + '>' + esc(b) + '</span>' : '') + '</h2>';
+    var f1 = fit([w[0]], 350, w[1] ? 134 : 104, 40), b = w.slice(1).join(' '), f2 = b ? second(b) : 0, g = b ? clear2(w[0], f1, f1 * .9, b, f2, f2 * 1.04) : 0, y = 58 + base(f1, f1 * .9), up = Math.max(rise(w[0], f1, f1 * .9, 10), under(w[0], f1, y, both));
+    bigName.x = g + up; bigName.y = Math.round(b ? 58 + up + f1 * .9 + g + base(f2, f2 * 1.04) : y + up + 60); return '<h2 class="big' + (b && wide(b, f2) > 235 ? ' np' : '') + '" id="s-title" style="--f1:' + f1 + ';--f2:' + f2 + '"><span class="l1"' + (up ? ' style="margin-top:calc(' + up + '*var(--u))"' : '') + '>' + esc(w[0]) + '</span>' + (b ? ' <span class="l2"' + (g ? ' style="margin-top:calc(' + g + '*var(--u))"' : '') + '>' + esc(b) + '</span>' : '') + '</h2>';
   }
   function stepperHtml() { return '<div class="stp">' + rb('علبة أكثر', 'plus', 'data-mstep="1"') + '<label><input id="s-n" type="number" min="1" step="1" inputmode="numeric" aria-label="عدد العلب"><span id="s-u"></span></label>' + rb('علبة أقل', 'minus', 'data-mstep="-1"') + '</div><p class="stow" id="s-stow" aria-live="polite"></p>'; }
 
@@ -2087,7 +2089,7 @@ textarea:focus-visible{outline-offset:0}
   function boot() { renderGuide(); renderControls(); renderGrid(); renderSauces(); renderMine(); route(); rtInit(); applyHide(); beat(); if (tickNeeded()) startBeat(); }
   boot();
   // sizes are measured with the real letters; if they arrive after the first drawing, draw again
-  if (document.fonts && document.fonts.load && !document.fonts.check('40px Rakkas', 'فاهيتا')) document.fonts.load('40px Rakkas', 'فاهيتا').then(function () { renderGrid(); renderSauceGrid(); renderMine(); if (openId && pane === 's') paintStep(); if (openId && !pane) { var i = openId, k = openKind; openId = null; showSheet(k, i); showPane(''); } }).catch(function () {});
+  if (document.fonts && document.fonts.load && !document.fonts.check('800 40px "Baloo Big"', 'فاهيتا')) document.fonts.load('800 40px "Baloo Big"', 'فاهيتا').then(function () { renderGrid(); renderSauceGrid(); renderMine(); if (openId && pane === 's') paintStep(); if (openId && !pane) { var i = openId, k = openKind; openId = null; showSheet(k, i); showPane(''); } }).catch(function () {});
 })();
 </script>
 <script>

@@ -454,7 +454,8 @@ textarea:focus-visible{outline-offset:0}
 
 /* the sheets over a page */
 .lay{position:fixed;inset:0;z-index:700;display:flex;align-items:flex-end;justify-content:center;background:rgba(45,22,12,.45);animation:dim .2s}
-.pan{width:100%;max-width:560px;max-height:calc(100% - 40px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(26px + var(--safe));border-radius:34px 34px 0 0;background:var(--g);animation:rise .28s cubic-bezier(.2,.9,.3,1)}
+.cbody{scrollbar-width:none}
+.pan{scrollbar-width:thin;scrollbar-color:var(--l) transparent;width:100%;max-width:560px;max-height:calc(100% - 40px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(26px + var(--safe));border-radius:34px 34px 0 0;background:var(--g);animation:rise .28s cubic-bezier(.2,.9,.3,1)}
 .lay.st,.lay.st .pan{animation:none}
 @keyframes dim{from{background:transparent}}
 @keyframes rise{from{transform:translateY(90px)}}

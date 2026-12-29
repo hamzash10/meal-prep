@@ -1,0 +1,126 @@
+"""Uses the app on the phone as he would, and looks at what the phone does."""
+import subprocess,sys,time,json,re,os,urllib.request,io
+from PIL import Image
+API=int(sys.argv[1]); PK='io.github.hamzash10.mealprep'; HOME='http://localhost:8080/'; good=bad=0; N=[0]
+def sh(*a,t=60):
+    try: return subprocess.run(['adb',*a],capture_output=True,timeout=t).stdout.decode('utf-8','replace')
+    except subprocess.TimeoutExpired: return ''
+S=lambda c,t=60: sh('shell',c,t=t)
+def shot(n):
+    N[0]+=1; b=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout
+    try: i=Image.open(io.BytesIO(b)).convert('RGB'); i=i.resize((i.width//2,i.height//2),Image.LANCZOS); i.save(f'out/{N[0]:02d}-{n}.jpg',quality=82)
+    except Exception as e: print('  no picture',n,e)
+def chk(n,got,want):
+    global good,bad
+    try: r=want(got) if callable(want) else got==want
+    except Exception as e: r=False; got=[got,repr(e)]
+    if r: good+=1; print('ok   ',n)
+    else: bad+=1; print('FAULT',n,'->',str(got)[:700])
+class Page:
+    """the page inside the app, through its own tools"""
+    def __init__(s): s.ws=None; s.i=0
+    def open(s,tries=40):
+        import websocket
+        for _ in range(tries):
+            p=S(f'pidof {PK}').strip()
+            if p:
+                sh('forward','tcp:9333',f'localabstract:webview_devtools_remote_{p}')
+                try:
+                    L=json.load(urllib.request.urlopen('http://127.0.0.1:9333/json',timeout=5)); L=[x for x in L if x.get('type')=='page' and x.get('webSocketDebuggerUrl')]
+                    if L: s.ws=websocket.create_connection(L[0]['webSocketDebuggerUrl'],timeout=20,suppress_origin=True); return True
+                except Exception: pass
+            time.sleep(1.5)
+        print('  the page cannot be reached'); return False
+    def J(s,x,again=True):
+        try:
+            s.i+=1; s.ws.send(json.dumps({'id':s.i,'method':'Runtime.evaluate','params':{'expression':x,'returnByValue':True,'awaitPromise':True,'userGesture':True}}))
+            while True:
+                m=json.loads(s.ws.recv())
+                if m.get('id')==s.i: r=m.get('result',{}); return r.get('result',{}).get('value') if 'exceptionDetails' not in r else 'ERR '+str(r['exceptionDetails'])[:300]
+        except Exception as e:
+            if again and s.open(8): return s.J(x,False)
+            return 'ERR '+repr(e)
+    def until(s,x,t=30):
+        for _ in range(int(t*2)):
+            if s.J(x) is True: return True
+            time.sleep(.5)
+        return False
+P=Page(); J=P.J
+def ui():
+    S('uiautomator dump /sdcard/u.xml >/dev/null 2>&1'); x=S('cat /sdcard/u.xml'); return [(m.group(1),m.group(2),m.group(3),[int(v) for v in m.group(4,5,6,7)]) for m in re.finditer(r'text="([^"]*)" resource-id="([^"]*)" class="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)]
+def press(*words,t=12):
+    for _ in range(int(t/2)):
+        for a,b,c,d in ui():
+            if a and any(w.lower() in a.lower() for w in words): S(f'input tap {(d[0]+d[2])//2} {(d[1]+d[3])//2}'); time.sleep(1); return a
+        time.sleep(1)
+    print('  not found:',words); return None
+def start(*x): S(f'am start -W -n {PK}/.MainActivity --es home {HOME} '+' '.join(x))
+def notes():
+    """what stands among the notifications now, of this app only"""
+    L=S('dumpsys notification --noredact').splitlines(); i=next((i for i,l in enumerate(L) if 'Notification List:' in l),None); out=[]; mine=False
+    if i is None: return ''
+    for l in L[i+1:]:
+        if l.strip() and not l.startswith('    '): break
+        if 'NotificationRecord(' in l: mine='pkg='+PK in l
+        if mine: out.append(l)
+    return '\n'.join(out)
+def alarms(): return [l.strip() for l in S('dumpsys alarm').splitlines() if 'Alarm{' in l and PK in l and 'WAKEUP' in l]
+def top(): return S("dumpsys activity activities | grep -E 'topResumedActivity|ResumedActivity:' | head -2")
+def awake(): return 'Awake' in S("dumpsys power | grep mWakefulness= | head -1")
+def off():
+    if awake(): S('input keyevent 26'); time.sleep(2)
+print(sh('install','-r','test/MealPrep.apk',t=120).strip()); sh('reverse','tcp:8080','tcp:8080'); S('settings put system screen_off_timeout 600000'); S('settings put secure show_ime_with_hard_keyboard 1'); S('input keyevent 82'); S('wm dismiss-keyguard')
+print('WebView',re.findall(r'versionName=(\S+)',S('dumpsys package com.google.android.webview | grep versionName'))[:1])
+# ---- the first opening
+start(); chk('the page is there',P.open() and P.until("!!document.querySelector('.band')",60),True); time.sleep(4); shot('home'); chk('it knows the app',J("[MealPrepApp.version(),document.getElementById('g-bell').hidden,document.querySelector('#g-bell h2').textContent]"),[1,False,'الجرس'])
+chk('kept for later',P.until("navigator.serviceWorker.ready.then(()=>true)",40),True); print('  letters',J("[...document.fonts].filter(f=>f.status=='loaded').map(f=>f.family+f.weight).join()"))
+print('  size',J("[innerWidth,innerHeight,devicePixelRatio,visualViewport.height].join()"),'state',J("MealPrepApp.state()"))
+# ---- a clock of one minute
+J("location.hash='#sauce-toum/s'"); time.sleep(1.5)
+for _ in range(8):
+    if J("!!document.querySelector('#cook .clk')") is True: break
+    J("document.querySelector('#cook .cact [data-step=\"1\"]').click()"); time.sleep(.6)
+shot('step'); chk('a step with a clock',J("(document.querySelector('.clk')||{}).innerText"),lambda g:bool(re.search(r'\d+:\d\d',g or '')))
+J("document.querySelector('#cook .clk').click()"); time.sleep(2.5); shot('first-clock')
+if API>=33:
+    chk('asks for the notifications',S('dumpsys window | grep -E "mCurrentFocus" | head -2'),lambda g:'ermission' in g); press('Allow'); time.sleep(1.5)
+chk('may ring',json.loads(J("MealPrepApp.state()") or '{}'),{'notes':True,'exact':True,'full':True}); chk('the phone has the alarm',alarms(),lambda g:len(g)==1); print('  ',alarms()[:4],S('dumpsys alarm | grep -A3 -i "next alarm clock" | head -4').strip()); chk('the picture is kept',S(f'run-as {PK} ls files'),lambda g:'pic-' in g)
+left=J("(document.querySelector('.clk')||{}).innerText"); print('   left',left)
+# ---- he leaves the app: the time stands among the notifications, then the screen goes off
+S('input keyevent 3'); time.sleep(2); S('cmd statusbar expand-notifications'); time.sleep(2.5); shot('outside'); chk('it counts outside',notes(),lambda g:'channel=wait' in g or 'wait' in g); S('cmd statusbar collapse'); time.sleep(1); off(); chk('the screen is off',awake(),False)
+t0=time.time()
+while time.time()-t0<90 and not awake(): time.sleep(1)
+chk('the time is through: the screen lights up',awake(),True); time.sleep(3); shot('locked'); chk('its page over the lock',top(),lambda g:'AlarmActivity' in g); n=notes(); chk('the bell',n,lambda g:'bell' in g); print('   sound:',S("dumpsys audio | grep -iE 'USAGE_ALARM' | tail -3").strip()[:400]); print('   lock:',S('dumpsys window | grep -iE "mShowingLockscreen|isKeyguardShowing|mDreamingLockscreen" | head -2').strip())
+# ---- two minutes more on the locked phone
+press('دقيقتين'); time.sleep(2); shot('two-more'); chk('counts again',alarms(),lambda g:len(g)>0); chk('quiet',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g)
+off(); S('input keyevent 224'); time.sleep(1); shot('lock-screen'); S('wm dismiss-keyguard'); time.sleep(1.5); start(); time.sleep(2.5); P.open(8); shot('back'); chk('the page knows of the two minutes',J("[...document.querySelectorAll('#kit .tk,#cook .clk')].map(x=>x.innerText.replace(/\\s+/g,' ')).join('|')"),lambda g:bool(re.search(r'1:[0-5]\d|2:0\d',g))); chk('and they are not told twice',J("MealPrepApp.news()"),'')
+# ---- in front: its own card and bell
+J("location.hash='#recipes'"); time.sleep(1); shot('bar'); t0=time.time()
+while time.time()-t0<150 and J("document.getElementById('alarm').hidden") is not False: time.sleep(1)
+time.sleep(1); shot('card'); chk('in front the page rings',J("!document.getElementById('alarm').hidden"),True); chk('and the phone does not',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g); print('   sound:',S("dumpsys audio | grep -iE 'USAGE_ALARM' | tail -3").strip()[:400]); S('input tap 540 1200'); time.sleep(1); J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()")
+# ---- asleep for long (doze), and answered from the notification; then the app is opened: no bell
+J("location.hash='#sauce-toum/s'"); time.sleep(1.5); J("document.querySelector('#cook .clk').click()"); time.sleep(1); print('   again',J("(document.querySelector('.clk')||{}).innerText")); S('input keyevent 3'); time.sleep(1); off(); S('dumpsys battery unplug'); S('dumpsys deviceidle enable; dumpsys deviceidle force-idle'); print('  ',S('dumpsys deviceidle get deep').strip()); sh('shell',f'am kill {PK}'); t0=time.time()
+while time.time()-t0<215 and not awake(): time.sleep(1)
+chk('rings out of a deep sleep, with the app gone',awake(),True); S('dumpsys deviceidle unforce; dumpsys battery reset'); time.sleep(3); shot('doze'); chk('its page',top(),lambda g:'AlarmActivity' in g); press('الوصفة'); time.sleep(4); shot('opened'); P.open(20); time.sleep(2); chk('opens at the step',J("location.hash"),'#sauce-toum/s'); chk('without a bell',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g)
+# ---- in another app, unlocked: a banner
+J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("document.querySelector('#cook .clk').click()"); time.sleep(1); print('   third',J("(document.querySelector('.clk')||{}).innerText")); S('am start -a android.settings.SETTINGS'); t0=time.time()
+while time.time()-t0<215 and 'bell' not in re.findall(r'channel=(\w+)',notes()): time.sleep(1.5)
+time.sleep(1); shot('banner'); chk('a banner over another app',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' in g); S('cmd statusbar expand-notifications'); time.sleep(2); shot('shade'); print('   pressed',press('تمام')); time.sleep(1.5); chk('answered there: quiet',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g); S('cmd statusbar collapse')
+start(); time.sleep(2.5); P.open(8); shot('answered'); chk('the card is there',J("!document.getElementById('alarm').hidden || /0:00|خلص/.test(document.getElementById('cook').innerText)"),True)
+# ---- the way back, the file, sharing, what comes over
+J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("location.hash='#recipes'"); time.sleep(1); J("document.querySelector('.band a').click()"); time.sleep(1); h=J('location.hash'); S('input keyevent 4'); time.sleep(1.5); chk('back leads to the list',(h!='#recipes',J('location.hash')),lambda g:g[0] and g[1] in('#recipes','')); S('input keyevent 4'); time.sleep(1.5); chk('and then out of the app',top(),lambda g:'MainActivity' not in g)
+start(); time.sleep(2); P.open(8); J("location.hash='#guide'"); time.sleep(1); J("document.querySelector('#g-copy .gh').click()"); J("document.querySelector('[data-bk=save]').click()"); time.sleep(4); shot('save'); print('   pressed',press('SAVE','Save')); time.sleep(3); shot('saved'); f=S("find /sdcard -name 'Meal Prep*.txt' 2>/dev/null").strip(); chk('the file lies there',f,lambda g:'.txt' in g); print('  ',f,S(f"head -c 120 '{f.splitlines()[0]}'") if f else ''); P.open(8)
+J("document.querySelector('[data-bk=load]').click()"); time.sleep(4); shot('load'); print('   pressed',press('Meal Prep 2')); time.sleep(3); P.open(8); shot('loaded'); chk('and is read again',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g); J("(document.querySelector('#lay [data-lx]')||{click(){}}).click()"); time.sleep(1)
+J("location.hash='#recipes'"); time.sleep(.6); J("location.hash='#burger-bowl/i'"); time.sleep(1.2); J("document.getElementById('s-send').click()"); time.sleep(3); shot('share'); S('input keyevent 4'); time.sleep(1)
+d=json.dumps({'app':'meal-prep','at':1767000000000,'data':{'prepbook.ar.ratings.v1':json.dumps({'v':1,'e':{'chicken-kabsa':{'s':5,'n':'طيبة','t':1767000000000}}},ensure_ascii=False),'prepbook.ar.v1':json.dumps({'favs':['burger-bowl']})}},ensure_ascii=False)
+open('/tmp/d.sh','w').write("am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d mealprep://import --es data '"+d+"' "+PK+"\n"); sh('push','/tmp/d.sh','/data/local/tmp/d.sh'); S('sh /data/local/tmp/d.sh'); time.sleep(3); P.open(8); shot('comes-over'); chk('what comes from the browser is shown first',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g and 'تقييم واحد' in g); J("document.querySelector('[data-bk=do]').click()"); time.sleep(5); P.open(20); chk('and taken',J("localStorage['prepbook.ar.ratings.v1']"),lambda g:'chicken-kabsa' in (g or ''))
+# ---- from Chrome itself
+if 'com.android.chrome' in S('pm list packages com.android.chrome'):
+    S("echo 'chrome --disable-fre --no-default-browser-check --no-first-run --force-renderer-accessibility' > /data/local/tmp/chrome-command-line"); S('am set-debug-app --persistent com.android.chrome'); S(f'am start -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d "{HOME}#guide"'); time.sleep(14); shot('chrome'); press('No thanks','Use without an account','Accept'); time.sleep(2)
+    print('   ',press('تطبيق Android')); time.sleep(2); S('input swipe 540 1700 540 900 300'); time.sleep(1.5); shot('chrome-guide'); print('   ',press('انقل ما عندي')); time.sleep(5); shot('chrome-over'); print('   ',top().strip()[:200]); press('Continue','Open','OK',t=4); time.sleep(3); chk('Chrome opens the app',top(),lambda g:PK in g); P.open(8); shot('chrome-arrived'); chk('with what was there',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g)
+else: print('no Chrome on this phone')
+# ---- without a connection
+os.system('kill $(cat server.pid)'); S(f'am force-stop {PK}'); time.sleep(1); start(); P.open(20); chk('opens without a connection',P.until("!!document.querySelector('.band')",25),True); time.sleep(2); shot('offline')
+S(f'pm clear {PK}'); start(); time.sleep(6); shot('never-opened'); chk('never opened and no connection: it says so',' '.join(x[0] for x in ui()),lambda g:'إنترنت' in g)
+print('faults of the app:',S("logcat -d | grep -A12 'FATAL EXCEPTION' | head -60").strip() or 'none')
+print('good',good,'faults',bad)

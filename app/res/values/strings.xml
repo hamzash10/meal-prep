@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app">Meal Prep</string>
+    <string name="ch_bell">الجرس</string>
+    <string name="ch_bell_d">حين يخلص وقت شيء</string>
+    <string name="ch_wait">العدّ</string>
+    <string name="ch_wait_d">ما بقي من الوقت، وأنت خارج التطبيق</string>
+    <string name="ok">تمام</string>
+    <string name="two">زد دقيقتين</string>
+    <string name="open">افتح الوصفة</string>
+    <string name="over">خلص الوقت</string>
+    <string name="lost">لا يوجد إنترنت</string>
+    <string name="lost_d">أول فتحة للتطبيق تحتاج إلى الإنترنت، وبعدها يعمل من دونه.</string>
+    <string name="again">حاول مرة أخرى</string>
+</resources>

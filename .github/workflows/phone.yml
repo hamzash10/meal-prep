@@ -1,0 +1,28 @@
+# Tries the app on a real Android without a screen: test/phone.sh starts it, test/run.py uses it. What it saw goes to the branch android-out-<version>.
+name: phone
+on:
+  push:
+    branches: [android]
+permissions:
+  contents: write
+jobs:
+  phone:
+    if: contains(github.event.head_commit.message, '[phone]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 30]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, path: web }
+      - run: cp -r test/web/. web/
+      - run: bash test/phone.sh ${{ matrix.api }} || true
+      - name: what it saw
+        if: always()
+        run: |
+          mkdir -p out && cd out && git init -q -b out && git add -A
+          git -c user.name=phone -c user.email=phone@localhost commit -q --allow-empty -m "Android ${{ matrix.api }}, run ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:android-out-${{ matrix.api }}

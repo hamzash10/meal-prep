@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- a pot with steam -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M4,11h16v6a3,3 0,0 1,-3 3H7a3,3 0,0 1,-3 -3z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M1.500,11.500h3v2.600h-3zM19.500,11.500h3v2.600h-3z"/>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.900" android:strokeLineCap="round" android:pathData="M8.500,3.200c-1.300,1.500 1.300,2.700 0,4.300M12,2.700c-1.400,1.700 1.400,3 0,4.800M15.500,3.200c-1.300,1.500 1.300,2.700 0,4.300"/>
+</vector>

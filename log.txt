@@ -1,0 +1,35 @@
+== iPhone 15 27.2 393 659 3 Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like G
+  fonts Baloo Big800,Baloo Big800,Baloo Text400,Baloo Text400,Baloo Text500,Baloo Text500,Baloo Text600,Baloo Text600,Baloo Text700,Baloo Text700
+  sound: function false  true false
+ok    iPhone 15: the bar has stuck
+ok    iPhone 15: sauces is not wider than the phone
+ok    iPhone 15: sweets is not wider than the phone
+ok    iPhone 15: shop is not wider than the phone
+ok    iPhone 15: mine is not wider than the phone
+ok    iPhone 15: guide is not wider than the phone
+ok    iPhone 15: chicken-kabsa is not wider than the phone
+ok    iPhone 15: chicken-kabsa/i is not wider than the phone
+ok    iPhone 15: lava-cake is not wider than the phone
+ok    iPhone 15: carrot-cake/i is not wider than the phone
+ok    iPhone 15: it counts
+ok    iPhone 15: the card comes
+  while it rings: None
+ok    iPhone 15: no errors
+== iPhone SE (3rd gen) 27.2 375 667 2 Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/603.1.30 (KHTML, like G
+  fonts Baloo Big800,Baloo Big800,Baloo Text400,Baloo Text400,Baloo Text500,Baloo Text500,Baloo Text600,Baloo Text600,Baloo Text700,Baloo Text700
+  sound: function false  true false
+ok    iPhone SE (3rd gen): the bar has stuck
+ok    iPhone SE (3rd gen): sauces is not wider than the phone
+ok    iPhone SE (3rd gen): sweets is not wider than the phone
+ok    iPhone SE (3rd gen): shop is not wider than the phone
+ok    iPhone SE (3rd gen): mine is not wider than the phone
+ok    iPhone SE (3rd gen): guide is not wider than the phone
+ok    iPhone SE (3rd gen): chicken-kabsa is not wider than the phone
+ok    iPhone SE (3rd gen): chicken-kabsa/i is not wider than the phone
+ok    iPhone SE (3rd gen): lava-cake is not wider than the phone
+ok    iPhone SE (3rd gen): carrot-cake/i is not wider than the phone
+ok    iPhone SE (3rd gen): it counts
+ok    iPhone SE (3rd gen): the card comes
+  while it rings: None
+ok    iPhone SE (3rd gen): no errors
+good 26 faults 0

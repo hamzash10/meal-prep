@@ -6,4 +6,6 @@
 - `app/`: مصدر التطبيق. `Clocks` يحفظ العدّادات ويضبط المنبّه، و`Bell` يرنّ، و`AlarmActivity` ما يضيء على شاشة القفل، و`MainActivity` الصفحة، و`Bridge` ما تطلبه الصفحة من الهاتف (`window.MealPrepApp`).
 - البناء: `./tools.sh` مرة واحدة، ثم `./build.sh`. يحتاج إلى Java 21 وPython، ولا يحتاج إلى Android Studio. التوقيع بالمفتاح `key/meal-prep.jks` وكلمته في `key/pass`، وهما ليسا هنا.
   نسخة موقّعة بمفتاح آخر لا تُثبَّت فوق الموجودة.
-- الفحص: دفعة إلى هذا الفرع فيها `[phone]` تجرّب التطبيق على Android حقيقي بلا شاشة، وتضع ما رأته في الفرعين `android-out-34` و`android-out-30`.
+- الفحص: دفعة إلى هذا الفرع فيها `[phone]` تجرّب التطبيق على Android 16 و14 بلا شاشة (`test/run.py`)، ثم الملف نفسه كما ينزل من الموقع، وتضع ما رأته في الفرعين `android-out-36` و`android-out-34`.
+  وفيها `[iphone]` تفتح الصفحة في محرّك الـiPhone، على Mac وعلى Linux (`test/iphone.py`)، وما رأته في `iphone-out-macos-latest` و`iphone-out-ubuntu-latest`. هذه الفروع للفرجة فقط، ويمكن حذفها.
+- النشر: ملف `out/release/MealPrep.apk` يُنسخ إلى `app/MealPrep.apk` في فرع `gh-pages`، ومن هناك ينزل من الدليل. لنسخة أحدث زد الرقم في `version` أولًا.

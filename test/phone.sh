@@ -1,6 +1,6 @@
 #!/bin/bash
-# phone.sh <api>: an Android phone inside the machine, then run.py
-API=$1; export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH; mkdir -p out; exec > >(tee out/log.txt) 2>&1
+# phone.sh <api> [run|paint]: an Android phone inside the machine, then run.py (or paint.py)
+API=$1; WHAT=${2:-run}; export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH; mkdir -p out; exec > >(tee out/log.txt) 2>&1
 export ANDROID_AVD_HOME=$PWD/avd; mkdir -p "$ANDROID_AVD_HOME"
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; ls -la /dev/kvm; java -version 2>&1 | head -1
 I="system-images;android-$API;google_apis;x86_64"; (yes | sdkmanager --licenses) >/dev/null 2>&1; sdkmanager --install emulator platform-tools "$I" 2>&1 | grep -v "^\[\|^$" | tail -5
@@ -14,7 +14,7 @@ for G in lavapipe swiftshader_indirect guest; do
  timeout 200 adb wait-for-device; for i in $(seq 1 90); do [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; pgrep -f "avd t" >/dev/null || break; sleep 4; done
  if [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != 1 ]; then echo "the phone does not start"; R=3; else
   echo "started after $((i*4)) s: Android $(adb shell getprop ro.build.version.release)"; sleep 25; [ -f server.pid ] && kill $(cat server.pid) 2>/dev/null; serve
-  timeout 1900 python3 -u test/run.py "$API"; R=$?; timeout 40 adb logcat -d -t 6000 | grep -iE "mealprep|AndroidRuntime|chromium.*console" | tail -200 > out/logcat.txt
+  timeout 1900 python3 -u test/$WHAT.py "$API"; R=$?; timeout 40 adb logcat -d -t 6000 | grep -iE "mealprep|AndroidRuntime|chromium.*console" | tail -200 > out/logcat.txt
  fi
  [ $R = 3 ] || break
  echo "== what the emulator said last"; tail -25 emulator.txt | cut -c1-300; sudo dmesg | grep -iE "out of memory|oom|segfault|killed" | tail -5; free -m | head -2

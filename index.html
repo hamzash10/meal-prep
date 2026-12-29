@@ -63,6 +63,7 @@ img{display:block}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:calc(52*var(--u));padding:4px;border-radius:30px;background:var(--t)}
 .seg button{border-radius:26px;font-size:17px;line-height:1.2}
 .seg button[aria-pressed="true"]{background:var(--w);font-weight:600}
+.seg small{display:block;margin-bottom:1px;font-size:12.5px;line-height:14px;font-weight:600;color:var(--d);white-space:nowrap}
 /* where a part of the dish is cooked: a row for each part */
 .ways{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:calc(10*var(--u)) 14px}
 .ways b{font-size:17px;font-weight:600;line-height:1.3;white-space:nowrap}
@@ -347,6 +348,8 @@ textarea:focus-visible{outline-offset:0}
 .clock.h{font-size:calc(64*var(--k,1)*var(--u))}
 .clk small{display:flex;align-items:center;gap:6px;margin-bottom:calc(-10px*var(--k,1));font-size:clamp(11.5px,calc(26px*var(--k,1)),16px);font-weight:600;color:var(--ink)}
 .clk small .ic{color:var(--d)}
+.clk em i{display:block;font-style:normal;color:var(--d)}.clk em i[hidden]{display:none}
+.clk em{margin:calc(-16px*var(--k,1)) 0 calc(4px*var(--k,1));font:600 clamp(11.5px,calc(26px*var(--k,1)),16px)/1.35 var(--sans);color:var(--ink)}
 .clk[data-st="end"]{animation:done 1s ease-in-out infinite}
 @keyframes done{50%{box-shadow:0 0 0 calc(13*var(--u)) var(--d),0 calc(12*var(--u)) calc(24*var(--u)) 2px rgba(60,35,15,.28)}}
 .play{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(16px*var(--k,1)) 12px}
@@ -420,6 +423,10 @@ textarea:focus-visible{outline-offset:0}
 .tk i,.kt i,.alh i{position:relative;flex:none;display:flex;padding:4px;border-radius:50%;background:conic-gradient(var(--d) calc(var(--p,0)*1%),var(--t) 0)}
 .tk .ds,.kt .ds,.alh .ds{display:block}
 .dm{width:38px;height:38px;object-fit:contain;border-radius:50%;background:var(--w)}
+.tk i u,.kt i u,.alh i u{position:absolute;bottom:-3px;right:-5px;padding:1px 5px;border-radius:9px;background:var(--d);color:#fff;font:700 12px/15px var(--sans);text-decoration:none;box-shadow:0 0 0 1.500px var(--w)}
+.alh i u{bottom:-2px;right:-3px;padding:2px 7px;border-radius:11px;font-size:14.5px;line-height:18px}
+.tk i s{position:absolute;inset:4px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.72);color:var(--d);text-decoration:none}
+.tk.due i u{background:#fff;color:var(--d);box-shadow:0 0 0 1.500px var(--d)}
 .tk span{min-width:0;flex:1}
 .tk b{display:block;overflow:hidden;margin:-4px 0 -6px;padding:4px 0 6px;font-size:14.5px;font-weight:600;line-height:19px;white-space:nowrap;text-overflow:ellipsis}
 .wait.n3 .tk,.wait.n4 .tk{gap:5px;padding:0 4px 0 5px}
@@ -436,6 +443,8 @@ textarea:focus-visible{outline-offset:0}
 .tk.more b{padding-right:7px;font:800 20px/1 var(--rk);color:var(--d)}
 #p-prep{padding-top:var(--kh,70px)}
 #p-prep .ph{min-height:84px;padding-top:10px}
+.mynote{margin:2px 20px 12px;padding:12px 18px 13px;border-radius:22px;background:var(--w);font-size:17.5px;line-height:1.45;white-space:pre-line}
+.mynote b{display:block;font-size:14.5px;line-height:20px;font-weight:600;color:var(--d)}
 
 /* the time is up */
 .alarm{position:fixed;z-index:880;top:10px;left:50%;transform:translateX(-50%);width:min(calc(100vw - 20px),440px);display:grid;gap:8px}
@@ -566,6 +575,10 @@ textarea:focus-visible{outline-offset:0}
 .gc{max-width:760px;padding:0 20px 34px}
 .gc p{margin-top:12px}
 .gc>:first-child{margin-top:0}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.bk .go,.bk .soft{min-height:58px;padding:0 10px;font-size:19px}
+.bkp{padding:4px 20px 0;font-size:18px;line-height:1.55}.bkp b{color:var(--d)}
+.pan .bk{padding:8px 20px 20px}
 .gc .muted{font-size:15.5px;color:var(--ink2)}
 .gc li{padding:12px 0;border-bottom:1.5px solid var(--t)}
 .gc li:last-child{border:0}
@@ -721,12 +734,12 @@ textarea:focus-visible{outline-offset:0}
   <section class="gb c-saffron" data-c="saffron"><button type="button" class="gh" aria-expanded="false"><h2>كيف تستعمل التطبيق</h2><span data-mot="spoon"></span></button>
     <div class="gc" hidden>
       <ol>
-        <li><b>اختر عدد العلب</b>في صفحة الوصفة، فتُحسب كل الكميات له. لكل وصفة ولكل صوص عدده، فتغيير واحد لا يغيّر غيره. تحت العدد تجد كم علبة للثلاجة وكم للفريزر.</li>
+        <li><b>اختر عدد العلب</b>في صفحة الوصفة، فتُحسب كل الكميات له. لكل وصفة ولكل صوص عدده، فتغيير واحد لا يغيّر غيره. تحت العدد تجد كم يأخذ الطبخ لهذا العدد، وعند كل جزء أي مكان أسرع.</li>
         <li><b>اشترِ</b>المكوّنات مرتّبة حسب أقسام المحل، ومعها مكوّنات الصوص إن اخترته. اضغط صحن المكوّن لتعلّم عليه، أو أرسل القائمة لمن يشتري.</li>
         <li><b>حضّر</b>كل التقطيع وخلط البهارات في صفحة واحدة، قبل أن تشعل النار.</li>
-        <li><b>اطبخ</b>خطوة في كل شاشة. اضغط صحن الساعة ليبدأ العدّ وأكمل، فما تنتظره يبقى أعلى الشاشة وينبّهك حين يخلص.</li>
+        <li><b>اطبخ</b>خطوة في كل شاشة. اضغط صحن الساعة ليبدأ العدّ وأكمل، فما تنتظره يبقى أعلى الشاشة وينبّهك حين يخلص. وما لا يتّسع دفعة واحدة تعدّه الساعة دفعةً دفعة.</li>
         <li><b>أكثر من شيء معًا</b>زر + في أعلى الخطوات يضيف صوصًا أو وصفة أخرى. تنتقل بينها من أعلى الشاشة، وكل واحدة تبقى عند خطوتها.</li>
-        <li><b>قيّم</b>بعد الطبخ تسألك صفحة «وصفاتي» كيف كانت، فتعرف ما يستحق الإعادة.</li>
+        <li><b>قيّم واكتب ملاحظتك</b>بعد الطبخ تسألك صفحة «وصفاتي» كيف كانت. ملاحظتك تظهر فوق التحضير في المرة القادمة، والدقائق التي زدتها على الساعة تبدأ بها.</li>
       </ol>
       <p><b>درجات الصعوبة</b></p>
       <div class="lv" id="g-levels"></div>
@@ -864,6 +877,14 @@ textarea:focus-visible{outline-offset:0}
       </ul>
     </div>
   </section>
+  <section class="gb c-honey" data-c="honey" id="g-copy"><button type="button" class="gh" aria-expanded="false"><h2>نسخة احتياطية</h2><span data-mot="box"></span></button>
+    <div class="gc" hidden>
+      <p>تقييماتك وملاحظاتك ودقائقك وما حفظته موجودة على هذا الجهاز وحده. احفظ منها نسخة في ملف، فترجع إليها إن غيّرت التلفون أو أردتها على الكمبيوتر.</p>
+      <div class="bk"><button type="button" class="go" data-bk="save">احفظ نسخة</button><button type="button" class="soft" data-bk="load">استرجع نسخة</button></div>
+      <p class="muted" id="g-bk"></p>
+      <input type="file" id="bk-file" accept=".txt,.json,text/plain,application/json" hidden>
+    </div>
+  </section>
   <section class="gb c-plum" data-c="plum"><button type="button" class="gh" aria-expanded="false"><h2>لماذا هذه الوجبات خفيفة</h2><span data-mot="bowl"></span></button>
     <div class="gc" hidden>
       <ul>
@@ -930,6 +951,11 @@ textarea:focus-visible{outline-offset:0}
   function pl(n, one, many) { var t = Math.floor(n) % 100; return t >= 3 && t <= 10 ? many : one; }
   function daysTxt(n) { return n === 1 ? 'يوم واحد' : n === 2 ? 'يومين' : n + ' ' + pl(n, 'يومًا', 'أيام'); }
   function minTxt(n) { return n + ' ' + pl(n, 'دقيقة', 'دقائق'); }
+  // an hour and more is said in hours; short: for the cards
+  function durTxt(m, short) {
+    var h = Math.floor(m / 60), x = m % 60; if (!h) return minTxt(m);
+    return (h === 1 ? 'ساعة' : h === 2 ? 'ساعتان' : h + ' ساعات') + (!x ? '' : x === 15 ? ' وربع' : x === 30 ? ' ونصف' : ' و' + (short ? x + ' د' : minTxt(x)));
+  }
   function kcalWord(n) { return pl(n, 'سعرة', 'سعرات'); }
   // Search ignores short vowels, shadda, tatweel and the usual alef, yaa and taa marbuta spellings.
   function norm(s) { return String(s).toLowerCase().replace(/[ً-ٰٟـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي'); }
@@ -975,7 +1001,12 @@ textarea:focus-visible{outline-offset:0}
   // what it was for is cooked.
   function nOf(h) { var x = S.nums[h] || {}; return x.n || (isSauceKey(h) && byId[x.p] ? nOf(x.p) : S.meals); }
   function sauceN(id, h) { var x = S.nums[SK + id]; return (x && x.n) || nOf(h); }
-  function setNum(h, n) { S.nums[h] = { n: Math.max(1, n), p: (S.nums[h] || {}).p, at: Date.now() }; if (!isSauceKey(h)) S.meals = S.nums[h].n; persist(); if (openId) renderScaled(); }
+  function setNum(h, n) {
+    var k = CKS[h], was = k && !k.fin && idsOf(h), now;
+    S.nums[h] = { n: Math.max(1, n), p: (S.nums[h] || {}).p, at: Date.now() }; if (!isSauceKey(h)) S.meals = S.nums[h].n; persist();
+    if (was) { now = idsOf(h); if (now.join() !== was.join()) { k.i = was[k.i] == null ? now.length : placeOf(now, was, was[k.i]); keep(); } }   // the steps may be others for more boxes: the place stays
+    if (openId) renderScaled();
+  }
   function pin(h) { var n = nOf(h); if (!(S.nums[h] || {}).n) { S.nums[h] = { n: n, p: (S.nums[h] || {}).p, at: Date.now() }; persist(); } }
   function follow(h, dish) { var x = S.nums[h]; if (!byId[dish] || (x && (x.n || x.p === dish))) return; S.nums[h] = { p: dish, at: Date.now() }; persist(); }
 
@@ -1173,7 +1204,7 @@ textarea:focus-visible{outline-offset:0}
     if (S.foodi && r.foodi.mode === 'none') return false;
     if (S.freeze && !r.freeze) return false;
     if (S.cold && r.serve === 'hot') return false;
-    if (S.quick && r.total > 30) return false;
+    if (S.quick && timeOf(r)[0] > quickMax()) return false;
     if (S.untried && rated(r.id)) return false;
     var lv = Object.keys(S.levels); if (lv.length && !S.levels[r.level]) return false;
     if (S.q) { for (var i = 0; i < S.qw.length; i++) if (!S.qw[i].test(r._hay)) return false; }
@@ -1181,8 +1212,8 @@ textarea:focus-visible{outline-offset:0}
   }
   function current() {
     var list = R.filter(matches);
-    var by = { time: function (a, b) { return a.total - b.total || a._i - b._i; }, level: function (a, b) { return a.level - b.level || a.total - b.total; }, kcal: function (a, b) { return mOf(a)[0] - mOf(b)[0]; }, protein: function (a, b) { return mOf(b)[1] - mOf(a)[1]; } }[S.sort];
-    if (by) list.sort(by);
+    var T = {}, by = { time: function (a, b) { return T[a.id] - T[b.id] || a._i - b._i; }, level: function (a, b) { return a.level - b.level || T[a.id] - T[b.id]; }, kcal: function (a, b) { return mOf(a)[0] - mOf(b)[0]; }, protein: function (a, b) { return mOf(b)[1] - mOf(a)[1]; } }[S.sort];
+    if (by) { list.forEach(function (r) { T[r.id] = timeOf(r)[0]; }); list.sort(by); }
     return list;
   }
   function anyFilter() { return S.cat !== 'all' || S.foodi || S.freeze || S.cold || S.quick || S.untried || Object.keys(S.levels).length || S.q; }
@@ -1194,7 +1225,7 @@ textarea:focus-visible{outline-offset:0}
     var L = rl(r), N = nameBox(L[0], 143, 46, 108, 1.13), fs = N.fs;
     return '<article class="band c-' + L[1] + '" data-c="' + L[1] + '" style="--i:' + i + ';--fs:' + fs + '"><a class="hit" href="#' + r.id + '" aria-label="' + esc(r.name) + '"></a>' +
       '<img class="bx" src="' + pic(r.id) + '" alt="" width="880" height="652"' + (i > 4 ? ' loading="lazy"' : '') + '>' +
-      '<div class="bt"><h3>' + N.h + '</h3><p>' + (tag ? tag : mOf(r)[1] + ' غ بروتين<br>' + minTxt(r.total)) + marks(r.id, S.favs[r.id]) + '</p></div></article>';
+      '<div class="bt"><h3>' + N.h + '</h3><p>' + (tag ? tag : mOf(r)[1] + ' غ بروتين<br>' + durTxt(timeOf(r)[0], 1)) + marks(r.id, S.favs[r.id]) + '</p></div></article>';
   }
   function paintTop(v, c, more) { var el = $(v); el.className = 'c-' + c + (more || ''); if (S.view === v.slice(5)) pageColour(c); }
   function pageColour(c) { document.body.className = 'c-' + c; var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = TOPC[c] || TOPC.saffron; }
@@ -1218,10 +1249,13 @@ textarea:focus-visible{outline-offset:0}
     var l = picks(); picked = null; if (!l.length) return '';
     var x = l[pickAt % l.length], r = picked = x[0], L = rl(r), nm = lines(L[0]).join(' '), f = fit([nm], 350, 76, 40);
     return '<section class="pick c-' + L[1] + '"><a class="hit" href="#' + r.id + '" aria-label="' + esc(r.name) + '، ' + x[1] + '"></a><small>' + x[1] + '</small><h2 style="--fs:' + f + ';--up:' + rise(nm, f, f * 1.16, 2) + '">' + esc(nm) + '</h2><img class="bx" src="' + pic(r.id) + '" alt="" width="880" height="652">' +
-      '<div><p>' + mOf(r)[1] + ' غ بروتين<br>' + minTxt(r.total) + '</p><button type="button" class="soft" data-again="1">غيرها</button></div></section>';
+      '<div><p>' + mOf(r)[1] + ' غ بروتين<br>' + durTxt(timeOf(r)[0], 1) + '</p><button type="button" class="soft" data-again="1">غيرها</button></div></section>';
   }
   var GOALWITH = { cut: 'بأرقام التنشيف', bulk: 'بأرقام التضخيم' };
+  // what the times on the cards hang on: it is drawn again if a number or a place was changed on the page of a dish
+  function timesNow() { return R.map(function (r) { return timeOf(r)[0]; }).join(); }
   function renderGrid() {
+    renderGrid.t = timesNow();
     var list = current(), f = anyFilter(), so = S.q ? SAU.filter(function (s) { return S.qw.every(function (w) { return w.test(s._hay); }); }) : [];
     $('grid').innerHTML = list.length ? list.map(function (r, i) { return band(r, i); }).join('') : so.length ? '' : '<div class="none"><b>لا وصفة بهذه الشروط</b>جرّب إزالة شرط، أو امسحها كلها.<button type="button" class="soft" data-clear="1">امسح الفلاتر</button></div>';
     // a word that is looked for may be a sauce
@@ -1239,7 +1273,7 @@ textarea:focus-visible{outline-offset:0}
   function press(on) { return ' aria-pressed="' + (on ? 'true' : 'false') + '"'; }
   function renderControls() {
     $('tabs').innerHTML = CATS.map(function (c) { return '<button type="button" class="tab" data-cat="' + c[0] + '"' + press(S.cat === c[0]) + '>' + c[1] + '</button>'; }).join('');
-    var chips = (S.useFoodi ? [['foodi', '<bdi>Ninja Foodi</bdi>']] : []).concat([['quick', '30 دقيقة أو أقل'], ['untried', 'لم أجرّبها بعد'], ['cold', 'بلا ميكروويف'], ['freeze', 'تصلح للتجميد']]);
+    var chips = (S.useFoodi ? [['foodi', '<bdi>Ninja Foodi</bdi>']] : []).concat([['quick', (quickMax() === 60 ? 'ساعة' : quickMax() + ' دقيقة') + ' أو أقل'], ['untried', 'لم أجرّبها بعد'], ['cold', 'بلا ميكروويف'], ['freeze', 'تصلح للتجميد']]);
     $('goals').innerHTML = ['bal', 'cut', 'bulk'].map(function (k) { return '<button type="button" class="chip" data-goal="' + k + '"' + press(W.goal === k) + '>' + GSHORT[k] + '</button>'; }).join('');
     $('chips').innerHTML = chips.map(function (c) { return '<button type="button" class="chip" data-chip="' + c[0] + '"' + press(S[c[0]]) + '>' + c[1] + '</button>'; }).join('');
     $('levels').innerHTML = [1, 2, 3, 4, 5].map(function (l) { return '<button type="button" class="chip" data-level="' + l + '"' + press(S.levels[l]) + '>' + LEVEL[l] + '</button>'; }).join('');
@@ -1290,10 +1324,10 @@ textarea:focus-visible{outline-offset:0}
   var SYNC = {
     loading: 'جارٍ تحميل تقييماتك المحفوظة…',
     cloud: 'تقييماتك محفوظة في حسابك، فتجدها على الهاتف والكمبيوتر.',
-    local: 'تقييماتك محفوظة على هذا الجهاز فقط.',
+    local: 'تقييماتك محفوظة على هذا الجهاز فقط. <button type="button" class="link" data-copy="1">احفظ نسخة</button>',
     slow: 'لم نصل إلى تقييماتك المحفوظة بعد، فقد لا يكون هذا آخر ما حفظته.'
   };
-  function setSync(st) { $('tried-sync').textContent = SYNC[st] || ''; }
+  function setSync(st) { $('tried-sync').innerHTML = SYNC[st] || ''; }
   function goLocal() { rt.mode = 'local'; if (rt.unsub) { try { rt.unsub(); } catch (e) {} rt.unsub = null; } setSync('local'); }
   // one write at a time per recipe; a change made while one is in flight goes out right after it
   function rtPush(id) {
@@ -1350,7 +1384,7 @@ textarea:focus-visible{outline-offset:0}
     var cur = RT[id] || cleanR({}), nx = { s: cur.s, n: cur.n, d: cur.d, u: Date.now() };
     for (var k in patch) nx[k] = patch[k];
     if (nx.s > 0 && !nx.d) nx.d = today();
-    if (!nx.s) { nx.n = ''; nx.d = ''; }
+    if (!nx.s) nx.d = '';
     RT[id] = cleanR(nx); rtSave(); rtPush(id);
   }
   var noteT = null;
@@ -1359,14 +1393,14 @@ textarea:focus-visible{outline-offset:0}
   function flushNote() {
     clearTimeout(noteT); noteT = null;
     var t = $('s-note'), k = openKey(); if (!t || !k) return;
-    var x = rated(k); if (x && x.n !== t.value.slice(0, 600)) { saveRating(k, { n: t.value }); renderMine(); }
+    var x = RT[k] || cleanR({}); if (x.n !== t.value.slice(0, 600)) { saveRating(k, { n: t.value }); renderMine(); }
   }
   function rateHtml(k) {
     var x = rated(k), s = x ? x.s : 0, b = '', sauce = isSauceKey(k), W2 = rwOf(k);
     for (var i = 1; i <= 5; i++) b += '<button type="button" class="star" data-star="' + i + '"' + press(i <= s) + ' aria-label="' + i + ' من 5، ' + W2[i] + '">' + STAR + '</button>';
     return '<div class="sec" id="s-rate"><h3>' + (x ? W2[s] : sauce ? 'جرّبته؟' : 'جرّبتها؟') + '</h3><div class="stars" role="group" aria-label="تقييمك">' + b + '</div>' +
-      (x ? '<div class="rmeta"><span>' + (sauce ? 'جرّبته ' : 'جرّبتها ') + whenTxt(x.d) + '</span><button type="button" class="link" data-unrate="' + k + '">أزل التقييم</button></div>' +
-        '<label><span class="vh">ملاحظاتي</span><textarea id="s-note" rows="2" maxlength="600" placeholder="ملاحظاتي، مثلًا: ' + (sauce ? 'زدت الثوم' : 'زدت الليمون') + '">' + esc(x.n) + '</textarea></label>' : '') + '</div>';
+      (x ? '<div class="rmeta"><span>' + (sauce ? 'جرّبته ' : 'جرّبتها ') + whenTxt(x.d) + '</span><button type="button" class="link" data-unrate="' + k + '">أزل التقييم</button></div>' : '') +
+      '<label><span class="vh">ملاحظاتي</span><textarea id="s-note" rows="2" maxlength="600" placeholder="ملاحظتك للمرة القادمة، مثلًا: ' + (sauce ? 'زد الثوم' : 'زد الليمون') + '">' + esc((RT[k] || {}).n || '') + '</textarea></label></div>';
   }
   // ---------- my dishes: what was cooked and not rated yet, what is saved, what was tried
   // everything rated: recipes in book order, then sauces
@@ -1502,13 +1536,7 @@ textarea:focus-visible{outline-offset:0}
   var WD = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   function inDays(k) { var d = new Date(); d.setDate(d.getDate() + k); return d; }
   function stow(o, n) { var f = Math.min(n, o.fridge); return { f: f, z: o.freeze ? n - f : 0, over: o.freeze ? 0 : n - f, last: WD[inDays(o.fridge).getDay()] }; }
-  function stowHtml(o, n, sauce) {
-    var p = stow(o, n);
-    if (sauce) return 'يصمد في الثلاجة حتى ' + p.last;   // how many portions of it he wants is his own affair
-    if (p.over) return '<b>لا تتجمّد وتصمد ' + daysTxt(o.fridge) + '</b> <button type="button" class="link" data-setn="' + o.fridge + '">اجعلها ' + o.fridge + '</button>';
-    if (p.z) return p.f + ' للثلاجة حتى ' + p.last + '، و' + p.z + ' للفريزر';
-    return 'تصمد في الثلاجة حتى ' + p.last;
-  }
+  function timeHtml(r, n) { var t = timeOf(r, n); return '<b>' + durTxt(t[0]) + '</b>، منها ' + (t[1] < 60 ? t[1] : durTxt(t[1])) + ' شغل'; }
 
   // ---------- one list for the dish and the sauces chosen with it, in the order of the shop
   var AISLES = ['لحوم وأسماك', 'خضار وفواكه', 'ألبان وبيض', 'حبوب ومعكرونة', 'معلّبات ومرطبانات', 'زيوت وصلصات', 'مجمّدات'], SPICES = 'بهارات';
@@ -1603,14 +1631,16 @@ textarea:focus-visible{outline-offset:0}
   // itself"; n1/n2 one of them, f1+n2 both; one may stand inside another.
   // A step left empty is skipped. {{w1}} in front: part 1 is cooked here, so its choice stands on this step ({{w12}}: that of both parts).
   // Amounts follow the meal count, the goal and the swaps: {{2}} lists group 2's spices with
-  // their amounts, {{0:lime}} is the amount of one ingredient of group 0, {{fb}} says in how many batches the Foodi takes it
-  // (four meals a batch; {{fb3}}: three).
+  // their amounts, {{0:lime}} is the amount of one ingredient of group 0. {{fb}} says in how many loads the Foodi takes it: four boxes a load, or
+  // {{fb6}} six; or {{fg1500:1:potato}} by weight, 1500 g of the potatoes of group 1 a load, as the booklet of the machine (AG551UK) has it. With a
+  // sign at the end nothing is said: - the clock of this step runs once for each load the step before spoke of; + and it is a later part of the
+  // same load (the chicken laid on the potatoes). m3 as a condition: for three boxes or more, when the pan or the plate gets too small.
   // is part j of the dish in the Foodi? As it was chosen for this dish, or else by the switch for all dishes (in the guide)
   function inF(r, j) { var x = W.way[r.id]; return x && x[j] != null ? !!x[j] : !!S.useFoodi; }
   // two parts the normal way go together, on one tray; not when one of them was begun while the other was still meant for the Foodi
   function both(r) { return !inF(r, 0) && !inF(r, 1) && !(CKS[r.id] && CKS[r.id].apart); }
   function holds(k, e, r) {
-    return k.split('/').some(function (a) { return a.split('+').every(function (x) { var m = /^([fns])(\d)$/.exec(x); return x === 't' ? both(r) : m ? inF(r, m[2] - 1) === (m[1] === 'f') && !(m[1] === 's' && both(r)) : GOALS[x] ? e.o.goal === x : !!e.o.sw[x]; }); });
+    return k.split('/').some(function (a) { return a.split('+').every(function (x) { var m = /^([fnsm])(\d)$/.exec(x); return x === 't' ? both(r) : m ? m[1] === 'm' ? nOf(r.id) >= +m[2] : inF(r, m[2] - 1) === (m[1] === 'f') && !(m[1] === 's' && both(r)) : GOALS[x] ? e.o.goal === x : !!e.o.sw[x]; }); });
   }
   function condTxt(s, e, r) {
     var was; s = String(s).replace(/^\{\{w\d+\}\}/, '');
@@ -1626,15 +1656,35 @@ textarea:focus-visible{outline-offset:0}
     }).join('') + '</div>';
   }
   function partsOf(r) { return (r.ways || []).map(function (w, j) { return j; }); }
+  // How long a dish takes, from the first cut to the last box, and how much of it is work: for the number of boxes and for the places its parts are
+  // cooked in. Every dish was worked through step by step with one pair of hands, for 1 to 12 boxes and every split (bit j: part j in the Foodi):
+  // r.tm holds 12 letters for the time and 12 for the work, r.tp the preparation, each letter times five minutes. Beyond 12 it goes on as from 8 to 12
+  var FIVE = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function five(s, n) { function v(i) { return 5 * FIVE.indexOf(s.charAt(i - 1)); } return n <= 12 ? v(n) : v(12) + 5 * Math.round((n - 12) * (v(12) - v(8)) / 20); }
+  function splitOf(r) { return partsOf(r).reduce(function (m, j) { return inF(r, j) ? m | 1 << j : m; }, 0); }
+  function timeOf(r, n, m) { var s = r.tm[m == null ? splitOf(r) : m]; n = n || nOf(r.id); return [five(s, n), five(s.slice(12), n)]; }
+  function quickMax() { return S.meals < 4 ? 30 : S.meals < 9 ? 45 : 60; }   // "quick" for this many boxes
+  // heating the oven or the Foodi, where that is one of the first things to do: it goes into the preparation, so that it is hot when that is done
+  function heatOf(o, e) {
+    for (var i = 0, n = 0, s; i < o.steps.length && n < 4; i++) { s = condTxt(o.steps[i], e, o); if (!s) continue; n++; if (/^(?:سخّن|شغّل) ال(?:فرن|ـFoodi)/.test(s)) return i; if (waitOf(s) || /يغلي|تغلي|اغلِ|مقلاة|قدر|الـFoodi/.test(s)) return -1; }
+    return -1;
+  }
+  function heated(k, id) { return !!(k && k.pt && k.pt.h === id + 1); }   // it was ticked there, and is no step any more
   function tokAmt(it, n, d) { return amount((it[1] + (it[5] || 0) / n) / (d === 'n' ? n : +d || 1), it[2], n).t; }
   function isSpice(it) { return !ING[it[0]] && it[0] !== 'ماء' && (it[2] === 'tsp' || it[2] === 'pinch'); }
   function bidi(t) { return String(t).split(/([A-Za-z][A-Za-z0-9 .\-]*[A-Za-z0-9]|[A-Za-z])/).map(function (x, i) { return i % 2 ? '<bdi>' + esc(x) + '</bdi>' : esc(x); }).join(''); }
+  var LOAD = /\{\{(?:fb(\d?)|fg(\d+):(\d+):(\w+(?:\+\w+)*))([+-]?)\}\}/;
+  function loads(t, e, n) {
+    var m = LOAD.exec(t), g = 0; if (!m) return null;
+    if (m[2]) e.groups[+m[3]][1].forEach(function (it) { if (it[2] === 'g' && m[4].split('+').indexOf(it.k0 || it[0]) >= 0) g += it[1] * n; });
+    return { b: m[2] ? Math.max(1, Math.ceil(g / (m[2] * 1.07))) : Math.ceil(n / (m[1] || 4)), say: m[5] };   // a little over the full load is still one
+  }
   // a step as text plus, for a spice mix, the spices that go into it
   function stepTxt(s, e, n, r) {
     var out = '', mix = [];
-    String(s).split(/(\{\{(?:\d+(?::[^}]+)?|fb\d?|pz\d)\}\})/).forEach(function (p) {
-      var fbm = /^\{\{fb(\d?)\}\}$/.exec(p);
-      if (fbm) { var b = Math.ceil(n / (+fbm[1] || 4)); if (b > 1) out += ' على ' + (b === 2 ? 'دفعتين' : b + ' ' + pl(b, 'دفعة', 'دفعات')); return; }
+    String(s).split(/(\{\{(?:\d+(?::[^}]+)?|f[bg][^}]*|pz\d)\}\})/).forEach(function (p) {
+      var ld = /^\{\{f[bg]/.test(p) && loads(p, e, n);
+      if (ld) { if (ld.b > 1 && !ld.say) out += ' على ' + (ld.b === 2 ? 'دفعتين' : ld.b + ' ' + pl(ld.b, 'دفعة', 'دفعات')); return; }
       var pzm = /^\{\{pz(\d)\}\}$/.exec(p);   // {{pz1}}: grams of group 1 in each box
       if (pzm) { var z = ((r && r.pz) || []).filter(function (q) { return q[0] === +pzm[1]; })[0]; if (z) out += '<b>' + pzPer(r, z, e) + ' غ</b>'; return; }
       var m = /^\{\{(\d+)(?::([^}]+))?\}\}$/.exec(p), g;
@@ -1707,9 +1757,13 @@ textarea:focus-visible{outline-offset:0}
       });
       if (!x.its.length && pot && POT.test(s)) x.its = [{ k: pot, a: null }];
       plain = t.h.replace(/<[^>]+>/g, '').replace(/&\w+;/g, ' ');
-      out.push({ id: id, ways: wm ? wm[1].split('').map(function (x) { return x - 1; }) : [], h: t.h, p: plain, mix: t.mix, w: t.mix.length ? 0 : waitOf(plain), its: x.its, pack: x.pack, temp: x.temp, act: x.act, need: need.length === 1 && x.its.length === 1 && !/^قشر/.test(need[0][0]) ? [esc(need[0][1])] : need.map(function (q) { return esc((q[0] + ' ' + q[1]).trim()); }) });
+      var ld = loads(s, c.e, n);
+      out.push({ id: id, b: ld && ld.b > 1 ? ld.b : 0, cont: !!ld && ld.say === '+', ways: wm ? wm[1].split('').map(function (x) { return x - 1; }) : [], h: t.h, p: plain, mix: t.mix, w: t.mix.length ? 0 : waitOf(plain), its: x.its, pack: x.pack, temp: x.temp, act: x.act, need: need.length === 1 && x.its.length === 1 && !/^قشر/.test(need[0][0]) ? [esc(need[0][1])] : need.map(function (q) { return esc((q[0] + ' ' + q[1]).trim()); }) });
     });
-    out.forEach(function (s, i) { if (!s.w) return; var x = what(out, i, c), before; if (!x[0] && cook) { before = stepList(c, c.prep); x = what(before.concat(out), before.length + i, c); } s.l = x[0]; s.f = x[1]; s.r = /لكل (?:جانب|وجه|جهة)/.test(s.p) ? 's' : /دفع(?:ة|تين|ات)/.test(s.p) ? 'b' : ''; });
+    out.forEach(function (s, i) { if (!s.w) return; if (cook) s.my = ownTime(c.r.id, s.id); var x = what(out, i, c), before; if (!x[0] && cook) { before = stepList(c, c.prep); x = what(before.concat(out), before.length + i, c); } s.l = x[0]; s.f = x[1]; s.m = /دفع(?:ة|تين|ات)/.test(s.p) ? 1 : 0; s.r = /لكل (?:جانب|وجه|جهة)/.test(s.p) ? 's' : s.b || s.m ? 'b' : ''; });
+    // a load that takes more than one clock (the potatoes, then the chicken laid on them): the next load begins at the first of them (n0), and
+    // after each comes the next one (n1)
+    var run = null; out.forEach(function (s) { if (!s.b || !s.w) return; if (s.cont && run) { run.r = ''; run.n1 = s.id; s.n0 = run.n0 == null ? run.id : run.n0; } run = s; });
     return out;
   }
   // what a clock is for, and a food to show with it: the thing the step names (the patties, the sauce) or its foods, or else what the steps
@@ -1795,7 +1849,7 @@ textarea:focus-visible{outline-offset:0}
       (r.goal ? '<div class="seg" role="group" aria-label="الهدف">' + ['bal', 'cut', 'bulk'].map(function (k) { return '<button type="button" data-goal="' + k + '">' + GSHORT[k] + '</button>'; }).join('') + '</div>' : '') +
       (nw ? waysHtml(r, partsOf(r)) : '') + '</div></div>' +
       '<div class="more"><p class="blurb">' + esc(r.blurb) + '</p><div class="nut" id="s-macros"></div>' +
-      '<div class="fx"><div><b>' + minTxt(r.total) + '</b><span>منها ' + r.active + ' شغل</span></div><div><b>' + LEVEL[r.level] + '</b><span>الصعوبة</span></div>' + (dt ? '<div><b>' + dt + '°</b><span>النضج من الداخل</span></div>' : '<div><b>' + daysTxt(r.fridge) + '</b><span>في الثلاجة</span></div>') + '</div>' + (r.why ? '<p class="why">' + esc(r.why) + '</p>' : '') +
+      '<div class="fx"><div><b id="s-tp"></b><span>التحضير</span></div><div><b>' + LEVEL[r.level] + '</b><span>الصعوبة</span></div>' + (dt ? '<div><b>' + dt + '°</b><span>النضج من الداخل</span></div>' : '<div><b>' + daysTxt(r.fridge) + '</b><span>في الثلاجة</span></div>') + '</div>' + (r.why ? '<p class="why">' + esc(r.why) + '</p>' : '') + '<p class="why" id="s-last" hidden></p>' +
       (r.sw ? '<div class="sec"><h3>بدائل</h3>' + Object.keys(r.sw).map(function (k) { return '<label class="swt"><input type="checkbox" data-sw="' + k + '"><span>' + SWAPS[k] + '</span></label>'; }).join('') + '</div>' : '') +
       ((r.sauces || []).length ? '<div class="sec"><h3>أي صوص معها؟</h3><div class="sx">' + r.sauces.map(function (id) { var s = bySauce[id], kc = sm(s)[0]; return '<div class="c-' + sl(s)[1] + '"><button type="button" data-ssel="' + id + '" aria-label="' + esc(s.name) + '، ' + kc + ' ' + kcalWord(kc) + '"><span class="si"><img src="' + spic(s) + '" alt="" loading="lazy">' + svg(IC_.check, 24) + '</span><b>' + esc(lines(sl(s)[0]).join(' ')) + '</b><small><bdi dir="ltr">+' + kc + '</bdi> ' + kcalWord(kc) + '</small></button><div class="mst" data-ms="' + id + '" hidden>' + rb('حصة أكثر', 'plus', 'data-snum="1" data-id="' + id + '"') + '<span><b></b><small></small></span>' + rb('حصة أقل', 'minus', 'data-snum="-1" data-id="' + id + '"') + '</div><a class="link" href="#sauce-' + id + '">وصفته</a></div>'; }).join('') + '</div><p class="sum" id="s-stotal" hidden></p></div>' : '') +
       '<div class="sec"><h3>الحفظ والتسخين</h3><ul class="keep">' + keepRow('fridge', daysTxt(r.fridge) + ' في الثلاجة', 'علبة كل يوم، ابتداءً من الغد.') + keepRow('snow', r.freeze ? 'والباقي للفريزر' : 'لا تجمّدها', esc(r.freezeNote || '')) + (r.reheat ? keepRow(r.serve === 'cold' ? 'box' : 'heat', 'وقت الغداء', esc(r.reheat)) : '') + '</ul></div>' +
@@ -1814,20 +1868,24 @@ textarea:focus-visible{outline-offset:0}
   }
   function headHtml(t, more, bare) { return '<div class="ph"><div><h2>' + t + '</h2><span class="s-for"></span></div>' + (more || '') + (bare ? '' : rb('رجوع', 'back', 'data-back="1"')) + '</div>'; }
   function needPane() {
-    return '<div class="pane" id="p-ings" hidden>' + headHtml('المكوّنات', rb('أرسل القائمة', 'share', 'id="s-send"')) + '<div class="ckl" id="s-ings"></div><p class="ckdone" hidden>كل شيء جاهز</p><div class="tools"><label class="swt"><input type="checkbox" data-hidechk="1"' + (S.hideChk ? ' checked' : '') + '><span>أخفِ ما علّمت عليه</span></label><button type="button" class="link" id="s-copy">انسخ القائمة</button><button type="button" class="link" data-ckclr="1" hidden>امسح العلامات</button></div><div class="act"><button type="button" class="go" data-start="1"><span class="s-start"></span></button></div></div>';
+    return '<div class="pane" id="p-ings" hidden>' + headHtml('المكوّنات', rb('أرسل القائمة', 'share', 'id="s-send"')) + '<p class="mynote" hidden></p><div class="ckl" id="s-ings"></div><p class="ckdone" hidden>كل شيء جاهز</p><div class="tools"><label class="swt"><input type="checkbox" data-hidechk="1"' + (S.hideChk ? ' checked' : '') + '><span>أخفِ ما علّمت عليه</span></label><button type="button" class="link" id="s-copy">انسخ القائمة</button><button type="button" class="link" data-ckclr="1" hidden>امسح العلامات</button></div><div class="act"><button type="button" class="go" data-start="1"><span class="s-start"></span></button></div></div>';
   }
-  function prepPane() { return '<div class="pane" id="p-prep" hidden>' + headHtml('التحضير', '', 1) + '<ul class="pr ckl" id="s-prep"></ul><div class="act"><button type="button" class="go" data-tocook="1"><span id="s-tocook"></span></button></div></div>'; }
+  function prepPane() { return '<div class="pane" id="p-prep" hidden>' + headHtml('التحضير', '', 1) + '<p class="mynote" hidden></p><ul class="pr ckl" id="s-prep"></ul><div class="act"><button type="button" class="go" data-tocook="1"><span id="s-tocook"></span></button></div></div>'; }
   function captions(mix, z) { return mix.map(function (x) { var p = parts(x.a.t); return '<div>' + dish(x.k, z) + '<span>' + esc(nameOf(x.k)) + '</span><p>' + (p[0] ? '<b><bdi>' + p[0] + '</bdi></b> ' : '') + p[1].replace(/ملعقة |ملاعق /, '') + '</p></div>'; }).join(''); }
   // everything that is done before the stove is lit, on one page
   function prepHtml(c) {
-    var k = ses(); PS = stepList(c, c.prep);
-    return PS.map(function (s) {
+    var k = ses(), hot = c.sauce ? -1 : heatOf(c.o, c.e), H = []; PS = stepList(c, c.prep);
+    if (hot >= 0) {   // so long before the end of the preparation as it takes to get hot
+      var hs = stepList(c, c.main).filter(function (s) { return s.id === hot; })[0], z = /الفرن/.test(hs.p) ? 12 : /Grill/.test(hs.p) ? 8 : 3;
+      H = [Math.round(PS.length * Math.max(0, 1 - z / five(c.o.tp, c.n))), '<li class="row"><label for="qh"><input type="checkbox" id="qh" data-ptk="h"' + (heated(k, hot) ? ' checked' : '') + '>' + plate(mot(hs.act)) + '<span class="nm">' + hs.h + '</span></label></li>'];
+    }
+    return PS.map(function (s, at) {
       var i = s.id, d = s.its.filter(function (x) { return x.k !== 'بهارات'; })[0], id = 'q' + i, g = s.its.filter(function (x) { return x.a; });
       if (!s.mix.length && (g.length < 3 || !/اخلط|اخفق|قلّب|تبّل|رجّ|اطحن|ذوّب|اعجن|افرك/.test(s.p))) g = [];   // a sauce or a marinade: each part in its dish
       // the dish in front: the food that is named first; a mixture of spices when only spices go into it, or the largest of two
       var all = g.length > 2 && g.every(function (x) { return /^spice-/.test(picOf(x.k)); }), n0 = s.its[0] && s.its[0].k,
         lead = !all && n0 && n0 !== 'بهارات' ? n0 : all || s.mix.length > 2 ? 'بهارات' : s.mix.length ? s.mix.slice().sort(function (a, b) { return b.tsp - a.tsp; })[0].k : d ? d.k : '';
-      return '<li class="row"><label for="' + id + '"><input type="checkbox" id="' + id + '" data-ptk="' + i + '"' + (k.pt[i] ? ' checked' : '') + '>' + (lead ? dish(lead) : plate(mot(s.act))) + '<span class="nm">' + s.h + (s.need.length && !g.length ? '<small>' + s.need.join('، ') + '</small>' : '') + '</span></label>' + (s.w ? '<button type="button" class="tb" data-timer="p' + i + '" data-w="' + s.w + '"></button>' : '') + (g.length || s.mix.length ? '<div class="bowls">' + captions(g.concat(s.mix)) + '</div>' : '') + '</li>';
+      return (at === H[0] ? H[1] : '') + '<li class="row"><label for="' + id + '"><input type="checkbox" id="' + id + '" data-ptk="' + i + '"' + (k.pt[i] ? ' checked' : '') + '>' + (lead ? dish(lead) : plate(mot(s.act))) + '<span class="nm">' + s.h + (s.need.length && !g.length ? '<small>' + s.need.join('، ') + '</small>' : '') + '</span></label>' + (s.w ? '<button type="button" class="tb" data-timer="p' + i + '" data-w="' + s.w + '"></button>' : '') + (g.length || s.mix.length ? '<div class="bowls">' + captions(g.concat(s.mix)) + '</div>' : '') + '</li>';
     }).join('');
   }
   function sauceTotal(r, e) {
@@ -1841,18 +1899,22 @@ textarea:focus-visible{outline-offset:0}
   }
   function renderScaled() {
     var c = cur(), n = c && c.n, el, so; if (!c) return; so = withSauces(c);
-    each('.s-for', function (x) { x.textContent = forBoxes(n, c.sauce) + (so.length && x.closest('#p-ings') ? '، مع ' + so.join(' و') : ''); });
+    each('.s-for', function (x) { x.textContent = forBoxes(n, c.sauce) + (x.closest('#p-prep') ? c.sauce ? '' : '، نحو ' + durTxt(five(c.o.tp, n)) : so.length ? '، مع ' + so.join(' و') : ''); });
     each('.s-start', function (x) { x.textContent = startTxt(c); x.parentNode.classList.toggle('lng', x.textContent.length > 10); });
+    if (pane === 'i' || pane === 'p') { var nt = ((RT[here()] || {}).n || '').trim(); each('.mynote', function (x) { x.hidden = !nt; x.innerHTML = '<b>ملاحظتك</b>' + esc(nt); }); }
     if (pane === 'i') { $('s-ings').innerHTML = needHtml(c); syncDone($('s-ings')); return; }
     if (pane === 'p') { $('s-prep').innerHTML = prepHtml(c); syncDone($('s-prep')); $('s-tocook').textContent = CK && CK.i ? CK.i >= idsOf(here()).length ? 'ارجع إليها' : 'كمّل من الخطوة ' + (CK.i + 1) : 'ابدأ الطبخ'; paintTimers(); return; }
     if ((el = $('s-n'))) { if (document.activeElement !== el) el.value = n; el.style.width = Math.max(.8, String(n).length * .56 + .24) + 'em'; }
-    $('s-u').textContent = boxWord(n, c.sauce); $('s-stow').innerHTML = stowHtml(c.o, n, c.sauce);
+    $('s-u').textContent = boxWord(n, c.sauce); $('s-stow').innerHTML = c.sauce ? 'يصمد في الثلاجة حتى ' + stow(c.o, n).last : timeHtml(c.o, n);
     $('s-macros').innerHTML = nutHtml(c.e.m, c.sauce ? null : c.o.m); $('s-all').innerHTML = allHtml(c);
     var tips = tipsOf(c.o, n); el = $('s-tips'); el.hidden = !tips.length; el.innerHTML = tips.length ? '<h3>من المطبخ</h3>' + tips.map(function (t) { return '<p>' + bidi(t) + '</p>'; }).join('') : '';
     if (c.sauce) return;
     var r = c.o, e = c.e; $('s-pr').textContent = e.m[1];
     each('#sheet [data-goal]', function (b) { b.setAttribute('aria-pressed', String(b.dataset.goal === e.o.goal)); });
-    each('#sheet [data-way]', function (b) { var j = +b.dataset.way, n = b.dataset.to === '0'; b.setAttribute('aria-pressed', String(inF(r, j) !== n)); if (n) b.textContent = condTxt(r.ways[j][1], e, r); });
+    each('#sheet [data-way]', function (b) { var j = +b.dataset.way, n = b.dataset.to === '0'; b.setAttribute('aria-pressed', String(inF(r, j) !== n));
+      // the other place, if it saves ten minutes or more for this number
+      var gain = inF(r, j) !== n ? 0 : timeOf(r, c.n)[0] - timeOf(r, c.n, splitOf(r) ^ 1 << j)[0]; b.innerHTML = (n ? condTxt(r.ways[j][1], e, r) : '<bdi>Ninja Foodi</bdi>') + (gain >= 10 ? '<small>أسرع بـ' + minTxt(gain) + '</small>' : ''); });
+    $('s-tp').textContent = durTxt(five(r.tp, n)); var lt = OWN[r.id] && OWN[r.id].d; el = $('s-last'); el.hidden = !lt; if (lt) el.textContent = 'آخر مرة أخذت معك ' + durTxt(Math.max(5, 5 * Math.round(lt[0] / 5))) + ' ' + forBoxes(lt[1]) + '.';
     each('#sheet [data-sw]', function (x) { x.checked = !!e.o.sw[x.dataset.sw]; });
     var sel = W.sel[r.id] || {}; each('#sheet [data-ssel]', function (b) { b.setAttribute('aria-pressed', String(!!sel[b.dataset.ssel])); });
     each('#sheet [data-ms]', function (b) { var id = b.dataset.ms, k = sauceN(id, r.id); b.hidden = !sel[id]; b.querySelector('b').textContent = k; b.querySelector('small').textContent = boxWord(k, 1); });
@@ -1879,6 +1941,7 @@ textarea:focus-visible{outline-offset:0}
   function closeSheet() {
     if (!openId) return;
     flushNote(); closeCook(); openId = null; openKind = null; pane = '';
+    if (renderGrid.t !== timesNow()) { renderControls(); renderGrid(); }
     $('sheet').hidden = true; $('sheet').innerHTML = ''; document.documentElement.classList.remove('noscroll'); document.title = 'Meal Prep'; barColour(colourOf(document.body)); beat();
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
@@ -1895,10 +1958,12 @@ textarea:focus-visible{outline-offset:0}
   // Kept of a dish (CKS): i, the step he is at; ret, the step to go back to when he only went to look at another; t, its clocks, and pt, what is
   // ready, both under the number the step has in the book; o, its options; ord, the order of the steps if a change of place has moved some; t0,
   // when it was begun; on, taken into the kitchen; pd, past the preparation; fin, done but for a clock that still runs.
-  // Kept of a clock: end (or left, while it stands still; set, not started yet, only made longer or shorter), w its whole time and o the one in
-  // the book, l and f its name and its food, r what comes again (s the other side, b the next batch); rung, its time is up; hush, the phone has
-  // been touched since; seen, he has been to it, so it is not waited for any more.
+  // Kept of a clock: end (or left, while it stands still; set, not started yet, only made longer or shorter), w its whole time, o the time of one
+  // load as he has set it and s the one in the book, l and f its name and its food, r what comes again (s the other side, b the next load); a and b,
+  // it is load a of b (n0, n1: if a load takes several clocks, the step it begins with and the one after this); rung, its time is up; hush, the phone has been touched since;
+  // seen, he has been to it, so it is not waited for any more. ba: how many loads are through, by the step they begin with.
   var CKK = 'prepbook.ar.cook.v3', CKA = 'prepbook.ar.cook.at', wasAt = store(CKA), CKS = {}, CK = null, steps = [], PS = [], tick = null, lock = null, asked = 0, au = null;
+  var MOVED = { 'burger-bowl': [0, 1, 2, 3, 4, 5, 9, 10, 6, 7, 8, 11], 'beef-kofta-bulgur-box': [0, 1, 2, 3, 4, 5, 8, 6, 7, 9, 10], 'turkey-feta-burger': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12], 'chicken-quesadilla': [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15], 'arayes-beef-pita': [2, 3, 4, 5, 6], shakshuka: [0, 1, 2, 4, 6, 7, 8, 9, 10, 11, 12] };
   (function () {
     var x = store(CKK), old = !x && store('prepbook.ar.cook.v2');
     Object.keys(x || old || {}).forEach(function (h) {
@@ -1910,6 +1975,9 @@ textarea:focus-visible{outline-offset:0}
         Object.keys(s.t).forEach(function (j) { var q = j.charAt(0) === 'p', n = q ? p[+j.slice(1)] : a[+j]; if (n != null) t[(q ? 'p' : '') + n] = s.t[j]; });
         Object.keys(s.pt).forEach(function (j) { if (p[+j] != null) pt[p[+j]] = 1; }); s.t = t; s.pt = pt; s.o = JSON.stringify(o[0]);
       }
+      if (!s.v) {   // begun before Dec 29: some steps have another number since
+        s.v = 7; if (MOVED[h]) { t = {}; Object.keys(s.t).forEach(function (j) { var q = j.charAt(0) === 'p' ? j : MOVED[h][+j]; if (q != null) t[q] = s.t[j]; }); s.t = t; if (typeof s.ret === 'number') s.ret = MOVED[h][s.ret]; delete s.ord; delete s.was; }
+      }
       CKS[h] = s;
     });
     if (old) store(CKK, CKS); try { localStorage.removeItem('prepbook.ar.cook.v1'); localStorage.removeItem('prepbook.ar.cook.v2'); } catch (e) {}
@@ -1919,12 +1987,12 @@ textarea:focus-visible{outline-offset:0}
   // the steps of a dish as things stand now, by their numbers in the book
   function idsOf(h, s) {
     var so = isSauceKey(h), o = so ? bySauce[h.slice(SK.length)] : byId[h], e = so ? { o: { goal: 'bal', sw: {} } } : eff(o); s = s || CKS[h];
-    return ((s && s.ord) || o.steps.map(function (x, i) { return i; })).filter(function (i) { return condTxt(o.steps[i], e, o); });
+    return ((s && s.ord) || o.steps.map(function (x, i) { return i; })).filter(function (i) { return condTxt(o.steps[i], e, o) && !heated(s, i); });
   }
   function stands(h, j) { var o = isSauceKey(h) ? null : byId[h]; return !o || (j.charAt(0) === 'p' ? !!condTxt((o.prep || [])[+j.slice(1)] || '', eff(o), o) : idsOf(h).indexOf(+j) >= 0); }
   function curId() { return steps[CK.i] ? String(steps[CK.i].id) : ''; }
   // the place in the open dish
-  function ses() { var k = CKS[here()], g = sig(); CK = k && k.o === g && !k.fin ? k : { o: g, i: 0, t: k && k.fin ? k.t : {}, pt: {}, pd: 0, at: 0 }; return CK; }
+  function ses() { var k = CKS[here()], g = sig(); CK = k && k.o === g && !k.fin ? k : { v: 7, o: g, i: 0, t: k && k.fin ? k.t : {}, pt: {}, pd: 0, at: 0 }; return CK; }
   function saveCook() { CK.at = Date.now(); CK.t0 = CK.t0 || CK.at; if (live(CK)) CKS[here()] = CK; else if (CKS[here()] === CK) delete CKS[here()]; keep(); mark(); }
   // where he is in the kitchen, until he leaves it: if the phone throws the app out meanwhile, or he closes it, it opens again at that step
   function mark() { if (inKit()) store(CKA, { h: here(), at: Date.now() }); }
@@ -1958,7 +2026,7 @@ textarea:focus-visible{outline-offset:0}
   function placeTxt(k) { var s = CKS[k], n = idsOf(k).length; return !s.pd && !s.i ? 'التحضير' : s.i >= n ? 'خلصت خطواتها' : 'الخطوة ' + (s.i + 1) + ' من ' + n; }
 
   function openCook(dir) {
-    var c = cur(); ses(); steps = stepList(c, c.main, CK.ord); if (CK.i > steps.length) CK.i = 0; CK.pd = CK.on = 1; saveCook();
+    var c = cur(); ses(); steps = stepList(c, c.main, CK.ord).filter(function (s) { return !heated(CK, s.id); }); if (CK.i > steps.length) CK.i = 0; CK.pd = CK.on = 1; saveCook();
     var el = $('cook'); el.className = 'cook c-' + c.L[1]; el.hidden = false; paintStep(dir); startBeat();
   }
   function closeCook() { if ($('cook').hidden) return; $('cook').hidden = true; $('cook').innerHTML = ''; }
@@ -1976,7 +2044,8 @@ textarea:focus-visible{outline-offset:0}
   function minuteBtn(d, j, w) { return '<button type="button" class="pm ' + (d > 0 ? 'mo' : 'le') + '" data-min="' + d + '" data-j="' + j + '" data-w="' + w + '" aria-label="' + (d > 0 ? 'زد دقيقة' : 'أنقص دقيقة') + '"><bdi dir="ltr">' + (d > 0 ? '+1' : '−1') + '</bdi></button>'; }
   function stageHtml(s, c) {
     if (s.mix.length) return mixHtml(s.mix, s.its);
-    if (s.w) return '<div class="stage"><div class="dl"><button type="button" class="clk" data-timer="' + s.id + '" data-w="' + s.w + '"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94"/><circle class="arc" cx="100" cy="100" r="94" pathLength="100"/></svg><bdi class="clock' + (s.w >= 3600 ? ' h' : s.w >= 600 ? ' m' : '') + '"></bdi><small></small></button>' + minuteBtn(-1, s.id, s.w) + minuteBtn(1, s.id, s.w) + '</div>' + (s.its.length ? playHtml(s.its, 1) : '') + '</div>';
+    var w = s.my || s.w;
+    if (s.w) return '<div class="stage"><div class="dl"><button type="button" class="clk" data-timer="' + s.id + '" data-w="' + w + '"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94"/><circle class="arc" cx="100" cy="100" r="94" pathLength="100"/></svg>' + (s.b || s.my ? '<em></em>' : '') + '<bdi class="clock' + (w >= 3600 ? ' h' : w >= 600 ? ' m' : '') + '"></bdi><small></small></button>' + minuteBtn(-1, s.id, w) + minuteBtn(1, s.id, w) + '</div>' + (s.its.length ? playHtml(s.its, 1) : '') + '</div>';
     if (s.pack) { var add = s.its.filter(function (y) { return y.box; }); return '<div class="stage' + (add.length ? ' two' : '') + '"><img class="pk" src="' + c.img + '" alt="">' + (add.length ? playHtml(add, 1) : '') + '</div>'; }
     if (s.temp) return '<div class="stage">' + plate('<b>' + s.temp + '</b><small>' + (/°/.test(s.temp) ? (/Foodi|Air Fry|Bake|Roast/.test(s.p) ? '<bdi>Foodi</bdi>' : 'الفرن') : '<bdi>Grill</bdi>') + '</small>', '', 'xl') + '</div>';
     if (s.its.length) return '<div class="stage">' + playHtml(s.its) + '</div>';
@@ -1990,11 +2059,12 @@ textarea:focus-visible{outline-offset:0}
   function paintStep(dir) {
     var el = $('cook'), i = CK.i, n = steps.length, s = steps[i], c = cur(), nx = steps[i + 1], ret = retAt(); paintKit();
     if (!s) { paintDone(c); return; }
+    if (ret > i && s.n1 != null && CK.t[s.id] && left(CK.t[s.id]) <= 0) ret = -1;   // the potatoes are ready for the chicken: on to that, not back to where he was
     var short = s.mix.length && s.p.length < 40;   // "mix the spices of the rice in a small bowl": a heading over the bowls
     el.innerHTML = '<div class="in"><div class="ctop"><button type="button" class="wh" data-ov="1" aria-label="كل الخطوات، أنت في ' + (i + 1) + ' من ' + n + '">' + (i + 1) + ' من ' + n + ico('list', 22) + '</button>' +
       '<div class="prog" aria-hidden="true">' + steps.map(function (x, j) { return '<i class="' + (j < i ? 'ok' : j === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' + (i ? rb('الخطوة السابقة', 'back', 'data-step="-1"') : '') + '</div>' + (s.ways.length ? waysHtml(c.o, s.ways) : '') +
       '<div class="cbody' + (dir ? dir > 0 ? ' fwd' : ' bwd' : '') + '">' + (short ? '<h2 class="mh" style="--fs:' + fit([s.p.replace(/[:：]\s*$/, '')], 346, 42, 27) + '">' + s.h + '</h2>' : '') + stageHtml(s, c) + (short ? '' : '<h2 class="stx" style="font-size:calc(' + sizeOf(s.p.length) + '*max(var(--k,1),.74)*var(--u))">' + s.h + '</h2>') + '</div>' +
-      '<p class="nxt">' + (nx ? 'بعدها: ' + nx.p.replace(/[:：]$/, '') : 'هذه آخر خطوة.') + '</p><div class="cact">' + (s.w ? '<button type="button" class="rb" data-timer="' + s.id + '" data-w="' + s.w + '"></button>' : '') +
+      '<p class="nxt">' + (nx ? 'بعدها: ' + nx.p.replace(/[:：]$/, '') : 'هذه آخر خطوة.') + '</p><div class="cact">' + (s.w ? '<button type="button" class="rb" data-timer="' + s.id + '" data-w="' + (s.my || s.w) + '"></button>' : '') +
       (ret > i ? '<button type="button" class="go lng" data-ret="1"><span>' + (ret < n ? 'ارجع إلى الخطوة ' + (ret + 1) : 'ارجع إلى النهاية') + '</span></button>' : '<button type="button" class="go" data-step="1"><span>' + (nx ? (s.mix.length ? 'خلطتها' : 'التالي') : 'خلصت') + '</span></button>') + '</div></div>';
     paintTimers(); ahead(nx); fitStep();
   }
@@ -2009,15 +2079,16 @@ textarea:focus-visible{outline-offset:0}
   function paintTimers() {
     if (!CK || !openId) return;
     each('[data-timer]', function (b) {
-      var t = CK.t[b.dataset.timer], w = +b.dataset.w, l = t ? left(t) : w, on = !!(t && t.end && l > 0), st = on ? 'on' : t && l <= 0 ? 'end' : t && !t.set ? 'hold' : 'off', say = on ? 'أوقف العدّ' : st === 'end' ? 'أعد العدّ' : 'ابدأ العدّ';
-      if (b.dataset.st !== st) {
-        b.dataset.st = st; b.setAttribute('aria-label', say);
+      var j = b.dataset.timer, x = stepOf(j), t = CK.t[j], w = +b.dataset.w, l = t ? left(t) : w, on = !!(t && t.end && l > 0), st = on ? 'on' : t && l <= 0 ? 'end' : t && !t.set && !idle(t) ? 'hold' : 'off';
+      var nx = st === 'end' && more(t), nth = !x.b ? 0 : t && !t.set ? t.a : coming(CK, j, x), say = on ? 'أوقف العدّ' : nx ? 'ابدأ ' + lot(nth + 1, x.b) : st === 'end' ? 'أعد العدّ' : 'ابدأ العدّ';
+      if (b._s !== st + nth) {
+        b._s = st + nth; b.dataset.st = st; b.setAttribute('aria-label', say);
         if (b.classList.contains('rb')) b.innerHTML = ico(on ? 'pause' : 'play', 32);
         else if (b.classList.contains('tb')) b.innerHTML = ico(on ? 'pause' : 'play', 20) + '<bdi></bdi>';
-        else b.querySelector('small').innerHTML = ico(on ? 'pause' : 'play', 18) + (on ? 'يعدّ' : st === 'end' ? 'خلص الوقت' : st === 'hold' ? 'متوقّف' : 'ابدأ العدّ');
+        else { b.querySelector('small').innerHTML = ico(on ? 'pause' : 'play', 18) + (on ? 'يعدّ' : nx ? 'الدفعة التالية' : st === 'end' ? 'خلص الوقت' : st === 'hold' ? 'متوقّف' : 'ابدأ العدّ'); if (x.b || x.my) b.querySelector('em').innerHTML = (x.b ? lot(nth, x.b) : '') + (x.b && x.my ? '<br>' : '') + (x.my ? '<i>كالمرة الماضية</i>' : ''); }
       }
       if (b.classList.contains('tb')) b.lastChild.textContent = mmss(l);
-      if (b.classList.contains('clk')) { b.querySelector('.clock').textContent = mmss(l); b.style.setProperty('--p', on || st === 'hold' ? (100 * Math.max(0, l) / Math.max(t.w || w, l, 1)).toFixed(2) : st === 'end' ? 0 : 100); }
+      if (b.classList.contains('clk')) { if (x.my) b.querySelector('em i').hidden = st !== 'off' || Math.round(l) !== x.my; b.querySelector('.clock').textContent = mmss(l); b.style.setProperty('--p', on || st === 'hold' ? (100 * Math.max(0, l) / Math.max(t.w || w, l, 1)).toFixed(2) : st === 'end' ? 0 : 100); }
     });
   }
 
@@ -2027,6 +2098,7 @@ textarea:focus-visible{outline-offset:0}
   function foodOf(x, z) { var t = x.t; return t.f ? dish(t.f, z) : '<img class="dm" src="' + entry(x.k).img + '" alt="">'; }
   function waitName(t, short) { return t.l ? short ? t.l.replace(/ و\S.*$/, '') : t.l : ''; }
   function clockTxt(x) { return due(x) ? 'خلص' : mmss(x.l); }
+  function nthHtml(t) { return t.b ? '<u dir="ltr">' + t.a + '/' + t.b + '</u>' : ''; }
   // and one that still does not fit gets smaller letters rather than three dots
   function wider(e) { return e.scrollWidth > e.clientWidth + 1; }
   function shrink(e, min) { for (var z = parseFloat(getComputedStyle(e).fontSize); z > min && wider(e);) { z -= .5; e.style.fontSize = z + 'px'; } e.style.textOverflow = wider(e) ? '' : 'clip'; }   // (half a pixel too wide is no reason for dots)
@@ -2045,14 +2117,14 @@ textarea:focus-visible{outline-offset:0}
       each('span', function (e) { shrink(e, n < 4 ? 11.5 : 9.5); if (n < 4 && n > 1 && wider(e)) w.classList.add('l2'); }, w); if (n < 4 && w.classList.contains('l2')) each('span', function (e) { e.style.fontSize = ''; shrink(e, 9.5); }, w);   // the longest names go on two lines
       if (n > 4) { w = w.querySelector('[aria-current]'); if (w) w.scrollIntoView({ block: 'nearest', inline: 'center' }); }
     }
-    g = T.map(function (x) { return x.k + '/' + x.j + (due(x) ? '!' : x.t.end ? '' : '='); }).join();
+    g = T.map(function (x) { return x.k + '/' + x.j + (due(x) ? '!' : x.t.end ? '' : '=') + (x.t.b ? '*' + x.t.a : ''); }).join();
     if (el._t !== g) {
-      var had = ',' + el._t.replace(/[!=~]/g, '') + ','; el._t = g; el._s = 1; w = el.querySelector('.wait'); w.className = 'wait n' + Math.min(T.length, 4);
-      w.innerHTML = sh.map(function (x) { return '<button type="button" class="tk c-' + entry(x.k).c + (due(x) ? ' due' : '') + (had.indexOf(',' + x.k + '/' + x.j + ',') < 0 ? ' new' : '') + '" data-wait="' + x.k + '/' + x.j + '"><i>' + foodOf(x, '38px') + '</i><span><b>' + esc(waitName(x.t, sh.length > 1) || 'الخطوة ' + stepNo(x.k, x.j)) + '</b><bdi></bdi></span></button>'; }).join('') +
+      var had = ',' + el._t.replace(/[!=~]|\*\d+/g, '') + ','; el._t = g; el._s = 1; w = el.querySelector('.wait'); w.className = 'wait n' + Math.min(T.length, 4);
+      w.innerHTML = sh.map(function (x) { return '<button type="button" class="tk c-' + entry(x.k).c + (due(x) ? ' due' : '') + (had.indexOf(',' + x.k + '/' + x.j + ',') < 0 ? ' new' : '') + '" data-wait="' + x.k + '/' + x.j + '"><i>' + foodOf(x, '38px') + (x.t.end ? '' : '<s>' + ico(idle(x.t) ? 'play' : 'pause', 17) + '</s>') + nthHtml(x.t) + '</i><span><b>' + esc(waitName(x.t, sh.length > 1) || 'الخطوة ' + stepNo(x.k, x.j)) + '</b><bdi></bdi></span></button>'; }).join('') +
         (T.length > 3 ? '<button type="button" class="tk more" data-wait="all" aria-label="كل ما تنتظره">' + T.slice(2, 4).map(function (x) { return '<i>' + foodOf(x, '34px') + '</i>'; }).join('') + '<b><bdi dir="ltr">+' + (T.length - 2) + '</bdi></b></button>' : '');
     }
     if (el._s) { el._s = 0; each('.wait .tk b', function (e) { shrink(e, 12); if (!wider(e)) return; e.textContent = e.textContent.replace(/^(ال\S+) ال\S+$/, '$1'); shrink(e, 10.5); }, el); }
-    sh.forEach(function (x, i) { var b = el.querySelectorAll('.wait .tk')[i]; b.querySelector('bdi').textContent = clockTxt(x); b.style.setProperty('--p', (100 * Math.max(0, x.l) / Math.max(x.t.w || x.l, x.l, 1)).toFixed(1)); });
+    sh.forEach(function (x, i) { var b = el.querySelectorAll('.wait .tk')[i]; b.lastChild.lastChild.textContent = clockTxt(x); b.style.setProperty('--p', (100 * Math.max(0, x.l) / Math.max(x.t.w || x.l, x.l, 1)).toFixed(1)); });
     w = el.offsetHeight + 'px'; if (paintKit.h !== w) { paintKit.h = w; document.documentElement.style.setProperty('--kh', w); if (pane === 's') fitStep(); }
   }
   // the letters have arrived, or the phone was turned: what was measured is measured again
@@ -2078,8 +2150,10 @@ textarea:focus-visible{outline-offset:0}
       el.dataset.g = g; el.hidden = !L.length;
       el.innerHTML = L.map(function (x) {
         var t = x.t, id = ' data-x="' + x.k + '/' + x.j + '"';
-        return '<section class="al c-' + entry(x.k).c + '" role="alert"><button type="button" class="alh" data-al="open"' + id + '><i>' + foodOf(x, '58px') + '</i><span><b>' + (t.l ? 'خلص وقت ' + esc(t.l) : 'خلص الوقت') + '</b><small>' + esc(whereIs(x.k, x.j)) + '<em></em></small></span>' + ico('fwd', 24) + '</button><div>' +
-          '<button type="button" class="go" data-al="ok"' + id + '>تمام</button>' + (t.r ? '<button type="button" class="soft" data-al="again"' + id + '>' + (t.r === 's' ? 'الجانب الثاني' : 'الدفعة التالية') + ' <bdi>' + mmss(t.o) + '</bdi></button>' : '') + '<button type="button" class="soft" data-al="two"' + id + '>زد دقيقتين</button></div></section>';
+        return '<section class="al c-' + entry(x.k).c + '" role="alert"><button type="button" class="alh" data-al="open"' + id + '><i>' + foodOf(x, '58px') + nthHtml(t) + '</i><span><b>' + (t.l ? 'خلص وقت ' + esc(t.l) : 'خلص الوقت') + '</b><small>' + esc(whereIs(x.k, x.j)) + '<em></em></small></span>' + ico('fwd', 24) + '</button><div>' +
+          (t.n1 != null ? '<button type="button" class="go" data-al="next"' + id + '><span>إلى الخطوة ' + stepNo(x.k, t.n1) + '</span></button>' + but('ok', 'تمام') : more(t) ? '<button type="button" class="go" data-al="again"' + id + '><span>ابدأ الدفعة ' + (t.a + 1) + '</span></button>' + but('ok', 'لاحقًا') :
+            '<button type="button" class="go" data-al="ok"' + id + '>تمام</button>' + (t.r && !t.b ? but('again', (t.r === 's' ? 'الجانب الثاني' : 'الدفعة التالية') + ' <bdi>' + mmss(t.o) + '</bdi>') : '')) + but('two', 'زد دقيقتين') + '</div></section>';
+        function but(a, h) { return '<button type="button" class="soft" data-al="' + a + '"' + id + '>' + h + '</button>'; }
       }).join('');
     }
     each('.al em', function (m, i) { var a = Math.floor(-L[i].l / 60); m.textContent = a < 1 ? '' : '، قبل ' + (a >= 60 ? 'أكثر من ساعة' : a === 1 ? 'دقيقة' : a === 2 ? 'دقيقتين' : minTxt(a)); }, el);
@@ -2087,8 +2161,8 @@ textarea:focus-visible{outline-offset:0}
 
   function beat() {
     var L = waits(), D = L.filter(due), fresh = 0;
-    D.forEach(function (x) { if (x.t.rung) return; x.t.rung = 1; fresh = 1; if (x.l < -600) x.t.hush = 1; });   // long over when the app was opened again: the card is enough
-    if (fresh) { keep(); AL.n = AL.at = 0; }
+    D.forEach(function (x) { if (x.t.rung) return; x.t.rung = 1; fresh = 1; if (x.t.b && x.t.r === 'b') through(CKS[x.k], x.j, x.t, x.t.a); if (x.l < -600) x.t.hush = 1; });   // long over when the app was opened again: the card is enough
+    if (fresh) { keep(); AL.n = AL.at = 0; if (inKit() && pane === 's' && steps[CK.i] && steps[CK.i].n1 != null && D.some(inView)) paintStep(); }
     alarm(D); if (inKit()) paintTimers(); paintKit(); paintNow(); paintCards(D); if (layer === 'kit') kitTimes(); wake();
     if (!L.some(function (x) { return x.t.end; })) { clearInterval(tick); tick = null; }
   }
@@ -2118,22 +2192,54 @@ textarea:focus-visible{outline-offset:0}
     navigator.wakeLock.request('screen').then(function (l) { asked = 0; lock = l; l.addEventListener('release', function () { if (lock === l) lock = null; }); wake(); }).catch(function () {});
   }
 
+  // ---------- what he found out himself, for the next time: the minutes he gave a step (t, by the words of the step), and how long the dish took
+  // him last time, for how many boxes (d)
+  var OWNK = 'prepbook.ar.own.v1', OWN = store(OWNK) || {};
+  function objOf(h) { return isSauceKey(h) ? bySauce[h.slice(SK.length)] : byId[h]; }
+  function wordsKey(s) { for (var h = 0, i = 0, t = String(s).replace(/\{\{[^}]*\}\}|[\[\]|\s]/g, ''); i < t.length; i++) h = h * 31 + t.charCodeAt(i) | 0; return (h >>> 0).toString(36); }
+  function ownTime(h, id) { var x = OWN[h], t = x && x.t && x.t[wordsKey(objOf(h).steps[id])]; return t >= 20 ? t : 0; }
+  function learn(h, j) {   // the clock of a step is through: did he give it more or less than the book?
+    var t = CKS[h] && CKS[h].t[j], src = j.charAt(0) !== 'p' && objOf(h).steps[+j], x, w, was, o; if (!t || !t.rung || !t.s || !src) return;
+    w = wordsKey(src); x = OWN[h] = OWN[h] || {}; x.t = x.t || {}; was = x.t[w]; o = Math.abs(t.o - t.s) < 20 ? undefined : Math.round(t.o); if (o === was) return;
+    function put(v) { if (v) x.t[w] = v; else delete x.t[w]; store(OWNK, OWN); }
+    put(o); toast(o ? 'المرة القادمة ' + mmss(o) + (t.l ? ' ' + (/^ال/.test(t.l) ? t.l.replace(/^ال/, 'لل') : 'لـ' + t.l) : '') : 'المرة القادمة وقت الكتاب', 'تراجع', function () { put(was); });
+  }
+  function keyOf(k) { return Object.keys(CKS).filter(function (h) { return CKS[h] === k; })[0]; }
+
   // ---------- what is done with a clock
   function stepOf(j) { var p = j.charAt(0) === 'p', id = +(p ? j.slice(1) : j); return (p ? PS : steps).filter(function (s) { return s.id === id; })[0] || {}; }
-  function newClock(s, w) { var t = { end: Date.now() + w * 1000, w: w, o: s.w || s.o || w }; ['f', 'l', 'r'].forEach(function (k) { if (s[k]) t[k] = s[k]; }); return t; }
+  // x: a step, or the clock that ran before; w: how long; a: which load, or which side
+  function newClock(x, w, a) { var t = { end: Date.now() + w * 1000, w: w, o: x.o || w, s: x.s || x.w || w }; ['f', 'l', 'r', 'b', 'n0', 'n1'].forEach(function (k) { if (x[k] || x[k] === 0 && /^n/.test(k)) t[k] = x[k]; }); if (a) t.a = a; return t; }
+  function first(j, x) { return x.n0 == null ? j : String(x.n0); }   // the step its load begins with
+  function through(k, j, x, n) { k.ba = k.ba || {}; if (n != null) k.ba[first(j, x)] = n; return k.ba[first(j, x)] || 0; }
+  function coming(k, j, x) { var d = through(k, j, x); return !x.b ? 1 : d >= x.b ? 1 : d + 1; }   // the load that is next; after the last one it begins anew
+  function more(x) { return x.r === 'b' && x.a < x.b; }   // there is another load after this one
+  function lot(a, b) { return 'الدفعة ' + a + ' من ' + b; }
+  function idle(t) { return !t.end && t.left >= t.o; }   // the next load: its clock stands ready and has not been started
+  // the same load again for a while: it was not done yet
+  function longer(k, j, d) { var t = k.t[j], n = newClock(t, d, t.a); n.o = t.o + d; if (t.b && t.r === 'b') through(k, j, t, t.a - 1); k.t[j] = n; }
+  // he has seen to it. If another load is to come, its clock stands ready in the row of what is waited for until he starts it
+  function seen(k, j) {
+    var t = k.t[j], i, x, h = keyOf(k); if (!t) return; t.seen = 1; if (h) learn(h, j); if (!t.rung || !more(t)) return;
+    i = first(j, t); x = k.t[i]; if (i !== j) Object.keys(k.t).forEach(function (q) { if (String(k.t[q].n0) === i) delete k.t[q]; }); if (!x) return;
+    x = newClock(x, x.o, t.a + 1); x.left = x.o; delete x.end; k.t[i] = x;
+  }
   function timerTap(b) {
-    var j = b.dataset.timer, w = +b.dataset.w, t = CK.t[j], l = t && left(t), n;
-    if (!t || l <= 0) n = newClock(stepOf(j), w);
-    else if (t.end) { t.left = l; delete t.end; n = t; }
-    else { n = newClock(stepOf(j), l); if (!t.set) n.w = Math.max(t.w || w, l); }
+    var j = b.dataset.timer, w = +b.dataset.w, t = CK.t[j], l = t && left(t), s = stepOf(j), n;
+    if (t && l > 0 && t.end) { t.left = l; delete t.end; n = t; }
+    else if (t && l > 0 && !t.set) { t.end = Date.now() + l * 1000; delete t.left; n = t; }
+    else if (t && l <= 0 && more(t) && t.n0 != null) { goStep(steps.map(function (x) { return x.id; }).indexOf(t.n0)); return; }   // the next load begins some steps before
+    else {
+      if (s.b && through(CK, j, s) >= s.b) through(CK, j, s, 0);
+      n = newClock(s, t ? l > 0 ? l : t.o : w, s.b ? coming(CK, j, s) : t && t.a ? t.a + 1 : 1);
+    }
     CK.t[j] = n; saveCook(); startBeat();
   }
   // a minute more or less, before it is started or while it runs; after the end, one more minute
   function minute(j, w, d) {
     var t = CK.t[j], l = t ? left(t) : w; if (d < 0 && l <= 60) return;
-    if (t && l <= 0) CK.t[j] = newClock(stepOf(j), 60);
-    else if (t && t.end) { t.end += d * 60000; t.w = Math.max((t.w || w) + d * 60, l + d * 60); }
-    else if (t && !t.set) { t.left += d * 60; t.w = Math.max((t.w || w) + d * 60, t.left); }
+    if (t && l <= 0) longer(CK, j, 60);
+    else if (t && !t.set) { if (t.end) t.end += d * 60000; else t.left += d * 60; t.o += d * 60; t.w = Math.max((t.w || w) + d * 60, l + d * 60); }
     else CK.t[j] = { left: l + d * 60, set: 1 };
     saveCook(); startBeat(); paintTimers();
   }
@@ -2141,12 +2247,17 @@ textarea:focus-visible{outline-offset:0}
   function onClock(a, x) {
     var i = x.lastIndexOf('/'), k = x.slice(0, i), j = x.slice(i + 1), s = CKS[k], t = s && s.t[j], l, d; if (!t) return; l = left(t);
     if (a === 'open') { toStep(k, j); return; }
-    if (a === 'ok') {
-      if (l > 0) { delete s.t[j]; toast('أُزيل عدّ ' + (t.l || 'الخطوة'), 'تراجع', function () { if (!CKS[k]) CKS[k] = s; s.t[j] = t; keep(); startBeat(); }); } else t.seen = 1;
+    if (a === 'next') { toStep(k, String(t.n1)); t.seen = 1; keep(); beat(); return; }
+    if (a === 'go') { t.end = Date.now() + l * 1000; delete t.left; }
+    else if (a === 'ok') {
+      if (l > 0) { delete s.t[j]; toast('أُزيل عدّ ' + (t.l || 'الخطوة'), 'تراجع', function () { if (!CKS[k]) CKS[k] = s; s.t[j] = t; keep(); startBeat(); }); } else seen(s, j);
       if (s.fin && !waits(k).length) delete CKS[k];
+    } else if (a === 'again') {
+      t.seen = 1; if (t.n0 != null && more(t)) { seen(s, j); toStep(k, first(j, t)); return; }
+      s.t[j] = newClock(t, t.o, (t.a || 1) + 1);
     } else {
-      d = a === 'again' ? t.o : a === 'two' ? 120 : 60;
-      if (l > 0) { if (t.end) t.end += d * 1000; else t.left += d; t.w = Math.max((t.w || l) + d, l + d); } else s.t[j] = newClock(t, d);
+      d = a === 'two' ? 120 : 60;
+      if (l > 0) { if (t.end) t.end += d * 1000; else t.left += d; t.o += d; t.w = Math.max((t.w || l) + d, l + d); } else longer(s, j, d);
     }
     keep(); startBeat(); if (layer === 'kit') { if (made().length) showLayer('kit'); else closeLayer(); }
   }
@@ -2163,10 +2274,10 @@ textarea:focus-visible{outline-offset:0}
   // a sauce or a dish to be made besides: to its page, where its number is chosen; what is on the stove already is opened at its place
   function make(k, by) { if (CKS[k] && !CKS[k].fin && live(CKS[k])) { toDish(k); return; } if (by) follow(k, by); go(k); }
   function goStep(i) {
-    var was = CK.i, s = steps[was], t0 = s && CK.t[s.id], t; if (t0 && t0.rung) t0.seen = 1;   // he has seen to the clock of the step he leaves
+    var was = CK.i, s = steps[was], t0 = s && CK.t[s.id], t; if (t0 && t0.rung) seen(CK, String(s.id));   // he has seen to the clock of the step he leaves
     CK.i = Math.max(0, Math.min(steps.length, i)); if (retAt() <= CK.i) delete CK.ret; t = CK.t[curId()]; if (t && t.rung) t.seen = 1; saveCook(); paintStep(CK.i - was); startBeat();
     if (s && CK.i === was + 1 && s.w >= 120 && (!t0 || t0.set)) {   // went on without starting the clock
-      var h = here(), k = CK, j = String(s.id), w = t0 ? t0.left : s.w; toast('لم يبدأ عدّ ' + (s.l || 'الخطوة ' + (was + 1)), 'ابدأ ' + mmss(w), function () { if (CKS[h] !== k) return; k.t[j] = newClock(s, w); keep(); startBeat(); });
+      var h = here(), k = CK, j = String(s.id), w = t0 ? t0.left : s.my || s.w; toast('لم يبدأ عدّ ' + (s.l || 'الخطوة ' + (was + 1)), 'ابدأ ' + mmss(w), function () { if (CKS[h] !== k) return; k.t[j] = newClock(s, w, s.b ? coming(k, j, s) : 1); keep(); startBeat(); });
     }
   }
   // a part of the dish changes places, on the dish's page or in the middle of cooking. The place in the steps stays; what the new way alone needs
@@ -2213,7 +2324,9 @@ textarea:focus-visible{outline-offset:0}
   // cooked: the place, the clocks and the ticks go, the day is kept, and "my dishes" asks how it was. A clock that still runs is kept until it has
   // been heard; and if something else is on the stove, that comes next
   function finish() {
-    var h = here(), k = CKS[h], run = 0, L; if (k) { Object.keys(k.t).forEach(function (j) { if (k.t[j].end && left(k.t[j]) > 0 && stands(h, j)) run = 1; else delete k.t[j]; }); if (run) k.fin = 1; else delete CKS[h]; } keep(); icClear(h); W.log[h] = today(); wSave(); delete S.nums[h]; persist(); renderMine();
+    var h = here(), k = CKS[h], run = 0, L, took = k && k.t0 ? (Date.now() - k.t0) / 6e4 : 0, T = byId[h] ? timeOf(byId[h])[0] : 0;
+    if (T && took > T * .4 && took < T * 2.5) { (OWN[h] = OWN[h] || {}).d = [Math.round(took), nOf(h), today()]; store(OWNK, OWN); }
+    if (k) { Object.keys(k.t).forEach(function (j) { if (k.t[j].end && left(k.t[j]) > 0 && stands(h, j)) run = 1; else delete k.t[j]; }); if (run) k.fin = 1; else delete CKS[h]; } keep(); icClear(h); W.log[h] = today(); wSave(); delete S.nums[h]; persist(); renderMine();
     L = made().filter(function (x) { return !CKS[x].fin; }); if (!L.length) { ses(); home('mine'); return; }
     var w = waits().filter(function (x) { return L.indexOf(x.k) >= 0; })[0]; toDish(w ? w.k : L[0]);
   }
@@ -2234,7 +2347,7 @@ textarea:focus-visible{outline-offset:0}
   function hideLayer() { layer = ''; var el = $('lay'); el.hidden = true; el.innerHTML = ''; }
   function showLayer(n) {
     var el = $('lay'), c = openId ? cur().L[1] : colourOf(document.body), again = layer === n, y = again ? el.firstChild.scrollTop : 0, on; layer = n; el.className = 'lay c-' + c + (again ? ' st' : '');
-    el.innerHTML = '<div class="pan" role="dialog" aria-modal="true" aria-label="' + (n === 'ov' ? 'كل الخطوات' : n === 'kit' ? 'المطبخ' : 'حضّر شيئًا آخر') + '">' + (n === 'ov' ? ovHtml() : n === 'kit' ? kitHtml() : addHtml()) + '</div>'; el.hidden = false;
+    el.innerHTML = '<div class="pan" role="dialog" aria-modal="true" aria-label="' + (n === 'ov' ? 'كل الخطوات' : n === 'kit' ? 'المطبخ' : n === 'bk' ? 'استرجع نسخة' : 'حضّر شيئًا آخر') + '">' + (n === 'ov' ? ovHtml() : n === 'kit' ? kitHtml() : n === 'bk' ? bkHtml() : addHtml()) + '</div>'; el.hidden = false;
     if (n === 'kit') kitTimes(); if (again) el.firstChild.scrollTop = y;
     else { on = n === 'ov' && el.querySelector('.on'); if (on) on.scrollIntoView({ block: 'center' }); el.querySelector('.rb').focus({ preventScroll: true }); }
   }
@@ -2247,7 +2360,7 @@ textarea:focus-visible{outline-offset:0}
     return layHead('المطبخ') + made().map(function (k) {
       var e = entry(k), s = CKS[k], T = waits(k);
       return '<section class="kb c-' + e.c + '"><button type="button" class="kbh" data-at="' + k + '"><img src="' + e.img + '" alt=""><span><b>' + esc(e.name) + '</b><small>' + (s.fin ? 'خلصت، وبقي هذا' : boxNom(nOf(k), e.sauce) + '، ' + placeTxt(k)) + '</small></span>' + ico('fwd', 26) + '</button>' +
-        (T.length ? '<ul>' + T.map(function (x) { var id = ' data-x="' + x.k + '/' + x.j + '"', nm = esc(waitName(x.t) || 'الخطوة ' + stepNo(x.k, x.j)); return '<li class="' + (due(x) ? 'due' : '') + '"><button type="button" class="kt" data-al="open"' + id + '><i>' + foodOf(x, '42px') + '</i><span>' + nm + (x.t.end ? '' : '<small>متوقّف</small>') + '</span><bdi data-k="' + x.k + '/' + x.j + '"></bdi></button><button type="button" class="rb" data-al="one"' + id + ' aria-label="زد دقيقة، ' + nm + '"><bdi dir="ltr">+1</bdi></button>' + rb((due(x) ? 'تمام، ' : 'أوقف انتظار ') + nm, due(x) ? 'check' : 'close', 'data-al="ok"' + id) + '</li>'; }).join('') + '</ul>' : '') +
+        (T.length ? '<ul>' + T.map(function (x) { var id = ' data-x="' + x.k + '/' + x.j + '"', nm = esc(waitName(x.t) || 'الخطوة ' + stepNo(x.k, x.j)); return '<li class="' + (due(x) ? 'due' : '') + '"><button type="button" class="kt" data-al="open"' + id + '><i>' + foodOf(x, '42px') + nthHtml(x.t) + '</i><span>' + nm + (x.t.b || !x.t.end ? '<small>' + [x.t.b ? lot(x.t.a, x.t.b) : '', x.t.end ? '' : idle(x.t) ? 'لم تبدأ' : 'متوقّف'].filter(Boolean).join('، ') + '</small>' : '') + '</span><bdi data-k="' + x.k + '/' + x.j + '"></bdi></button>' + (x.t.end ? '<button type="button" class="rb" data-al="one"' + id + ' aria-label="زد دقيقة، ' + nm + '"><bdi dir="ltr">+1</bdi></button>' : rb('ابدأ عدّ ' + nm, 'play', 'data-al="go"' + id)) + rb((due(x) ? 'تمام، ' : 'أوقف انتظار ') + nm, due(x) ? 'check' : 'close', 'data-al="ok"' + id) + '</li>'; }).join('') + '</ul>' : '') +
         '<button type="button" class="link" data-drop="' + k + '">' + (e.sauce ? 'أزله' : 'أزلها') + ' من المطبخ</button></section>';
     }).join('') + '<div class="kad"><button type="button" class="soft" data-add="1">' + ico('plus', 24) + 'حضّر شيئًا آخر</button></div>';
   }
@@ -2261,6 +2374,46 @@ textarea:focus-visible{outline-offset:0}
     });
     var rest = SAU.filter(function (s) { return !had[s.id]; });
     return layHead('ماذا أيضًا؟') + out + '<div class="kad"><button type="button" class="soft" data-other="recipes">' + ico('plus', 24) + 'وصفة أخرى</button></div><section><h3>' + (out ? 'صوصات أخرى' : 'الصوصات') + '</h3><div class="adg">' + rest.map(function (s) { return cell(s.id, D[0]); }).join('') + '</div></section>';
+  }
+
+  // ---------- a copy of all that is his, in a file: ratings and notes, minutes, numbers, what is saved and chosen. The app keeps them on this
+  // phone and nowhere else
+  var BKK = 'prepbook.ar.backup.at', BKO = 'prepbook.ar.backup.old', HIS = /^prepbook\.ar\.(?!cook\.|backup\.)/, bkIn = null;
+  function hisData() { var o = {}, i, k; for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (HIS.test(k)) o[k] = localStorage.getItem(k); } return o; }
+  function putData(d) { Object.keys(hisData()).forEach(function (k) { localStorage.removeItem(k); }); Object.keys(d).forEach(function (k) { localStorage.setItem(k, d[k]); }); }
+  function dayTxt(t) { var d = new Date(t); return d.getDate() + ' ' + MON[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : ''); }
+  // what lies in such a copy, in words
+  function bkSays(d) {
+    function g(k) { try { return JSON.parse(d[k] || '{}') || {}; } catch (e) { return {}; } }
+    var e = g(RTK).e || {}, L = Object.keys(e), s = L.filter(function (k) { return e[k].s > 0; }).length, n = L.filter(function (k) { return e[k].n; }).length, f = (g('prepbook.ar.v1').favs || []).length, w = g(OWNK), o = Object.keys(w).filter(function (k) { return w[k].t && Object.keys(w[k].t).length; }).length;
+    function c(n, one, two, few, many) { return !n ? '' : n === 1 ? one : n === 2 ? two : n + ' ' + pl(n, many, few); }
+    var T = [c(s, 'تقييم واحد', 'تقييمان', 'تقييمات', 'تقييمًا'), c(n, 'ملاحظة واحدة', 'ملاحظتان', 'ملاحظات', 'ملاحظة'), c(f, 'وصفة محفوظة', 'وصفتان محفوظتان', 'وصفات محفوظة', 'وصفة محفوظة'), o && 'دقائقك في ' + c(o, 'وصفة واحدة', 'وصفتين', 'وصفات', 'وصفة')].filter(Boolean);
+    return T.length ? T.join('، ') : 'لا تقييمات ولا ملاحظات';
+  }
+  function bkPaint() { var t = store(BKK); $('g-bk').textContent = (t ? 'آخر نسخة: ' + dayTxt(t) + '. ' : 'لا نسخة بعد. ') + 'على هذا الجهاز الآن: ' + bkSays(hisData()) + '.'; }
+  function bkSave() {
+    var name = 'Meal Prep ' + today() + '.txt', txt = JSON.stringify({ app: 'meal-prep', at: Date.now(), data: hisData() }), f = null;
+    function done() { store(BKK, Date.now()); bkPaint(); toast('حُفظت النسخة'); }
+    function down() { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2e4); done(); }
+    try { f = new File([txt], name, { type: 'text/plain' }); } catch (e) {}
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).then(done, function (e) { if (!e || e.name !== 'AbortError') down(); });
+    else down();
+  }
+  function bkRead(f) {
+    f.text().then(function (t) {
+      var x = JSON.parse(t), d = {}; if (x.app !== 'meal-prep' || !x.data) throw 0;
+      Object.keys(x.data).forEach(function (k) { if (HIS.test(k) && typeof x.data[k] === 'string') { JSON.parse(x.data[k]); d[k] = x.data[k]; } });
+      if (!Object.keys(d).length) throw 0; bkIn = { at: x.at, d: d }; openLayer('bk');
+    }).catch(function () { toast('هذا الملف ليس نسخة من التطبيق'); });
+  }
+  function bkHtml() {
+    return layHead('استرجع نسخة', bkIn.at ? 'من ' + dayTxt(bkIn.at) : '') + '<p class="bkp"><b>فيها</b> ' + bkSays(bkIn.d) + '.</p><p class="bkp">تحلّ محل ما على هذا الجهاز: ' + bkSays(hisData()) + '.</p><div class="bk"><button type="button" class="go" data-bk="do">استرجعها</button><button type="button" class="soft" data-lx="1">لا، اتركها</button></div>';
+  }
+  function bkSwap(d, word) { store(BKO, hisData()); putData(d); try { sessionStorage.setItem(BKO, word); } catch (e) {} location.reload(); }
+  // after it was put in, one can go back to what was there before
+  function bkAfter() {
+    var w; try { w = sessionStorage.getItem(BKO); sessionStorage.removeItem(BKO); } catch (e) {} if (!w) return;
+    var old = store(BKO); toast(w === 'back' ? 'رجع ما كان قبلها' : 'رجعت نسختك', w === 'back' || !old ? '' : 'تراجع', function () { bkSwap(old, 'back'); });
   }
 
   // ---------- the guide's numbers
@@ -2354,6 +2507,7 @@ textarea:focus-visible{outline-offset:0}
     else if (d.ret) goStep(retAt());
     else if (d.ov) openLayer('ov');
     else if (d.lx) closeLayer();
+    else if (d.bk) { if (d.bk === 'save') bkSave(); else if (d.bk === 'load') { $('bk-file').value = ''; $('bk-file').click(); } else bkSwap(bkIn.d, 'in'); }
     else if (d.goto) closeLayer(function () { goStep(+d.goto); });
     else if (d.toprep) closeLayer(function () { kitchen(here(), 'p'); });
     else if (d.timer) timerTap(t);
@@ -2371,7 +2525,6 @@ textarea:focus-visible{outline-offset:0}
     else if (d.lab) { var x = t.nextElementSibling; x.hidden = !x.hidden; t.setAttribute('aria-expanded', String(!x.hidden)); }
     else if (d.mstep) setNum(here(), nOf(here()) + (+d.mstep));
     else if (d.snum) { var sid = SK + d.id; pin(openId); setNum(sid, sauceN(d.id, openId) + (+d.snum)); }
-    else if (d.setn) setNum(here(), +d.setn);
     else if (d.goal) { W.goal = d.goal; wSave(); if (t.closest('#sheet')) reopt(function (o) { o.goal = d.goal; }); renderControls(); renderGrid(); renderMine(); if (openId) renderScaled(); }
     else if (d.way) setWay(+d.way, d.to === '1');
     else if (t.id === 's-share') { var sr = byId[openId], m = mOf(sr); shareTxt({ title: sr.name, text: sr.name + '، ' + m[0] + ' ' + kcalWord(m[0]) + ' و' + m[1] + ' غ بروتين', url: location.href.split('#')[0] + '#' + sr.id }, 'نُسخ رابط الوصفة'); }
@@ -2394,7 +2547,8 @@ textarea:focus-visible{outline-offset:0}
     else if (d.open === 'filters') { var op = $('filters').hidden, far = t.closest('.bar') && window.scrollY > 90; if (op || !far) showFilters(op); if (op || far) window.scrollTo({ top: 0, behavior: 'smooth' }); }
     else if (d.show) { showFilters(false); toTop(); }
     else if (d.open === 'find') { var on = $('find').hidden; $('find').hidden = !on; if (on) { window.scrollTo(0, 0); $('q').focus(); } else if (S.q) { S.q = ''; $('q').value = ''; renderGrid(); } }
-    else if (t.classList.contains('gh')) { var o = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', String(o)); t.parentNode.querySelector('.gc').hidden = !o; }
+    else if (t.classList.contains('gh')) { var o = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', String(o)); t.parentNode.querySelector('.gc').hidden = !o; if (o && t.parentNode.id === 'g-copy') bkPaint(); }
+    else if (d.copy) { home('guide'); var gc = $('g-copy'); if (gc.querySelector('.gc').hidden) gc.querySelector('.gh').click(); gc.scrollIntoView({ block: 'start' }); }
   });
   function showFilters(on) { $('filters').hidden = !on; each('[data-open=filters]', function (b) { b.setAttribute('aria-expanded', String(on)); }); stick(); }
   function toTop() { window.scrollTo(0, 0); }
@@ -2408,10 +2562,15 @@ textarea:focus-visible{outline-offset:0}
   document.addEventListener('error', function (e) { var t = e.target, p = t && t.tagName === 'IMG' && t.parentNode; if (p && p.classList.contains('ds')) p.removeChild(t); }, true);
   document.addEventListener('focusout', function (e) { if (e.target && e.target.id === 's-note') flushNote(); });
   document.addEventListener('change', function (e) {
+    if (e.target.id === 'bk-file') { if (e.target.files[0]) bkRead(e.target.files[0]); return; }
     var t = e.target, r = byId[openId]; if (!t || !t.dataset) return;
     if (t.dataset.sw && r) { var x = W.sw[r.id] = cleanSw(r, optsOf(r).sw); if (t.checked) x[t.dataset.sw] = 1; else delete x[t.dataset.sw]; wSave(); reopt(function (o) { o.sw = x; }); renderScaled(); }
     else if (t.dataset.ick) { if (t.checked) IC[t.dataset.ick] = Date.now(); else delete IC[t.dataset.ick]; icSave(); syncDone(t.closest('.ckl')); }
-    else if (t.dataset.ptk) { if (t.checked) CK.pt[t.dataset.ptk] = 1; else delete CK.pt[t.dataset.ptk]; saveCook(); syncDone(t.closest('.ckl')); }
+    else if (t.dataset.ptk) {
+      var pk = t.dataset.ptk, was = idsOf(here(), CK), at = was[CK.i], c0 = cur(), now;
+      if (t.checked) CK.pt[pk] = pk === 'h' ? heatOf(c0.o, c0.e) + 1 : 1; else delete CK.pt[pk];
+      if (pk === 'h' && CK.i) { now = idsOf(here(), CK); CK.i = at == null ? now.length : placeOf(now, was, at); }
+      saveCook(); syncDone(t.closest('.ckl')); }
     else if (t.dataset.hidechk) { S.hideChk = t.checked; persist(); applyHide(); }
     else if (t.dataset.allf) setAll(t.checked);
     else if (t.id === 's-n') t.value = nOf(here());
@@ -2441,7 +2600,8 @@ textarea:focus-visible{outline-offset:0}
   }
   var raf = 0; window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; stick(); }); }, { passive: true });
 
-  function boot() { renderGuide(); renderControls(); renderGrid(); renderSauces(); renderMine(); route(); rtInit(); applyHide(); startBeat(); resume(); }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function (p) { if (!p) return navigator.storage.persist(); }).catch(function () {});   // the phone does not clear it away when it runs out of room
+  function boot() { renderGuide(); bkPaint(); bkAfter(); renderControls(); renderGrid(); renderSauces(); renderMine(); route(); rtInit(); applyHide(); startBeat(); resume(); }
   (function () { var old = Date.now() - 864e6; Object.keys(S.nums).forEach(function (h) { if (!isKey(h) || (S.nums[h].at || 0) < old && !CKS[h]) delete S.nums[h]; }); })();
   boot();
   // sizes are measured with the real letters; if they arrive after the first drawing, draw again

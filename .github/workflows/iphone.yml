@@ -1,4 +1,4 @@
-# Looks at the page in the engine of the iPhone, on a Mac: test/iphone.py. What it saw goes to the branch iphone-out.
+# Looks at the page in the engine of the iPhone (WebKit): test/iphone.py, on Linux and on a Mac. What it saw goes to the branches iphone-out-*.
 name: iphone
 on:
   push:
@@ -8,18 +8,22 @@ permissions:
 jobs:
   iphone:
     if: contains(github.event.head_commit.message, '[iphone]')
-    runs-on: macos-latest
-    timeout-minutes: 20
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with: { ref: gh-pages, path: web }
       - run: cp -R test/web/. web/
-      - run: python3 -m venv v && v/bin/pip -q install playwright && v/bin/playwright install webkit
+      - run: python3 -m venv v && v/bin/pip -q install playwright && v/bin/playwright install --with-deps webkit
       - run: mkdir -p out && (v/bin/python -u test/iphone.py 2>&1 | tee out/log.txt) || true
       - name: what it saw
         if: always()
         run: |
           mkdir -p out && cd out && git init -q -b out && git add -A
           git -c user.name=phone -c user.email=phone@localhost commit -q --allow-empty -m "iPhone, run ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:iphone-out
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:iphone-out-${{ matrix.os }}

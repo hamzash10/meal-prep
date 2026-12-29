@@ -16,6 +16,12 @@ def chk(n,got,want):
     except Exception as e: r=False; got=[got,repr(e)]
     if r: good+=1; print('ok   ',n)
     else: bad+=1; print('FAULT',n,'->',str(got)[:700])
+def here():
+    """the phone may fall over under the test: then nothing below means anything"""
+    for _ in range(4):
+        if 'device' in sh('get-state',t=20): return
+        time.sleep(4)
+    print('the phone is gone. good',good,'faults',bad); sys.stdout.flush(); os._exit(3)
 class Page:
     """the page inside the app, through its own tools"""
     def __init__(s): s.ws=None; s.i=0
@@ -30,7 +36,7 @@ class Page:
                     if L: s.ws=websocket.create_connection(L[0]['webSocketDebuggerUrl'],timeout=20,suppress_origin=True); return True
                 except Exception: pass
             time.sleep(1.5)
-        print('  the page cannot be reached'); return False
+        print('  the page cannot be reached'); here(); return False
     def J(s,x,again=True):
         try:
             s.i+=1; s.ws.send(json.dumps({'id':s.i,'method':'Runtime.evaluate','params':{'expression':x,'returnByValue':True,'awaitPromise':True,'userGesture':True}}))
@@ -47,13 +53,29 @@ class Page:
         return False
 P=Page(); J=P.J
 def ui():
-    S('uiautomator dump /sdcard/u.xml >/dev/null 2>&1'); x=S('cat /sdcard/u.xml'); return [(m.group(1),m.group(2),m.group(3),[int(v) for v in m.group(4,5,6,7)]) for m in re.finditer(r'text="([^"]*)" resource-id="([^"]*)" class="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)]
+    """what stands on the screen: its words, its name, its kind and its place"""
+    import html
+    S('rm -f /sdcard/u.xml'); S('uiautomator dump /sdcard/u.xml >/dev/null 2>&1'); x=S('cat /sdcard/u.xml 2>/dev/null'); out=[]
+    for n in re.findall(r'<node [^>]*>',x):
+        A={k:html.unescape(v) for k,v in re.findall(r'([\w-]+)="([^"]*)"',n)}; d=[int(v) for v in re.findall(r'\d+',A.get('bounds',''))]
+        if len(d)==4 and d[2]>d[0] and d[3]>d[1]: out.append((A.get('text') or A.get('content-desc') or '',A.get('resource-id',''),A.get('class',''),d))
+    return out
 def press(*words,t=12):
     for _ in range(int(t/2)):
         for a,b,c,d in ui():
             if a and any(w.lower() in a.lower() for w in words): S(f'input tap {(d[0]+d[2])//2} {(d[1]+d[3])//2}'); time.sleep(1); return a
         time.sleep(1)
     print('  not found:',words); return None
+def answer(k):
+    """the k-th button of the bell among the notifications. Its clock counts, so the phone never stands still long enough to be asked for its words: found by their colour"""
+    import numpy as np
+    a=np.asarray(Image.open(io.BytesIO(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)).convert('RGB')).astype(int); m=(np.abs(a-np.array([122,85,40])).max(2)<46); m[:int(a.shape[0]*.12)]=False
+    rows=np.flatnonzero(m.sum(1)>3); G=np.split(rows,np.flatnonzero(np.diff(rows)>24)+1) if len(rows) else []
+    for g in reversed(G):
+        if len(g)<8: continue
+        c=np.flatnonzero(m[g[0]:g[-1]+1].any(0)); C=np.split(c,np.flatnonzero(np.diff(c)>90)+1)
+        if len(C)==2: x,y=int((C[k][0]+C[k][-1])//2),int((g[0]+g[-1])//2); S(f'input tap {x} {y}'); return (x,y)
+    return None
 def start(*x): S(f'am start -W -n {PK}/.MainActivity --es home {HOME} '+' '.join(x))
 def notes():
     """what stands among the notifications now, of this app only"""
@@ -109,7 +131,7 @@ J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("docum
 while time.time()-t0<215 and 'bell' not in re.findall(r'channel=(\w+)',notes()): time.sleep(1.5)
 time.sleep(1); shot('banner'); chk('a banner over another app',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' in g); S('cmd statusbar expand-notifications'); time.sleep(2); shot('shade'); 
 for _ in range(3):
-    print('   pressed',press('تمام')); time.sleep(2.5)
+    print('   pressed',answer(0)); time.sleep(2.5)
     if 'bell' not in re.findall(r'channel=(\w+)',notes()): break
     shot('shade-again')
 chk('answered there: quiet',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g); S('cmd statusbar collapse')
@@ -120,8 +142,8 @@ for _ in range(9):
     S('input keyevent 4'); time.sleep(.8)
     if 'MainActivity' not in top(): break
 time.sleep(1); chk('and then out of the app',top(),lambda g:'MainActivity' not in g)
-start(); time.sleep(2); P.open(8); J("location.hash='#guide'"); time.sleep(1); J("document.querySelector('#g-copy .gh').click()"); J("document.querySelector('[data-bk=save]').click()"); time.sleep(4); shot('save'); print('   pressed',press('SAVE','Save')); time.sleep(3); shot('saved'); f=S("find /sdcard/ -name 'Meal Prep*.txt' 2>/dev/null").strip(); chk('the file lies there',f,lambda g:'.txt' in g); print('  ',f,S(f"head -c 120 '{f.splitlines()[0]}'") if f else ''); P.open(8)
-J("document.querySelector('[data-bk=load]').click()"); time.sleep(4); shot('load'); 
+start(); time.sleep(2); P.open(8); J("location.hash='#guide'"); time.sleep(1); J("document.querySelector('#g-copy .gh').click()"); J("setTimeout(()=>document.querySelector('[data-bk=save]').click(),60);1"); time.sleep(4); shot('save'); print('   pressed',press('SAVE','Save')); time.sleep(3); shot('saved'); f=S("find /sdcard/ -name 'Meal Prep*.txt' 2>/dev/null").strip(); chk('the file lies there',f,lambda g:'.txt' in g); print('  ',f,S(f"head -c 120 '{f.splitlines()[0]}'") if f else ''); P.open(8)
+J("setTimeout(()=>document.querySelector('[data-bk=load]').click(),60);1"); time.sleep(4); shot('load'); 
 for a,b,c,d in ui():
     if 'Meal Prep 2' in a:
         S(f'input tap {(d[0]+d[2])//2} {(d[1]+d[3])//2}'); time.sleep(3); print('   pressed',a,d)
@@ -134,13 +156,33 @@ open('/tmp/d.sh','w').write("am start -a android.intent.action.VIEW -c android.i
 # ---- from Chrome itself
 if 'com.android.chrome' in S('pm list packages com.android.chrome'):
     S("echo 'chrome --disable-fre --no-default-browser-check --no-first-run --force-renderer-accessibility' > /data/local/tmp/chrome-command-line"); S('am set-debug-app --persistent com.android.chrome'); S(f'am start -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d "{HOME}#guide"'); time.sleep(14); shot('chrome'); press('No thanks','Use without an account','Accept'); time.sleep(2)
-    for _ in range(4):
-        print('   ',press('تطبيق Android',t=6)); time.sleep(2.5); S('input swipe 540 1500 540 1150 400'); time.sleep(1.5)
-        if any('انقل ما عندي' in x[0] for x in ui()): break
-    shot('chrome-guide'); print('   ',press('انقل ما عندي')); time.sleep(5); shot('chrome-over'); print('   ',top().strip()[:200]); press('Continue','Open','OK',t=4); time.sleep(3); chk('Chrome opens the app',top(),lambda g:PK in g); P.open(8); shot('chrome-arrived'); chk('with what was there',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g)
+    import websocket
+    sh('forward','tcp:9334','localabstract:chrome_devtools_remote'); CW=None
+    for _ in range(20):
+        try:
+            L=[x for x in json.load(urllib.request.urlopen('http://127.0.0.1:9334/json',timeout=5)) if x.get('type')=='page' and '8080' in x.get('url','')]
+            if L: CW=websocket.create_connection(L[0]['webSocketDebuggerUrl'],timeout=20,suppress_origin=True); break
+        except Exception as e: print('  Chrome:',repr(e)[:120])
+        time.sleep(1.5)
+    def CJ(x):
+        CW.send(json.dumps({'id':7,'method':'Runtime.evaluate','params':{'expression':x,'returnByValue':True,'userGesture':True}}))
+        while True:
+            m=json.loads(CW.recv())
+            if m.get('id')==7: return m.get('result',{}).get('result',{}).get('value')
+    CJ("localStorage.setItem('prepbook.ar.v1',JSON.stringify({meals:4,favs:['burger-bowl','shakshuka']}));location.reload();1"); time.sleep(5)
+    print('   ',CJ("document.querySelector('#g-bell .gh').click();document.querySelector('#g-bell').scrollIntoView();document.querySelector('#g-bell').innerText.slice(0,300)")); time.sleep(1.5); shot('chrome-guide'); CJ("setTimeout(()=>document.querySelector('#g-bell [data-ap=move]').click(),60);1"); time.sleep(5); shot('chrome-over'); print('   ',top().strip()[:200]); press('Continue','Open','OK',t=4); time.sleep(3); chk('Chrome opens the app',top(),lambda g:PK in g); P.open(8); shot('chrome-arrived'); chk('with what was there',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g)
 else: print('no Chrome on this phone')
 # ---- without a connection
 os.system('kill $(cat server.pid)'); S(f'am force-stop {PK}'); time.sleep(1); start(); P.open(20); chk('opens without a connection',P.until("!!document.querySelector('.band')",25),True); time.sleep(2); shot('offline')
 S(f'pm clear {PK}'); start(); time.sleep(6); shot('never-opened'); chk('never opened and no connection: it says so',' '.join(x[0] for x in ui()),lambda g:'إنترنت' in g)
+# ---- the app as he gets it: signed with its own key, and the page from the real site
+os.system('adb uninstall '+PK+' >/dev/null'); print('as he gets it:',sh('install','test/Release.apk',t=120).strip()); S(f'am start -W -n {PK}/.MainActivity'); time.sleep(30); shot('his-home'); chk('the real site opens',[x[0] for x in ui()],lambda g:any('الصوصات' in x for x in g)); 
+press('الصوصات'); time.sleep(2); print('   ',press('الثوم','ثومية')); time.sleep(2); shot('his-sauce'); print('   ',press('حضّرها','كمّل')); time.sleep(2); print('   ',press('ابدأ الخطوات')); time.sleep(1.5)
+for _ in range(5):
+    if any('ابدأ العدّ' in x[0] for x in ui()): break
+    press('التالي',t=4); time.sleep(1)
+print('   ',press('ابدأ العدّ')); time.sleep(2.5); press('Allow',t=4); time.sleep(1.5); shot('his-clock'); chk('its alarm is set',alarms(),lambda g:len(g)==1); S('input keyevent 3'); time.sleep(1); off(); t0=time.time()
+while time.time()-t0<100 and not awake(): time.sleep(1)
+time.sleep(3); shot('his-bell'); chk('and rings with the screen off',(awake(),top()),lambda g:g[0] and 'AlarmActivity' in g[1]); print('   ',press('تمام')); time.sleep(1.5); chk('quiet after that',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g)
 print('faults of the app:',S("logcat -d | grep -A12 'FATAL EXCEPTION' | head -60").strip() or 'none')
 print('good',good,'faults',bad)

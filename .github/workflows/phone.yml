@@ -9,11 +9,11 @@ jobs:
   phone:
     if: contains(github.event.head_commit.message, '[phone]')
     runs-on: ubuntu-latest
-    timeout-minutes: 38
+    timeout-minutes: 65
     strategy:
       fail-fast: false
       matrix:
-        api: [34, 30]
+        api: [36, 34]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

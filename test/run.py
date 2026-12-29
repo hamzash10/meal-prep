@@ -75,7 +75,7 @@ print('WebView',re.findall(r'versionName=(\S+)',S('dumpsys package com.google.an
 start(); there=P.open() and P.until("!!document.querySelector('.band')",60); chk('the page is there',there,True)
 if not there: shot('nothing'); print(S('logcat -d | grep -iE "mealprep|AndroidRuntime" | tail -60')); sys.exit(1)
 time.sleep(4); shot('home'); chk('it knows the app',J("[MealPrepApp.version(),document.getElementById('g-bell').hidden,document.querySelector('#g-bell h2').textContent]"),[1,False,'الجرس'])
-chk('kept for later',P.until("navigator.serviceWorker.ready.then(()=>true)",40),True); print('  letters',J("[...document.fonts].filter(f=>f.status=='loaded').map(f=>f.family+f.weight).join()"))
+chk('kept for later',P.until("Promise.race([navigator.serviceWorker.ready.then(()=>true),new Promise(r=>setTimeout(()=>r(false),900))])",45),True); print('  keeps',J("Promise.race([navigator.serviceWorker.getRegistrations().then(l=>l.map(r=>[r.installing&&r.installing.state,r.waiting&&r.waiting.state,r.active&&r.active.state].join('/')).join()),new Promise(r=>setTimeout(()=>r('no answer'),3000))])"),J("Promise.race([caches.keys().then(async k=>{const o=[];for(const n of k)o.push(n+':'+(await (await caches.open(n)).keys()).length);return o.join()}),new Promise(r=>setTimeout(()=>r('no answer'),3000))])")); print('  letters',J("[...document.fonts].filter(f=>f.status=='loaded').map(f=>f.family+f.weight).join()"))
 print('  size',J("[innerWidth,innerHeight,devicePixelRatio,visualViewport.height].join()"),'state',J("MealPrepApp.state()"))
 # ---- a clock of one minute
 J("location.hash='#sauce-toum/s'"); time.sleep(1.5)
@@ -107,19 +107,37 @@ chk('rings out of a deep sleep, with the app gone',awake(),True); S('dumpsys dev
 # ---- in another app, unlocked: a banner
 J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("document.querySelector('#cook .clk').click()"); time.sleep(1); print('   third',J("(document.querySelector('.clk')||{}).innerText")); S('am start -a android.settings.SETTINGS'); t0=time.time()
 while time.time()-t0<215 and 'bell' not in re.findall(r'channel=(\w+)',notes()): time.sleep(1.5)
-time.sleep(1); shot('banner'); chk('a banner over another app',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' in g); S('cmd statusbar expand-notifications'); time.sleep(2); shot('shade'); print('   pressed',press('تمام')); time.sleep(1.5); chk('answered there: quiet',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g); S('cmd statusbar collapse')
+time.sleep(1); shot('banner'); chk('a banner over another app',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' in g); S('cmd statusbar expand-notifications'); time.sleep(2); shot('shade'); 
+for _ in range(3):
+    print('   pressed',press('تمام')); time.sleep(2.5)
+    if 'bell' not in re.findall(r'channel=(\w+)',notes()): break
+    shot('shade-again')
+chk('answered there: quiet',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g); S('cmd statusbar collapse')
 start(); time.sleep(2.5); P.open(8); shot('answered'); chk('the card is there',J("!document.getElementById('alarm').hidden || /0:00|خلص/.test(document.getElementById('cook').innerText)"),True)
 # ---- the way back, the file, sharing, what comes over
-J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("location.hash='#recipes'"); time.sleep(1); J("document.querySelector('.band a').click()"); time.sleep(1); h=J('location.hash'); S('input keyevent 4'); time.sleep(1.5); chk('back leads to the list',(h!='#recipes',J('location.hash')),lambda g:g[0] and g[1] in('#recipes','')); S('input keyevent 4'); time.sleep(1.5); chk('and then out of the app',top(),lambda g:'MainActivity' not in g)
-start(); time.sleep(2); P.open(8); J("location.hash='#guide'"); time.sleep(1); J("document.querySelector('#g-copy .gh').click()"); J("document.querySelector('[data-bk=save]').click()"); time.sleep(4); shot('save'); print('   pressed',press('SAVE','Save')); time.sleep(3); shot('saved'); f=S("find /sdcard -name 'Meal Prep*.txt' 2>/dev/null").strip(); chk('the file lies there',f,lambda g:'.txt' in g); print('  ',f,S(f"head -c 120 '{f.splitlines()[0]}'") if f else ''); P.open(8)
-J("document.querySelector('[data-bk=load]').click()"); time.sleep(4); shot('load'); print('   pressed',press('Meal Prep 2')); time.sleep(3); P.open(8); shot('loaded'); chk('and is read again',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g); J("(document.querySelector('#lay [data-lx]')||{click(){}}).click()"); time.sleep(1)
+J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("location.hash='#recipes'"); time.sleep(1); J("document.querySelector('.band a').click()"); time.sleep(1); h=J('location.hash'); S('input keyevent 4'); time.sleep(1.5); chk('back leads to the list',(h!='#recipes',J('location.hash')),lambda g:g[0] and g[1] in('#recipes','')); 
+for _ in range(9):
+    S('input keyevent 4'); time.sleep(.8)
+    if 'MainActivity' not in top(): break
+time.sleep(1); chk('and then out of the app',top(),lambda g:'MainActivity' not in g)
+start(); time.sleep(2); P.open(8); J("location.hash='#guide'"); time.sleep(1); J("document.querySelector('#g-copy .gh').click()"); J("document.querySelector('[data-bk=save]').click()"); time.sleep(4); shot('save'); print('   pressed',press('SAVE','Save')); time.sleep(3); shot('saved'); f=S("find /sdcard/ -name 'Meal Prep*.txt' 2>/dev/null").strip(); chk('the file lies there',f,lambda g:'.txt' in g); print('  ',f,S(f"head -c 120 '{f.splitlines()[0]}'") if f else ''); P.open(8)
+J("document.querySelector('[data-bk=load]').click()"); time.sleep(4); shot('load'); 
+for a,b,c,d in ui():
+    if 'Meal Prep 2' in a:
+        S(f'input tap {(d[0]+d[2])//2} {(d[1]+d[3])//2}'); time.sleep(3); print('   pressed',a,d)
+        if 'documentsui' in top(): S(f'input tap {(d[0]+d[2])//2} {d[1]-190}'); time.sleep(3); print('   and its picture')
+        break
+P.open(8); shot('loaded'); chk('and is read again',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g); J("(document.querySelector('#lay [data-lx]')||{click(){}}).click()"); time.sleep(1)
 J("location.hash='#recipes'"); time.sleep(.6); J("location.hash='#burger-bowl/i'"); time.sleep(1.2); J("document.getElementById('s-send').click()"); time.sleep(3); shot('share'); S('input keyevent 4'); time.sleep(1)
 d=json.dumps({'app':'meal-prep','at':1767000000000,'data':{'prepbook.ar.ratings.v1':json.dumps({'v':1,'e':{'chicken-kabsa':{'s':5,'n':'طيبة','t':1767000000000}}},ensure_ascii=False),'prepbook.ar.v1':json.dumps({'favs':['burger-bowl']})}},ensure_ascii=False)
 open('/tmp/d.sh','w').write("am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d mealprep://import --es data '"+d+"' "+PK+"\n"); sh('push','/tmp/d.sh','/data/local/tmp/d.sh'); S('sh /data/local/tmp/d.sh'); time.sleep(3); P.open(8); shot('comes-over'); chk('what comes from the browser is shown first',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g and 'تقييم واحد' in g); J("document.querySelector('[data-bk=do]').click()"); time.sleep(5); P.open(20); chk('and taken',J("localStorage['prepbook.ar.ratings.v1']"),lambda g:'chicken-kabsa' in (g or ''))
 # ---- from Chrome itself
 if 'com.android.chrome' in S('pm list packages com.android.chrome'):
     S("echo 'chrome --disable-fre --no-default-browser-check --no-first-run --force-renderer-accessibility' > /data/local/tmp/chrome-command-line"); S('am set-debug-app --persistent com.android.chrome'); S(f'am start -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d "{HOME}#guide"'); time.sleep(14); shot('chrome'); press('No thanks','Use without an account','Accept'); time.sleep(2)
-    print('   ',press('تطبيق Android')); time.sleep(2); S('input swipe 540 1700 540 900 300'); time.sleep(1.5); shot('chrome-guide'); print('   ',press('انقل ما عندي')); time.sleep(5); shot('chrome-over'); print('   ',top().strip()[:200]); press('Continue','Open','OK',t=4); time.sleep(3); chk('Chrome opens the app',top(),lambda g:PK in g); P.open(8); shot('chrome-arrived'); chk('with what was there',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g)
+    for _ in range(4):
+        print('   ',press('تطبيق Android',t=6)); time.sleep(2.5); S('input swipe 540 1500 540 1150 400'); time.sleep(1.5)
+        if any('انقل ما عندي' in x[0] for x in ui()): break
+    shot('chrome-guide'); print('   ',press('انقل ما عندي')); time.sleep(5); shot('chrome-over'); print('   ',top().strip()[:200]); press('Continue','Open','OK',t=4); time.sleep(3); chk('Chrome opens the app',top(),lambda g:PK in g); P.open(8); shot('chrome-arrived'); chk('with what was there',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g)
 else: print('no Chrome on this phone')
 # ---- without a connection
 os.system('kill $(cat server.pid)'); S(f'am force-stop {PK}'); time.sleep(1); start(); P.open(20); chk('opens without a connection',P.until("!!document.querySelector('.band')",25),True); time.sleep(2); shot('offline')

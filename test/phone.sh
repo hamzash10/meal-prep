@@ -3,7 +3,7 @@
 API=$1; WHAT="${2:-run}"; export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH; mkdir -p out; exec > >(tee out/log.txt) 2>&1
 export ANDROID_AVD_HOME=$PWD/avd; mkdir -p "$ANDROID_AVD_HOME"
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; ls -la /dev/kvm; java -version 2>&1 | head -1
-I="system-images;android-$API;google_apis;x86_64"; (yes | sdkmanager --licenses) >/dev/null 2>&1; sdkmanager --install emulator platform-tools "$I" 2>&1 | grep -v "^\[\|^$" | tail -5
+I="system-images;android-$API;google_apis;x86_64"; (yes | sdkmanager --licenses) >/dev/null 2>&1; for n in 1 2 3 4 5; do sdkmanager --install emulator platform-tools "$I" > sdk.txt 2>&1; [ -x "$ANDROID_HOME/emulator/emulator" ] && [ -d "$ANDROID_HOME/system-images/android-$API" ] && break; echo "the phone did not come down ($n)"; tail -c 400 sdk.txt; sleep $((n*20)); done
 echo no | avdmanager create avd -n t -k "$I" -d pixel_6 --force 2>&1 | tail -4; ls "$ANDROID_AVD_HOME"
 printf 'hw.keyboard=yes\nhw.ramSize=3072\ndisk.dataPartition.size=4G\n' >> "$ANDROID_AVD_HOME/t.avd/config.ini"
 pip install -q --break-system-packages websocket-client pillow numpy 2>&1 | tail -1

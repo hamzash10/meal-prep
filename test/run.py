@@ -98,7 +98,7 @@ def top(): return S("dumpsys activity activities | grep -E 'topResumedActivity|R
 def awake(): return 'Awake' in S("dumpsys power | grep mWakefulness= | head -1")
 def off():
     if awake(): S('input keyevent 26'); time.sleep(2)
-print(sh('install','-r','test/MealPrep.apk',t=120).strip()); sh('reverse','tcp:8080','tcp:8080'); S('settings put system screen_off_timeout 600000'); S('settings put secure show_ime_with_hard_keyboard 1'); S('input keyevent 82'); S('wm dismiss-keyguard')
+print(sh('install','-r','test/MealPrep.apk',t=120).strip()); S(f'pm clear {PK}'); S('rm -f "/sdcard/Download/Meal Prep"*'); sh('reverse','tcp:8080','tcp:8080'); S('settings put system screen_off_timeout 600000'); S('settings put secure show_ime_with_hard_keyboard 1'); S('input keyevent 82'); S('wm dismiss-keyguard')
 print('WebView',re.findall(r'versionName=(\S+)',S('dumpsys package com.google.android.webview | grep versionName'))[:1])
 # ---- the first opening
 start(); there=P.open() and P.until("!!document.querySelector('.band')",60); chk('the page is there',there,True)

@@ -287,13 +287,24 @@ textarea:focus-visible{outline-offset:0}
 .aisle h3{padding:0 20px 2px;font:800 32px/42px var(--rk);color:var(--d)}
 .li{padding:0 20px}
 .li li+li{border-top:1.5px solid var(--t)}
-.li label{display:flex;align-items:center;gap:15px;min-height:74px;padding:9px 0;cursor:pointer}
+.li .row{display:grid;grid-template:auto auto/auto minmax(0,1fr) auto;align-content:center;column-gap:15px;min-height:74px;padding:9px 0}
+.li label{display:contents;cursor:pointer}
+.li label::before{content:"";position:absolute;inset:0;cursor:pointer}
+.li .ds{grid-area:1/1/3/2;align-self:center}
+.li .nm{grid-area:1/2/3/3;align-self:center}
+.li .ams{grid-area:1/3/3/4;align-self:center}
+.li .sw .ams{grid-area:1/3/2/4;align-self:end}
+.li .alt{grid-area:2/3/3/4;align-self:start;justify-self:end;margin-top:2px}
+.li .lbt{grid-area:3/2/4/4;padding:6px 0 5px}
+.alt{position:relative;z-index:1;padding:0 11px;border-radius:13px;background:var(--t);color:var(--ink);font-size:14px;font-weight:500;line-height:26px}
+.alt::after{content:"";position:absolute;inset:-7px -12px -11px}
+.alt[aria-expanded="true"]{background:var(--d);color:#fff}
+.lbt{position:relative;font-size:15.5px;line-height:1.5}.lbt p+p{margin-top:6px}
+.salt{padding:10px 20px 4px;text-align:center}.salt .alt{padding:0 16px;border-radius:17px;font-size:15px;line-height:34px}.salt .lbt{padding-top:12px;text-align:right}
 .nm{flex:1;min-width:0;font-size:18.5px;font-weight:500;line-height:1.36}
 .nm small{display:block;font-size:14.5px;font-weight:400;line-height:1.45;color:var(--ink2)}
 .am{display:block;flex:none;max-width:118px;font-size:15px;line-height:1.35;color:var(--ink2);text-align:left}
 .am b{margin-inline-end:4px;font-size:22px;font-weight:700;color:var(--d)}
-.lb{display:block;min-height:36px;margin:-10px 63px 4px 0;font-size:14.5px}
-.lbt{margin:-2px 69px 14px 0;font-size:15px;line-height:1.55}
 .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 6px;padding:10px 14px 8px}
 .sg label{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
 .sg .ds{--z:62px;margin-bottom:8px}
@@ -631,7 +642,7 @@ textarea:focus-visible{outline-offset:0}
  .nav a svg{display:none}
  .nav a[aria-current]{padding:0 22px!important}
  .nav i,.nav a[aria-current] i{left:-3px;top:-5px}
- .top{min-height:88px;padding:20px 28px 0 470px}
+ .top{min-height:88px;padding:20px 28px 0 548px}
  .top h1{font-size:46px;line-height:58px}
  .top .rb{position:relative}
  .tabs{padding:0 28px}
@@ -677,6 +688,8 @@ textarea:focus-visible{outline-offset:0}
  .pick div{right:28px;bottom:34px}
  .pick p{font-size:19px}
  .gh,.gc,.gfoot{padding-right:28px;padding-left:28px}
+ #view-shop .li,#view-shop .sg,#view-shop .salt,.vx{max-width:760px;padding-right:28px;padding-left:28px}#view-shop .aisle h3,#view-shop .tools{padding-right:28px}
+ .vd{grid-template-columns:74px minmax(0,420px) auto 38px;justify-content:start;padding-right:26px}
  .gh{justify-content:flex-start}.gh h2{flex:none;font-size:37px}
  #mine-ask{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
  .tr{padding:16px 28px}
@@ -762,7 +775,7 @@ textarea:focus-visible{outline-offset:0}
     <div class="gc" hidden>
       <ol>
         <li><b>اختر عدد العلب</b>في صفحة الوصفة، فتُحسب كل الكميات له. لكل وصفة ولكل صوص عدده، فتغيير واحد لا يغيّر غيره. تحت العدد تجد كم يأخذ الطبخ لهذا العدد، وعند كل جزء أي مكان أسرع.</li>
-        <li><b>اشترِ</b>المكوّنات مرتّبة حسب أقسام المحل، ومعها مكوّنات الصوص إن اخترته. اضغط صحن المكوّن لتعلّم عليه، أو أرسل القائمة لمن يشتري. لأكثر من وصفة اضغط «إلى المشتريات» في كل واحدة، فتُجمع كمياتها في قائمة واحدة.</li>
+        <li><b>اشترِ</b>المكوّنات مرتّبة حسب أقسام المحل، ومعها مكوّنات الصوص إن اخترته. تحت كل اسم اسمه بالعبرية كما يُكتب على الرف، وإن لم تجده فاضغط «بديل». اضغط صحن المكوّن لتعلّم عليه، أو أرسل القائمة لمن يشتري. لأكثر من وصفة اضغط «إلى المشتريات» في كل واحدة، فتُجمع كمياتها في قائمة واحدة.</li>
         <li><b>حضّر</b>كل التقطيع وخلط البهارات في صفحة واحدة، قبل أن تشعل النار.</li>
         <li><b>اطبخ</b>خطوة في كل شاشة. اضغط صحن الساعة ليبدأ العدّ وأكمل، فما تنتظره يبقى أعلى الشاشة وينبّهك حين يخلص. وما لا يتّسع دفعة واحدة تعدّه الساعة دفعةً دفعة.</li>
         <li><b>أكثر من شيء معًا</b>زر + في أعلى الخطوات يضيف صوصًا أو وصفة أخرى. تنتقل بينها من أعلى الشاشة، وكل واحدة تبقى عند خطوتها.</li>
@@ -880,7 +893,7 @@ textarea:focus-visible{outline-offset:0}
   </section>
   <section class="gb c-chili" data-c="chili"><button type="button" class="gh" aria-expanded="false"><h2>راجع الملصق</h2><span data-mot="label"></span></button>
     <div class="gc" hidden>
-      <p>لا شيء في هذا الكتاب فيه كحول أو لحم خنزير أو قشريات ومحار. لكن بعض المرطبانات والعبوات تستحق قراءة ملصقها قبل الشراء، وتحتها في قائمة المكوّنات سؤال <b>ماذا أقرأ على الملصق؟</b></p>
+      <p>لا شيء في هذا الكتاب فيه كحول أو لحم خنزير أو قشريات ومحار. لكن بعض المرطبانات والعبوات تستحق قراءة ملصقها قبل الشراء، وتجد ما تقرؤه عليها في قائمة المكوّنات، تحت <b>بديل وملصق</b>.</p>
       <ul>
         <li><b>صلصة الصويا.</b> صلصة الصويا المخمّرة طبيعيًا فيها كحول. اختر زجاجة مكتوبًا عليها حلال أو خالية من الكحول.</li>
         <li><b>خل الأرز.</b> الخلطات المتبّلة قد تحتوي على الميرين. اشترِ خل الأرز العادي، أو استخدم خل التفاح أو عصير الليمون.</li>
@@ -1608,7 +1621,7 @@ textarea:focus-visible{outline-offset:0}
   // what to look for on the label, said where the thing is bought
   var LABEL = {
     soy: 'المخمّرة طبيعيًا فيها كحول. اختر زجاجة مكتوبًا عليها حلال أو خالية من الكحول.',
-    vinegar_rice: 'الخلطات المتبّلة قد تحتوي على الميرين. اشترِ خل الأرز العادي، أو استخدم خل التفاح.',
+    vinegar_rice: 'الخلطات المتبّلة قد تحتوي على الميرين. اشترِ خل الأرز العادي.',
     mustard: 'بعض خردل ديجون يُصنع بالنبيذ الأبيض. الأصفر العادي هو الخيار الأبسط.',
     stock_powder: 'ابحث عن علامة حلال. الوصفات محسوبة على ملعقة صغيرة لكل 250 مل ماء، وإن كانت بودرتك أملح فأنقص الملح.',
     cream_cheese_light: 'المقصود الجبنة التي تُدهن على الخبز، بدسم 11 إلى 16%، مثل فيلادلفيا لايت. البيضاء 5% واللبنة والكوتج تتحبّب على النار.',
@@ -1616,24 +1629,37 @@ textarea:focus-visible{outline-offset:0}
   };
   'feta mozzarella cottage cheddar_light parmesan'.split(' ').forEach(function (k) { LABEL[k] = 'بعض الأجبان يُصنع بمنفحة حيوانية. ابحث عن علامة حلال أو علامة نباتي.'; });
   'harissa sriracha hot_sauce'.split(' ').forEach(function (k) { LABEL[k] = 'لا مشكلة فيها غالبًا. ابحث عن علامة حلال.'; });
+  // the name on the shelf in Hebrew, and what to take where a thing is not to be had, with how much of it
+  var HE = P.he || {}, ALT = P.alt || {};
+  function heTxt(k) { return HE[k] ? '<small lang="he">' + esc(HE[k]) + '</small>' : ''; }
+  function altBtn(t, h) { return '<button type="button" class="alt" data-lab="1" aria-expanded="false">' + t + '</button><div class="lbt" hidden>' + h + '</div>'; }
+  function altTxt(k) {
+    var a = ALT[k], l = LABEL[k]; if (!a && !l) return '';
+    return altBtn(a && l ? 'بديل وملصق' : a ? 'بديل' : 'الملصق', (a ? '<p>' + a + '</p>' : '') + (l ? '<p><b>على الملصق:</b> ' + l + '</p>' : ''));
+  }
+  function altSpices(its) {
+    its = its.filter(function (e) { return ALT[e.key]; }); if (!its.length) return '';
+    return '<div class="salt">' + altBtn(its.length > 1 ? 'بدائل البهارات' : 'بديل ' + esc(nameOf(its[0].key)), its.map(function (e) { return '<p>' + (its.length > 1 ? '<b>' + esc(nameOf(e.key)) + ':</b> ' : '') + ALT[e.key] + '</p>'; }).join('')) + '</div>';
+  }
   function needRow(e, i, h) {
     var many = partsTxt(e.u).many, nm = ingName(e.key, many), par = /^(.+?) \((.+)\)$/.exec(nm), note = [], id = (h === 'shop' ? 'v' : 'k') + i, ck = h + '|' + e.key, us = UNITS.filter(function (u) { return e.u[u] > 0; }), inp = '<input type="checkbox" id="' + id + '" data-ick="' + esc(ck) + '"' + (IC[ck] ? ' checked' : '') + '>';
     if (e.a === SPICES) {
       var am0 = us.length ? amount(e.u[us[0]], us[0], 1) : {}, p = us.length ? parts(am0.t) : ['', 'حسب الذوق'];
-      return '<label class="row" for="' + id + '">' + inp + dish(e.key) + '<span class="nm">' + esc(nameOf(e.key)) + (/اختياري/.test(e.key) ? '<small>اختياري</small>' : '') + '</span><span class="am">' + (p[0] ? '<b><bdi>' + p[0] + '</bdi></b> ' : '') + p[1].replace(/ملعقة |ملاعق /, '') + (am0.ml ? ' (' + am0.ml + ' مل)' : '') + '</span></label>';
+      return '<label class="row" for="' + id + '">' + inp + dish(e.key) + '<span class="nm">' + esc(nameOf(e.key)) + heTxt(e.key) + (/اختياري/.test(e.key) ? '<small>اختياري</small>' : '') + '</span><span class="am">' + (p[0] ? '<b><bdi>' + p[0] + '</bdi></b> ' : '') + p[1].replace(/ملعقة |ملاعق /, '') + (am0.ml ? ' (' + am0.ml + ' مل)' : '') + '</span></label>';
     }
     if (par) { nm = par[1]; if (!/^نيئ|^نيء/.test(par[2])) note.push(par[2]); }
     note = note.concat(e.notes); if (citrusNote(e)) note.push(citrusNote(e)); if (e.peel) note.push(e.peel);
     if (e.so.length) note.push((e.own ? 'المجموع مع ' : 'من مكوّنات ') + e.so.join(' و')); if (e.had) note.push('عندك منها ' + e.had);
     var am = us.length ? us.map(function (u) { return amHtml(amount(e.u[u], u, 1), u); }).join('') : '<span class="am">حسب الذوق</span>';
-    return '<li class="row"><label for="' + id + '">' + inp + dish(e.key) + '<span class="nm">' + esc(nm) + (note.length ? '<small>' + esc(note.join('، ')) + '</small>' : '') + '</span><span class="ams">' + am + '</span></label>' + (LABEL[e.key] ? '<button type="button" class="link lb" data-lab="1" aria-expanded="false">ماذا أقرأ على الملصق؟</button><p class="lbt" hidden>' + LABEL[e.key] + '</p>' : '') + '</li>';
+    var alt = altTxt(e.key);
+    return '<li class="row' + (alt ? ' sw' : '') + '"><label for="' + id + '">' + inp + dish(e.key) + '<span class="nm">' + esc(nm) + heTxt(e.key) + (note.length ? '<small>' + esc(note.join('، ')) + '</small>' : '') + '</span><span class="ams">' + am + '</span></label>' + alt + '</li>';
   }
   function needHtml(c) { return rowsHtml(needList(c), here()); }
   function rowsHtml(list, h) {
     var k = 0;
     return AISLES.concat([SPICES]).map(function (a) {
       var its = list.filter(function (e) { return e.a === a; }); if (!its.length) return '';
-      return '<section class="aisle c-' + AC[a] + '"><h3>' + a + '</h3>' + (a === SPICES ? '<div class="sg">' : '<ul class="li">') + its.map(function (e) { return needRow(e, k++, h); }).join('') + (a === SPICES ? '</div>' : '</ul>') + '</section>';
+      return '<section class="aisle c-' + AC[a] + '"><h3>' + a + '</h3>' + (a === SPICES ? '<div class="sg">' : '<ul class="li">') + its.map(function (e) { return needRow(e, k++, h); }).join('') + (a === SPICES ? '</div>' + altSpices(its) : '</ul>') + '</section>';
     }).join('');
   }
   // the sauces chosen with the dish, each with its number where that is another one

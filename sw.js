@@ -4,10 +4,10 @@
 // and an unchanged one never is. In the installed app the page asks for all of them once ('warm').
 // Every file is checked against the hash it should have before it is kept, so a copy that is still
 // stale somewhere on the way (a cache, the CDN right after a change) is never stored as the new one.
-const VERSION = '3771846c875b';
+const VERSION = '3256e07011a2';
 const CORE = {
-"index.html": "c0f3947bf2",
-"data.js": "e81253707b",
+"index.html": "c6dafd9a52",
+"data.js": "3cf557f992",
 "credits.js": "a3e484977d",
 "manifest.webmanifest": "082b1d5dd3",
 "icons/logo-32.png": "67e4becd32",
@@ -349,7 +349,33 @@ const IMGS = {
 "food/spice-petals.webp": "f380e54754",
 "food/spice-ginger.webp": "f5648541a0",
 "food/spice-flakysalt.webp": "eaeac87298",
-"food/apple_whole.webp": "bcd6e9bf22"
+"food/apple_whole.webp": "bcd6e9bf22",
+"cut/light-nachos.webp": "feb1d70b49",
+"cut/choc-strawberries.webp": "363bd514fa",
+"cut/garlic-edamame.webp": "9b8dfbc0b0",
+"cut/hot-cauliflower.webp": "108c424d02",
+"cut/banana-ice-cream.webp": "e4349fa905",
+"cut/labneh-balls.webp": "f90f4986c7",
+"cut/zaatar-popcorn.webp": "a512068262",
+"cut/tuna-boats.webp": "9408fa4fe1",
+"cut/light-sahlab.webp": "0a81e9af27",
+"cut/courgette-fries.webp": "37c1f31bc5",
+"cut/smashed-cucumber.webp": "12e2b68290",
+"cut/apple-slices.webp": "cad40d838e",
+"cut/crispy-chickpeas.webp": "1cb6daf76e",
+"cut/turkey-rolls.webp": "11874f7062",
+"cut/berry-jelly.webp": "f1dc40c929",
+"cut/egg-bites.webp": "c5f7ebcb27",
+"cut/egg-drop-soup.webp": "6fa0394a7b",
+"cut/cottage-rice-cakes.webp": "94ce9039c8",
+"cut/lemon-lupini.webp": "5bbdccf31a",
+"cut/roasted-chestnuts.webp": "1dcb0d67d6",
+"food/popcorn.webp": "c0afad6753",
+"food/turkey_slices.webp": "63cc78f9a9",
+"food/edamame_pods.webp": "d82bfdc08a",
+"food/lupini.webp": "283d20e7d7",
+"food/rice_cakes.webp": "6d085111db",
+"food/chestnuts.webp": "108e7aa32b"
 };
 const CORE_CACHE = 'prepbook-core-' + VERSION;
 const IMG_CACHE = 'prepbook-img';

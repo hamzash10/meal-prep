@@ -2381,6 +2381,7 @@ textarea:focus-visible{outline-offset:0}
   function canRing() { var s = {}; try { s = JSON.parse(APP.state()); } catch (e) {} if (s.notes !== false || canRing.said || !canRing.asked) return; canRing.said = 1; toast('الإشعارات مقفلة، فلا يرنّ والشاشة مطفأة', 'افتحها', function () { APP.settings(); }); }
   if (APP) window.MealPrepBack = function (what, x) {
     if (what === 'open') { if (layer) closeLayer(function () { onClock('open', x); }); else onClock('open', x); }
+    else if (what === 'up') { if (!openId) return false; back(); return true; }   // the phone's back button with nothing behind: from the middle of a dish to the dish, then to the list
     else if (what === 'copy') bkText(x);
     else if (what === 'saved') bkSave.done();
     else if (what === 'unsaved') toast('لم تُحفظ النسخة');

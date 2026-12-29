@@ -8,7 +8,7 @@ echo no | avdmanager create avd -n t -k "$I" -d pixel_6 --force 2>&1 | tail -4; 
 printf 'hw.keyboard=yes\nhw.ramSize=3072\ndisk.dataPartition.size=4G\n' >> "$ANDROID_AVD_HOME/t.avd/config.ini"
 pip install -q --break-system-packages websocket-client pillow numpy 2>&1 | tail -1
 serve(){ python3 -m http.server 8080 --directory web >/dev/null 2>&1 & echo $! > server.pid; }
-for G in swiftshader_indirect lavapipe guest; do
+for G in lavapipe swiftshader_indirect guest; do
  echo "== the phone, drawn by $G"
  nohup emulator -avd t -no-window -gpu $G -no-snapshot -wipe-data -no-audio -no-boot-anim -camera-back none -camera-front none -memory 4096 -cores 4 > emulator.txt 2>&1 &
  timeout 200 adb wait-for-device; for i in $(seq 1 90); do [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; pgrep -f "avd t" >/dev/null || break; sleep 4; done

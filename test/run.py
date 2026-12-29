@@ -61,11 +61,16 @@ def ui():
         if len(d)==4 and d[2]>d[0] and d[3]>d[1]: out.append((A.get('text') or A.get('content-desc') or '',A.get('resource-id',''),A.get('class',''),d))
     return out
 def press(*words,t=12):
-    for _ in range(int(t/2)):
-        for a,b,c,d in ui():
-            if a and any(w.lower() in a.lower() for w in words): S(f'input tap {(d[0]+d[2])//2} {(d[1]+d[3])//2}'); time.sleep(1); return a
+    """taps what bears one of these words: a button that says just that before a sentence that has it in it"""
+    for _ in range(max(1,int(t/2))):
+        L=[(not any(w.lower()==a.strip().lower() for w in words),'Button' not in c,len(a),a,d) for a,b,c,d in ui() if a and any(w.lower() in a.lower() for w in words)]
+        if L:
+            *_,a,d=min(L); S(f'input tap {(d[0]+d[2])//2} {(d[1]+d[3])//2}'); time.sleep(1); return a
         time.sleep(1)
     print('  not found:',words); return None
+def wake():
+    """a phone that sleeps shows nothing: on with it, for what comes next"""
+    if not awake(): print('  (it slept)'); S('input keyevent 224'); time.sleep(1); S('wm dismiss-keyguard'); time.sleep(1)
 def answer(k):
     """the k-th button of the bell among the notifications. Its clock counts, so the phone never stands still long enough to be asked for its words: found by their colour"""
     import numpy as np
@@ -107,7 +112,8 @@ for _ in range(8):
 shot('step'); chk('a step with a clock',J("(document.querySelector('.clk')||{}).innerText"),lambda g:bool(re.search(r'\d+:\d\d',g or '')))
 J("document.querySelector('#cook .clk').click()"); time.sleep(2.5); shot('first-clock')
 if API>=33:
-    chk('asks for the notifications',S('dumpsys window | grep -E "mCurrentFocus" | head -2'),lambda g:'ermission' in g); press('Allow'); time.sleep(1.5)
+    chk('asks for the notifications',S('dumpsys window | grep -E "mCurrentFocus" | head -2'),lambda g:'ermission' in g); print('   pressed',press('Allow','السماح')); time.sleep(1.5)
+    if 'true' not in S(f'dumpsys package {PK} | grep -A40 "runtime permissions" | grep POST_NOTIFICATIONS'): shot('not-allowed'); S(f'pm grant {PK} android.permission.POST_NOTIFICATIONS'); print('   allowed by hand')
 chk('may ring',J("JSON.parse(MealPrepApp.state())"),{'notes':True,'exact':True,'full':True}); chk('the phone has the alarm',alarms(),lambda g:len(g)==1); print('  ',alarms()[:4],S('dumpsys alarm | grep -A3 -i "next alarm clock" | head -4').strip()); chk('the picture is kept',S(f'run-as {PK} ls files'),lambda g:'pic-' in g)
 left=J("(document.querySelector('.clk')||{}).innerText"); print('   left',left)
 # ---- he leaves the app: the time stands among the notifications, then the screen goes off
@@ -119,7 +125,7 @@ chk('the time is through: the screen lights up',awake(),True); time.sleep(3); sh
 press('دقيقتين'); time.sleep(2); shot('two-more'); chk('counts again',alarms(),lambda g:len(g)>0); chk('quiet',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g)
 off(); S('input keyevent 224'); time.sleep(1); shot('lock-screen'); S('wm dismiss-keyguard'); time.sleep(1.5); start(); time.sleep(2.5); P.open(8); shot('back'); chk('the page knows of the two minutes',J("[...document.querySelectorAll('#kit .tk,#cook .clk')].map(x=>x.innerText.replace(/\\s+/g,' ')).join('|')"),lambda g:bool(re.search(r'1:[0-5]\d|2:0\d',g))); chk('and they are not told twice',J("MealPrepApp.news()"),'')
 # ---- in front: its own card and bell
-J("location.hash='#recipes'"); time.sleep(1); shot('bar'); t0=time.time()
+wake(); J("location.hash='#recipes'"); time.sleep(1); shot('bar'); t0=time.time()
 while time.time()-t0<150 and J("document.getElementById('alarm').hidden") is not False: time.sleep(1)
 time.sleep(1); shot('card'); chk('in front the page rings',J("!document.getElementById('alarm').hidden"),True); chk('and the phone does not',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g); print('   sound:',S("dumpsys audio | grep -iE 'USAGE_ALARM' | tail -3").strip()[:400]); S('input tap 540 1200'); time.sleep(1); J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()")
 # ---- asleep for long (doze), and answered from the notification; then the app is opened: no bell
@@ -127,7 +133,7 @@ J("location.hash='#sauce-toum/s'"); time.sleep(1.5); J("document.querySelector('
 while time.time()-t0<215 and not awake(): time.sleep(1)
 chk('rings out of a deep sleep, with the app gone',awake(),True); S('dumpsys deviceidle unforce; dumpsys battery reset'); time.sleep(3); shot('doze'); chk('its page',top(),lambda g:'AlarmActivity' in g); press('الوصفة'); time.sleep(4); shot('opened'); P.open(20); time.sleep(2); chk('opens at the step',J("location.hash"),'#sauce-toum/s'); chk('without a bell',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g)
 # ---- in another app, unlocked: a banner
-J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("document.querySelector('#cook .clk').click()"); time.sleep(1); print('   third',J("(document.querySelector('.clk')||{}).innerText")); S('am start -a android.settings.SETTINGS'); t0=time.time()
+wake(); J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("document.querySelector('#cook .clk').click()"); time.sleep(1); print('   third',J("(document.querySelector('.clk')||{}).innerText")); S('am start -a android.settings.SETTINGS'); t0=time.time()
 while time.time()-t0<215 and 'bell' not in re.findall(r'channel=(\w+)',notes()): time.sleep(1.5)
 time.sleep(1); shot('banner'); chk('a banner over another app',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' in g); S('cmd statusbar expand-notifications'); time.sleep(2); shot('shade'); 
 for _ in range(3):
@@ -137,7 +143,7 @@ for _ in range(3):
 chk('answered there: quiet',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g); S('cmd statusbar collapse')
 start(); time.sleep(2.5); P.open(8); shot('answered'); chk('the card is there',J("!document.getElementById('alarm').hidden || /0:00|خلص/.test(document.getElementById('cook').innerText)"),True)
 # ---- the way back, the file, sharing, what comes over
-J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("location.hash='#recipes'"); time.sleep(1); J("document.querySelector('.band a').click()"); time.sleep(1); h=J('location.hash'); S('input keyevent 4'); time.sleep(1.5); chk('back leads to the list',(h!='#recipes',J('location.hash')),lambda g:g[0] and g[1] in('#recipes','')); 
+wake(); J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("location.hash='#recipes'"); time.sleep(1); J("document.querySelector('.band a').click()"); time.sleep(1); h=J('location.hash'); S('input keyevent 4'); time.sleep(1.5); chk('back leads to the list',(h!='#recipes',J('location.hash')),lambda g:g[0] and g[1] in('#recipes','')); 
 for _ in range(9):
     S('input keyevent 4'); time.sleep(.8)
     if 'MainActivity' not in top(): break
@@ -154,6 +160,7 @@ J("location.hash='#recipes'"); time.sleep(.6); J("location.hash='#burger-bowl/i'
 d=json.dumps({'app':'meal-prep','at':1767000000000,'data':{'prepbook.ar.ratings.v1':json.dumps({'v':1,'e':{'chicken-kabsa':{'s':5,'n':'طيبة','t':1767000000000}}},ensure_ascii=False),'prepbook.ar.v1':json.dumps({'favs':['burger-bowl']})}},ensure_ascii=False)
 open('/tmp/d.sh','w').write("am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d mealprep://import --es data '"+d+"' "+PK+"\n"); sh('push','/tmp/d.sh','/data/local/tmp/d.sh'); S('sh /data/local/tmp/d.sh'); time.sleep(3); P.open(8); shot('comes-over'); chk('what comes from the browser is shown first',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g and 'تقييم واحد' in g); J("document.querySelector('[data-bk=do]').click()"); time.sleep(5); P.open(20); chk('and taken',J("localStorage['prepbook.ar.ratings.v1']"),lambda g:'chicken-kabsa' in (g or ''))
 # ---- from Chrome itself
+wake()
 if 'com.android.chrome' in S('pm list packages com.android.chrome'):
     S("echo 'chrome --disable-fre --no-default-browser-check --no-first-run --force-renderer-accessibility' > /data/local/tmp/chrome-command-line"); S('am set-debug-app --persistent com.android.chrome'); S(f'am start -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d "{HOME}#guide"'); time.sleep(14); shot('chrome'); press('No thanks','Use without an account','Accept'); time.sleep(2)
     import websocket
@@ -169,14 +176,16 @@ if 'com.android.chrome' in S('pm list packages com.android.chrome'):
         while True:
             m=json.loads(CW.recv())
             if m.get('id')==7: return m.get('result',{}).get('result',{}).get('value')
-    CJ("localStorage.setItem('prepbook.ar.v1',JSON.stringify({meals:4,favs:['burger-bowl','shakshuka']}));location.reload();1"); time.sleep(5)
-    print('   ',CJ("document.querySelector('#g-bell .gh').click();document.querySelector('#g-bell').scrollIntoView();document.querySelector('#g-bell').innerText.slice(0,300)")); time.sleep(1.5); shot('chrome-guide'); CJ("setTimeout(()=>document.querySelector('#g-bell [data-ap=move]').click(),60);1"); time.sleep(5); shot('chrome-over'); print('   ',top().strip()[:200]); press('Continue','Open','OK',t=4); time.sleep(3); chk('Chrome opens the app',top(),lambda g:PK in g); P.open(8); shot('chrome-arrived'); chk('with what was there',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g)
+    if CW:
+        CJ("localStorage.setItem('prepbook.ar.v1',JSON.stringify({meals:4,favs:['burger-bowl','shakshuka']}));location.reload();1"); time.sleep(5)
+        print('   ',CJ("document.querySelector('#g-bell .gh').click();document.querySelector('#g-bell').scrollIntoView();document.querySelector('#g-bell').innerText.slice(0,300)")); time.sleep(1.5); shot('chrome-guide'); CJ("setTimeout(()=>document.querySelector('#g-bell [data-ap=move]').click(),60);1"); time.sleep(5); shot('chrome-over'); print('   ',top().strip()[:200]); press('Continue','Open','OK',t=4); time.sleep(3); chk('Chrome opens the app',top(),lambda g:PK in g); P.open(8); shot('chrome-arrived'); chk('with what was there',J("(document.querySelector('#lay .pan')||{innerText:''}).innerText"),lambda g:'استرجع نسخة' in g)
+    else: chk('Chrome can be driven',False,True)
 else: print('no Chrome on this phone')
 # ---- without a connection
 os.system('kill $(cat server.pid)'); S(f'am force-stop {PK}'); time.sleep(1); start(); P.open(20); chk('opens without a connection',P.until("!!document.querySelector('.band')",25),True); time.sleep(2); shot('offline')
 S(f'pm clear {PK}'); start(); time.sleep(6); shot('never-opened'); chk('never opened and no connection: it says so',' '.join(x[0] for x in ui()),lambda g:'إنترنت' in g)
 # ---- the app as he gets it: signed with its own key, and the page from the real site
-os.system('adb uninstall '+PK+' >/dev/null'); print('as he gets it:',sh('install','test/Release.apk',t=120).strip()); S(f'am start -W -n {PK}/.MainActivity'); time.sleep(30); shot('his-home'); chk('the real site opens',[x[0] for x in ui()],lambda g:any('الصوصات' in x for x in g)); 
+os.system('adb uninstall '+PK+' >/dev/null'); wake(); print('as he gets it:',sh('install','test/Release.apk',t=120).strip()); S(f'am start -W -n {PK}/.MainActivity'); time.sleep(30); shot('his-home'); chk('the real site opens',[x[0] for x in ui()],lambda g:any('الصوصات' in x for x in g)); 
 press('الصوصات'); time.sleep(2); print('   ',press('الثوم','ثومية')); time.sleep(2); shot('his-sauce'); print('   ',press('حضّرها','كمّل')); time.sleep(2); print('   ',press('ابدأ الخطوات')); time.sleep(1.5)
 for _ in range(5):
     if any('ابدأ العدّ' in x[0] for x in ui()): break

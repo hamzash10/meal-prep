@@ -62,7 +62,7 @@ public final class MainActivity extends Activity {
     private ValueCallback<Uri[]> pick;
     private String saving;
     private SoundPool bell;
-    private int pips, playing;
+    private int pips, playing, tries;
 
     static Intent intent(Context c, String k) {
         return new Intent(c, MainActivity.class).setAction("open").setData(Uri.fromParts("clock", k, null)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -123,7 +123,12 @@ public final class MainActivity extends Activity {
             public void doUpdateVisitedHistory(WebView v, String url, boolean again) { int i = url.indexOf('#'); at = i < 0 ? "" : url.substring(i); }
 
             @Override
-            public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) { if (r.isForMainFrame()) lost(true); }
+            public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+                if (!r.isForMainFrame()) return;
+                if (tries++ > 1) { lost(true); return; }
+                v.setVisibility(View.INVISIBLE);   // what the phone keeps for an opening without a connection may need a moment to wake up
+                v.postDelayed(() -> { if (v == web && !ready) v.loadUrl(home + at); }, 700);
+            }
 
             @Override
             public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {   // the page fell over: a new one, at the same place
@@ -173,6 +178,7 @@ public final class MainActivity extends Activity {
 
     void ready() {
         ready = true;
+        tries = 0;
         lost(false);
         for (String s : later) web.evaluateJavascript(s, null);
         later.clear();
@@ -208,7 +214,7 @@ public final class MainActivity extends Activity {
         g.setColor(getColor(R.color.gold));
         b.setBackground(g);
         b.setPadding(m, 0, m, 0);
-        b.setOnClickListener(v -> { lost(false); web.loadUrl(home + at); });
+        b.setOnClickListener(v -> { tries = 1; lost(false); web.loadUrl(home + at); });
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, m * 2);
         p.topMargin = m;
         l.addView(b, p);
@@ -229,7 +235,9 @@ public final class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (lost == null && web.canGoBack()) web.goBack(); else moveTaskToBack(true);
+        if (lost == null && web.canGoBack()) web.goBack();
+        else if (lost == null && ready) web.evaluateJavascript("!!(window.MealPrepBack&&MealPrepBack('up'))", v -> { if (!"true".equals(v)) moveTaskToBack(true); });
+        else moveTaskToBack(true);
     }
 
     // ---------- in front of him or not

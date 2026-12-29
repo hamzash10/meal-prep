@@ -1,0 +1,16 @@
+# Is what stands on the site what was meant to stand there? The file of the app, its kind and its sum.
+name: live
+on:
+  push:
+    branches: [android]
+jobs:
+  live:
+    if: contains(github.event.head_commit.message, '[live]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          U=https://hamzash10.github.io/meal-prep; curl -sI $U/app/MealPrep.apk | grep -iE '^HTTP|content-type|content-length'
+          curl -s $U/app/MealPrep.apk | sha256sum | cut -c1-64 > a; sha256sum test/Release.apk | cut -c1-64 > b; cat a b; cmp a b && echo "the same file"
+          curl -s $U/sw.js | grep -m1 VERSION

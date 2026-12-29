@@ -135,7 +135,9 @@ J("location.hash='#sauce-toum/s'"); time.sleep(1.5); J("document.querySelector('
 while time.time()-t0<215 and not awake(): time.sleep(1)
 chk('rings out of a deep sleep, with the app gone',awake(),True); S('dumpsys deviceidle unforce; dumpsys battery reset'); time.sleep(3); shot('doze'); chk('its page',top(),lambda g:'AlarmActivity' in g); press('الوصفة'); time.sleep(4); shot('opened'); P.open(20); time.sleep(2); chk('opens at the step',J("location.hash"),'#sauce-toum/s'); chk('without a bell',re.findall(r'channel=(\w+)',notes()),lambda g:'bell' not in g)
 # ---- the phone puts the app away while he is elsewhere: it comes back to where he was
-J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("location.hash='#chicken-kabsa/i'"); time.sleep(1.5); S('input keyevent 3'); time.sleep(3); sh('shell',f'am kill {PK}'); time.sleep(2); print('   gone:',not S(f'pidof {PK}').strip()); start(); time.sleep(3); P.open(20); P.until("!!document.querySelector('.band')",20); time.sleep(1.5); shot('put-away'); chk('comes back to where he was',J("[location.hash,document.getElementById('sheet').hidden]"),['#chicken-kabsa/i',False]); S('input keyevent 4'); time.sleep(1.5); print('   back leads to',J("location.hash")); J("location.hash='#sauce-toum/s'"); time.sleep(1.5)
+J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("location.hash='#chicken-kabsa/i'"); time.sleep(1.5); S('input keyevent 3'); time.sleep(3); sh('shell',f'am kill {PK}'); time.sleep(2); print('   gone:',not S(f'pidof {PK}').strip()); start(); time.sleep(3); P.open(20); P.until("!!document.querySelector('.band')",20); time.sleep(1.5); shot('put-away'); chk('comes back to where he was',J("[location.hash,document.getElementById('sheet').hidden]"),['#chicken-kabsa/i',False]); way=[]
+for _ in range(3): S('input keyevent 4'); time.sleep(1.8); way.append(J("location.hash") if 'MainActivity' in top() else 'out')
+chk('and back from there: the dish, the list, out',way,['#chicken-kabsa','#recipes','out']); start(); time.sleep(2); P.open(8); J("location.hash='#sauce-toum/s'"); time.sleep(1.5)
 # ---- in another app, unlocked: a banner
 wake(); J("(document.querySelector('.al [data-al=ok]')||{click(){}}).click()"); J("document.querySelector('#cook .clk').click()"); time.sleep(1); print('   third',J("(document.querySelector('.clk')||{}).innerText")); S('am start -a android.settings.SETTINGS'); t0=time.time()
 while time.time()-t0<215 and 'bell' not in re.findall(r'channel=(\w+)',notes()): time.sleep(1.5)
@@ -186,7 +188,7 @@ if 'com.android.chrome' in S('pm list packages com.android.chrome'):
     else: chk('Chrome can be driven',False,True)
 else: print('no Chrome on this phone')
 # ---- without a connection
-os.system('kill $(cat server.pid)'); S(f'am force-stop {PK}'); time.sleep(1); start(); P.open(20); chk('opens without a connection',P.until("!!document.querySelector('.band')",25),True); time.sleep(2); shot('offline')
+os.system('kill $(cat server.pid)'); S(f'am force-stop {PK}'); time.sleep(1); start(); P.open(20); J("location.hash='#recipes'"); chk('opens without a connection',P.until("!!document.querySelector('.band')",25),True); time.sleep(2); shot('offline')
 S(f'pm clear {PK}'); start(); time.sleep(6); shot('never-opened'); chk('never opened and no connection: it says so',' '.join(x[0] for x in ui()),lambda g:'إنترنت' in g)
 # ---- the app as he gets it: signed with its own key, and the page from the real site
 os.system('adb uninstall '+PK+' >/dev/null'); wake(); print('as he gets it:',sh('install','test/Release.apk',t=120).strip()); S(f'am start -W -n {PK}/.MainActivity'); time.sleep(30); shot('his-home'); ui(); time.sleep(3); chk('the real site opens',[x[0] for x in ui()],lambda g:any('الصوصات' in x for x in g)); 

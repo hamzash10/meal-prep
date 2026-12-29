@@ -1,0 +1,103 @@
+crw-rw-rw- 1 root kvm 10, 232 Dec 29 17:59 /dev/kvm
+openjdk version "25.0.5.1" 2026-11-17 LTS
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+t.avd
+t.ini
+== the phone, drawn by lavapipe
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+started after 24 s: Android 16
+=== run
+Performing Streamed Install
+Success
+WebView ['133.0.6943.137']
+ok    the page is there
+ok    it knows the app
+ok    kept for later
+  keeps //activated prepbook-core-3771846c875b:17,prepbook-img:50
+  letters Baloo Big800,Baloo Big800,Baloo Text400,Baloo Text500,Baloo Text500,Baloo Text600,Baloo Text600,Baloo Text700
+  size 412,842,2.625,842.2857055664062 state {"notes":false,"exact":true,"full":true}
+ok    a step with a clock
+ok    asks for the notifications
+   pressed Allow
+ok    may ring
+ok    the phone has the alarm
+   ['RTC_WAKEUP #8: Alarm{82a5a1b type 0 origWhen 1798567418353 whenElapsed 194119 io.github.hamzash10.mealprep}'] Next alarm clock information: 
+    user:0 pendingSend:false time:1798567418353 = 2026-12-29 18:03:38.353 = +47s794ms
+  
+  51 pending alarms:
+ok    the picture is kept
+   left 0:48
+يعدّ
+ok    it counts outside
+ok    the screen is off
+ok    the time is through: the screen lights up
+ok    its page over the lock
+ok    the bell
+   sound: 12-29 18:02:21:563 new player piid:175 uid/pid:10216/4315 package:io.github.hamzash10.mealprep type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null session:0
+12-29 18:03:38:589 player piid:191 new AudioAttributes:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+	AudioAt
+   lock: mShowingDream=false mDreamingLockscreen=false
+    isKeyguardShowing=false
+ok    counts again
+ok    quiet
+ok    the page knows of the two minutes
+ok    and they are not told twice
+ok    in front the page rings
+ok    and the phone does not
+   sound: 12-29 18:02:21:563 new player piid:175 uid/pid:10216/4315 package:io.github.hamzash10.mealprep type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null session:0
+12-29 18:03:38:589 player piid:191 new AudioAttributes:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+	AudioAt
+   again 2:59
+يعدّ
+   ACTIVE
+ok    rings out of a deep sleep, with the app gone
+ok    its page
+ok    opens at the step
+ok    without a bell
+   gone: True
+ok    comes back to where he was
+ok    and back from there: the dish, the list, out
+   third 3:00
+يعدّ
+ok    a banner over another app
+   pressed (283, 848)
+ok    answered there: quiet
+ok    the card is there
+ok    back leads to the list
+ok    and then out of the app
+   pressed SAVE
+ok    the file lies there
+   /sdcard/Download/Meal Prep 2026-12-29.txt {"app":"meal-prep","at":1798567999174,"data":{"prepbook.ar.v1":"{\"meals\":3,\"nums\":{\"sauce-toum\":{\"n\":3,\"at\":17
+   pressed Meal Prep 2026-12-29.txt [196, 1161, 497, 1212]
+ok    and is read again
+ok    what comes from the browser is shown first
+ok    and taken
+    تطبيق Android
+
+هنا يرنّ الجرس ما دام هذا التطبيق مفتوحًا أمامك. النسخة الأخرى ترنّ والشاشة مطفأة أيضًا، وبصوت المنبّه، وتريك ما بقي من الوقت على شاشة القفل. فيها كل ما هنا.
+
+نزّلها وثبّتها
+افتح الملف بعد أن ينزل. يسألك الهاتف مرة واحدة إن كنت تسمح بالتثبيت من Chrome. وإن منعه Auto Blocker في Samsung
+    topResumedActivity=ActivityRecord{193533563 u0 io.github.hamzash10.mealprep/.MainActivity t8}
+  ResumedActivity: ActivityRecord{193533563 u0 io.github.hamzash10.mealprep/.MainActivity t8}
+  not found: ('Continue', 'Open', 'OK')
+ok    Chrome opens the app
+ok    with what was there
+ok    opens without a connection
+ok    never opened and no connection: it says so
+as he gets it: Performing Streamed Install
+Success
+ok    the real site opens
+    الثومية
+    حضّره
+  not found: ('ابدأ الخطوات',)
+    None
+    ابدأ العدّ
+ok    its alarm is set
+ok    and rings with the screen off
+    تمام
+ok    quiet after that
+faults of the app: none
+good 42 faults 0
+ended with 0

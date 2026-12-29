@@ -53,6 +53,8 @@ public final class MainActivity extends Activity {
     static volatile boolean front;
 
     private String home = HOME;
+    /** Where he is in the page, #… as in its address. */
+    private String at = "";
     private WebView web;
     private View lost;
     private boolean ready, asked;
@@ -84,6 +86,8 @@ public final class MainActivity extends Activity {
         bell = new SoundPool.Builder().setMaxStreams(1).setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()).build();
         pips = bell.load(this, R.raw.bell, 1);
         setContentView(new FrameLayout(this));
+        // the phone may have put the app away while he was elsewhere, or begins it anew because its colours changed: back to where he was
+        if (b != null && System.currentTimeMillis() - b.getLong("when") < 6 * 3600000L) at = b.getString("at", "");
         page();
         take(getIntent());
     }
@@ -116,6 +120,9 @@ public final class MainActivity extends Activity {
             public void onPageStarted(WebView v, String url, android.graphics.Bitmap f) { ready = false; }
 
             @Override
+            public void doUpdateVisitedHistory(WebView v, String url, boolean again) { int i = url.indexOf('#'); at = i < 0 ? "" : url.substring(i); }
+
+            @Override
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) { if (r.isForMainFrame()) lost(true); }
 
             @Override
@@ -138,7 +145,14 @@ public final class MainActivity extends Activity {
             }
         });
         root().addView(web, new FrameLayout.LayoutParams(-1, -1));
-        web.loadUrl(home);
+        web.loadUrl(home + at);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle b) {
+        super.onSaveInstanceState(b);
+        b.putString("at", at);
+        b.putLong("when", System.currentTimeMillis());
     }
 
     private ViewGroup root() { return (ViewGroup) ((ViewGroup) findViewById(android.R.id.content)).getChildAt(0); }
@@ -194,7 +208,7 @@ public final class MainActivity extends Activity {
         g.setColor(getColor(R.color.gold));
         b.setBackground(g);
         b.setPadding(m, 0, m, 0);
-        b.setOnClickListener(v -> { lost(false); web.loadUrl(home); });
+        b.setOnClickListener(v -> { lost(false); web.loadUrl(home + at); });
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, m * 2);
         p.topMargin = m;
         l.addView(b, p);

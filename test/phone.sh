@@ -13,7 +13,7 @@ for G in lavapipe swiftshader_indirect guest; do
  nohup emulator -avd t -no-window -gpu $G -no-snapshot -wipe-data -no-audio -no-boot-anim -camera-back none -camera-front none -memory 4096 -cores 4 > emulator.txt 2>&1 &
  timeout 200 adb wait-for-device; for i in $(seq 1 90); do [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; pgrep -f "avd t" >/dev/null || break; sleep 4; done
  if [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != 1 ]; then echo "the phone does not start"; R=3; else
-  echo "started after $((i*4)) s: Android $(adb shell getprop ro.build.version.release)"; sleep 25; [ -f server.pid ] && kill $(cat server.pid) 2>/dev/null; serve
+  echo "started after $((i*4)) s: Android $(adb shell getprop ro.build.version.release)"; sleep 70; [ -f server.pid ] && kill $(cat server.pid) 2>/dev/null; serve
   for W in $WHAT; do echo "=== $W"; timeout 1900 python3 -u test/$W.py "$API"; R=$?; [ $R = 3 ] && break; done; timeout 40 adb logcat -d -t 6000 | grep -iE "mealprep|AndroidRuntime|chromium.*console" | tail -200 > out/logcat.txt
  fi
  [ $R = 3 ] || break

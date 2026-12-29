@@ -74,12 +74,14 @@ def wake():
 def answer(k):
     """the k-th button of the bell among the notifications. Its clock counts, so the phone never stands still long enough to be asked for its words: found by their colour"""
     import numpy as np
-    a=np.asarray(Image.open(io.BytesIO(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)).convert('RGB')).astype(int); m=(np.abs(a-np.array([122,85,40])).max(2)<46); m[:int(a.shape[0]*.12)]=False
+    a=np.asarray(Image.open(io.BytesIO(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)).convert('RGB')).astype(int); m=(np.abs(a-np.array([122,85,40])).max(2)<46)|(np.abs(a-np.array([87,94,112])).max(2)<9); m[:int(a.shape[0]*.12)]=False
     rows=np.flatnonzero(m.sum(1)>3); G=np.split(rows,np.flatnonzero(np.diff(rows)>24)+1) if len(rows) else []
-    for g in reversed(G):
-        if len(g)<8: continue
-        c=np.flatnonzero(m[g[0]:g[-1]+1].any(0)); C=np.split(c,np.flatnonzero(np.diff(c)>90)+1)
-        if len(C)==2: x,y=int((C[k][0]+C[k][-1])//2),int((g[0]+g[-1])//2); S(f'input tap {x} {y}'); return (x,y)
+    for big in (True,False):   # filled buttons (from Android 12 on), or words in the colour of the app
+        for g in reversed(G):
+            if len(g)<(60 if big else 8): continue
+            c=np.flatnonzero(m[g[len(g)//2]] if big else m[g[0]:g[-1]+1].any(0)); C=[x for x in np.split(c,np.flatnonzero(np.diff(c)>(14 if big else 90))+1) if len(x)>4]
+            if big and len(C)>1: C=[C[0],C[-1]]
+            if len(C)==2 and (not big or C[1][-1]-C[0][0]>260): x,y=int((C[k][0]+C[k][-1])//2),int((g[0]+g[-1])//2); S(f'input tap {x} {y}'); return (x,y)
     return None
 def start(*x): S(f'am start -W -n {PK}/.MainActivity --es home {HOME} '+' '.join(x))
 def notes():
@@ -148,10 +150,10 @@ for _ in range(9):
     S('input keyevent 4'); time.sleep(.8)
     if 'MainActivity' not in top(): break
 time.sleep(1); chk('and then out of the app',top(),lambda g:'MainActivity' not in g)
-start(); time.sleep(2); P.open(8); J("location.hash='#guide'"); time.sleep(1); J("document.querySelector('#g-copy .gh').click()"); J("setTimeout(()=>document.querySelector('[data-bk=save]').click(),60);1"); time.sleep(4); shot('save'); print('   pressed',press('SAVE','Save')); time.sleep(3); shot('saved'); f=S("find /sdcard/ -name 'Meal Prep*.txt' 2>/dev/null").strip(); chk('the file lies there',f,lambda g:'.txt' in g); print('  ',f,S(f"head -c 120 '{f.splitlines()[0]}'") if f else ''); P.open(8)
+start(); time.sleep(2); P.open(8); J("location.hash='#guide'"); time.sleep(1); J("document.querySelector('#g-copy .gh').click()"); J("setTimeout(()=>document.querySelector('[data-bk=save]').click(),60);1"); time.sleep(4); shot('save'); print('   pressed',press('SAVE','Save')); time.sleep(3); shot('saved'); time.sleep(5); shot('saved-later'); f=S("find /sdcard/ -name 'Meal Prep*.txt' 2>/dev/null").strip(); chk('the file lies there',f,lambda g:'.txt' in g); print('  ',f,S(f"head -c 120 '{f.splitlines()[0]}'") if f else ''); P.open(8)
 J("setTimeout(()=>document.querySelector('[data-bk=load]').click(),60);1"); time.sleep(4); shot('load'); 
 for a,b,c,d in ui():
-    if 'Meal Prep 2' in a:
+    if a.startswith('Meal Prep 2'):
         S(f'input tap {(d[0]+d[2])//2} {(d[1]+d[3])//2}'); time.sleep(3); print('   pressed',a,d)
         if 'documentsui' in top(): S(f'input tap {(d[0]+d[2])//2} {d[1]-190}'); time.sleep(3); print('   and its picture')
         break
@@ -185,8 +187,8 @@ else: print('no Chrome on this phone')
 os.system('kill $(cat server.pid)'); S(f'am force-stop {PK}'); time.sleep(1); start(); P.open(20); chk('opens without a connection',P.until("!!document.querySelector('.band')",25),True); time.sleep(2); shot('offline')
 S(f'pm clear {PK}'); start(); time.sleep(6); shot('never-opened'); chk('never opened and no connection: it says so',' '.join(x[0] for x in ui()),lambda g:'إنترنت' in g)
 # ---- the app as he gets it: signed with its own key, and the page from the real site
-os.system('adb uninstall '+PK+' >/dev/null'); wake(); print('as he gets it:',sh('install','test/Release.apk',t=120).strip()); S(f'am start -W -n {PK}/.MainActivity'); time.sleep(30); shot('his-home'); chk('the real site opens',[x[0] for x in ui()],lambda g:any('الصوصات' in x for x in g)); 
-press('الصوصات'); time.sleep(2); print('   ',press('الثوم','ثومية')); time.sleep(2); shot('his-sauce'); print('   ',press('حضّرها','كمّل')); time.sleep(2); print('   ',press('ابدأ الخطوات')); time.sleep(1.5)
+os.system('adb uninstall '+PK+' >/dev/null'); wake(); print('as he gets it:',sh('install','test/Release.apk',t=120).strip()); S(f'am start -W -n {PK}/.MainActivity'); time.sleep(30); shot('his-home'); ui(); time.sleep(3); chk('the real site opens',[x[0] for x in ui()],lambda g:any('الصوصات' in x for x in g)); 
+press('الصوصات'); time.sleep(2); print('   ',press('الثوم','ثومية')); time.sleep(2); shot('his-sauce'); print('   ',press('حضّر','كمّل')); time.sleep(2); print('   ',press('ابدأ الخطوات')); time.sleep(1.5)
 for _ in range(5):
     if any('ابدأ العدّ' in x[0] for x in ui()): break
     press('التالي',t=4); time.sleep(1)

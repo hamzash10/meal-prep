@@ -232,11 +232,16 @@ public final class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         front = true;
+        Clocks.outside(this, false);
         Clocks.quiet(this, null);   // he has come: the page shows what is through
     }
 
     @Override
     protected void onPause() { front = false; super.onPause(); }
+
+    /** He leaves: a busy phone may take seconds until onStop. */
+    @Override
+    protected void onUserLeaveHint() { super.onUserLeaveHint(); Clocks.outside(this, true); }
 
     @Override
     protected void onStop() {

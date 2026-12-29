@@ -2390,12 +2390,13 @@ textarea:focus-visible{outline-offset:0}
   function moveOver() { location.href = 'intent://import#Intent;scheme=mealprep;package=io.github.hamzash10.mealprep;S.data=' + encodeURIComponent(bkMake()) + ';S.browser_fallback_url=' + encodeURIComponent(location.href.split(/[?#]/)[0] + '?app=no#guide') + ';end'; }
   function renderBell() {
     var el = $('g-bell'), s = {}, droid = /Android/.test(navigator.userAgent); el.hidden = !APP && !droid; if (el.hidden) return;
-    if (APP) { try { s = JSON.parse(APP.state()); } catch (e) {} }
+    var now = APP ? APP.state() : 'web'; if (el._now === now) return; el._now = now;
+    if (APP) { try { s = JSON.parse(now); } catch (e) {} }
     el.querySelector('h2').textContent = APP ? 'الجرس' : 'تطبيق Android';
     el.querySelector('.gc').innerHTML = APP ? '<p>يرنّ الهاتف بصوت المنبّه حين يخلص وقت شيء، ولو كانت شاشته مطفأة أو كنت في تطبيق آخر. وما بقي من الوقت تراه بين الإشعارات وعلى شاشة القفل.</p>' +
         (s.notes === false ? '<p><b>الإشعارات مقفلة الآن</b>، فلا يرنّ إلا والتطبيق مفتوح.</p>' : s.full === false ? '<p><b>الإشعار بملء الشاشة مقفل الآن</b>، فيرنّ ولا تضيء الشاشة.</p>' : '') + '<div class="bk"><button type="button" class="soft" data-ap="set">إعدادات الإشعارات</button></div>' :
       '<p>هنا يرنّ الجرس ما دام هذا التطبيق مفتوحًا أمامك. النسخة الأخرى ترنّ والشاشة مطفأة أيضًا، وبصوت المنبّه، وتريك ما بقي من الوقت على شاشة القفل. فيها كل ما هنا.</p>' +
-      '<ol><li><b>نزّلها وثبّتها</b>افتح الملف بعد أن ينزل. يسألك الهاتف مرة واحدة إن كنت تسمح بالتثبيت من Chrome.</li><li><b>انقل ما عندك</b>ارجع إلى هنا واضغط «انقل»، فتفتح تلك النسخة ومعها تقييماتك وملاحظاتك ودقائقك.</li><li><b>احذف هذه</b>من الشاشة الرئيسية، فيبقى عندك تطبيق واحد.</li></ol>' +
+      '<ol><li><b>نزّلها وثبّتها</b>افتح الملف بعد أن ينزل. يسألك الهاتف مرة واحدة إن كنت تسمح بالتثبيت من Chrome. وإن منعه Auto Blocker في Samsung، فأطفئه من الإعدادات، تحت Security and privacy، حتى تثبّتها، ثم أعده.</li><li><b>انقل ما عندك</b>ارجع إلى هنا واضغط «انقل»، فتفتح تلك النسخة ومعها تقييماتك وملاحظاتك ودقائقك.</li><li><b>احذف هذه</b>من الشاشة الرئيسية، فيبقى عندك تطبيق واحد.</li></ol>' +
       '<div class="bk"><a class="go" href="app/MealPrep.apk" download="MealPrep.apk"><span>نزّلها</span></a><button type="button" class="soft" data-ap="move">انقل ما عندي</button></div>';
   }
 
@@ -2805,7 +2806,13 @@ textarea:focus-visible{outline-offset:0}
     if (Math.abs(x) < 70 || Math.abs(x) < 2 * Math.abs(y)) return;
     if (x > 0 && CK.i < steps.length) goStep(CK.i + 1); else if (x < 0 && CK.i) goStep(CK.i - 1);
   }, { passive: true });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) flushNote(); else { asked = 0; if (au && au.state !== 'running') sound(); startBeat(); if (APP) renderBell(); } });
+  // Android forgets what was painted while he was away, and then paints only what changes. The colour of the page, a hair different and back again,
+  // has all of it painted.
+  function anew() {
+    var st = document.body.style, c = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g); if (!c || c.length > 3) return;
+    c[2] = +c[2] + (c[2] < 255 ? 1 : -1); st.backgroundColor = 'rgb(' + c.join() + ')'; requestAnimationFrame(function () { requestAnimationFrame(function () { st.backgroundColor = ''; }); });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) flushNote(); else { asked = 0; if (au && au.state !== 'running') sound(); startBeat(); if (APP) { renderBell(); anew(); setTimeout(anew, 400); setTimeout(anew, 1400); } } });
   window.addEventListener('pagehide', flushNote);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && (layer || openId)) { if (layer) closeLayer(); else if (inKit()) leave(); else back(); }

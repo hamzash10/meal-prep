@@ -13,13 +13,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [36, 35]
+        api: [36, 35, 34]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with: { ref: gh-pages, path: web }
       - run: cp -r test/web/. web/
-      - run: bash test/phone.sh ${{ matrix.api }} ${{ contains(github.event.head_commit.message, '[paint]') && 'paint' || 'run' }} || true
+      - run: bash test/phone.sh ${{ matrix.api }} "${{ contains(github.event.head_commit.message, '[paint]') && 'paint' || '' }} ${{ contains(github.event.head_commit.message, '[phone]') && 'run' || '' }}" || true
       - name: what it saw
         if: always()
         run: |

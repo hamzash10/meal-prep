@@ -183,6 +183,9 @@ img{display:block}
 .stow .link{min-height:0;padding:0 8px;font-size:15.5px;line-height:inherit}
 .act{position:sticky;z-index:8;bottom:0;display:flex;gap:10px;margin-top:auto;padding:10px 16px calc(18px + var(--safe));background:var(--g)}
 .act .go{flex:1;min-height:66px;font-size:32px}
+#p-ings .act [data-shop]{flex:0 0 auto;min-width:41%;padding:0 12px;font-size:min(19px,4.6vw);white-space:nowrap}
+#p-ings .act [data-shop] svg{margin-inline-end:4px;vertical-align:-5px}
+#p-ings .act .go{padding:0 8px}
 .act .go.lng{flex:1.3;font-size:min(23px,5.5vw);padding:0 10px;white-space:nowrap}
 .act .soft{flex:.86;min-height:66px;padding:0 12px;border-radius:33px;font:800 27px/1 var(--rk);color:var(--d)}
 .more{padding:6px 20px 16px}
@@ -273,7 +276,7 @@ textarea:focus-visible{outline-offset:0}
 .row input:checked~.ds::after{opacity:.93;transform:none}
 .row input:focus-visible~.ds{outline:3px solid var(--d);outline-offset:5px}
 .row.done .nm,.row.done .ams,.row.done .am,.row.done .bowls{opacity:.5}
-.hidechk #s-ings .row.done,.hidechk .aisle.alldone{display:none}
+.hidechk #s-ings .row.done,.hidechk #v-list .row.done,.hidechk .aisle.alldone{display:none}
 
 /* ---------- lists */
 .ph{display:flex;align-items:center;gap:10px;min-height:104px;padding:26px 20px 10px 16px}
@@ -298,6 +301,21 @@ textarea:focus-visible{outline-offset:0}
 .sg .nm small{font-size:13px;line-height:17px}
 .sg .am{max-width:none;font-size:14px;line-height:20px;text-align:center}
 .sg .am b{font-size:18px}
+@media (max-width:389px){.nav a{min-width:44px}.nav a[aria-current]{padding:0 12px;gap:6px}}
+@media (max-width:345px){.nav a[aria-current] span{display:none}}
+/* the common list */
+.vd{position:relative;display:grid;grid-template-columns:74px minmax(0,1fr) auto 38px;align-items:center;gap:4px 10px;padding:8px 10px 8px 6px;padding-right:18px;background:var(--g);color:var(--ink)}
+.vd img{display:block;width:92px;height:auto;margin:-6px -10px -8px 0}.vd.so img{width:72px;margin:-4px 0 -6px}
+.vd h3{overflow:hidden;font:800 22px/1.2 var(--rk);color:var(--d);text-overflow:ellipsis}
+.vd small{display:block;font-size:14.5px;line-height:19px}
+.vn{display:flex;align-items:center;gap:2px}.vn .rb{width:42px;height:42px}.vn b{min-width:34px;font:800 25px/1 var(--rk);color:var(--d);text-align:center}
+.vd .x,#v-list .x{width:38px;height:38px;background:none}
+@media (max-width:389px){.vd{grid-template-columns:62px minmax(0,1fr) auto 30px;gap:4px 8px;padding-right:12px}.vd img{width:78px}.vd.so img{width:62px}.vd h3{font-size:19px}.vn .rb{width:36px;height:36px}.vn b{min-width:26px;font-size:21px}.vd .x{width:32px}}
+#v-list .li .row>.x{position:absolute;left:-6px;top:18px}
+.vx{display:flex;align-items:center;gap:10px;padding:16px 20px 4px}
+.vx input{flex:1;min-width:0;height:54px;padding:0 20px;border:0;border-radius:28px;background:var(--w);font-size:17px}
+.vx .rb{width:54px;height:54px;background:var(--d);color:#fff}
+#view-shop .tools{padding-bottom:120px}
 .tools{padding:14px 20px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
 .tools .swt{flex:1 1 100%}
 .ckdone{padding:36px 20px 20px;font:800 32px/1.4 var(--rk);color:var(--d);text-align:center}
@@ -721,6 +739,15 @@ textarea:focus-visible{outline-offset:0}
   <section class="shelf" id="sgrid"></section>
 </main>
 
+<main id="view-shop" class="c-sage" hidden>
+  <header class="top"><h1>المشتريات</h1><button type="button" class="rb" id="v-send" aria-label="أرسل القائمة"></button></header>
+  <div id="v-dishes"></div>
+  <div class="ckl" id="v-list"></div>
+  <p class="ckdone" hidden>اشتريت كل شيء</p>
+  <form class="vx" id="v-form" hidden><input id="v-x" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="غرض آخر، مثلًا: حليب" aria-label="غرض آخر"><button class="rb" aria-label="أضفه"></button></form>
+  <div class="tools" id="v-tools" hidden><label class="swt"><input type="checkbox" data-hidechk="1"><span>أخفِ ما علّمت عليه</span></label><button type="button" class="link" id="v-copy">انسخ القائمة</button><button type="button" class="link" data-vclear="1">أفرغ القائمة</button></div>
+</main>
+
 <main id="view-mine" class="c-plum" hidden>
   <header class="top"><h1>وصفاتي</h1></header>
   <div id="mine-ask"></div>
@@ -735,7 +762,7 @@ textarea:focus-visible{outline-offset:0}
     <div class="gc" hidden>
       <ol>
         <li><b>اختر عدد العلب</b>في صفحة الوصفة، فتُحسب كل الكميات له. لكل وصفة ولكل صوص عدده، فتغيير واحد لا يغيّر غيره. تحت العدد تجد كم يأخذ الطبخ لهذا العدد، وعند كل جزء أي مكان أسرع.</li>
-        <li><b>اشترِ</b>المكوّنات مرتّبة حسب أقسام المحل، ومعها مكوّنات الصوص إن اخترته. اضغط صحن المكوّن لتعلّم عليه، أو أرسل القائمة لمن يشتري.</li>
+        <li><b>اشترِ</b>المكوّنات مرتّبة حسب أقسام المحل، ومعها مكوّنات الصوص إن اخترته. اضغط صحن المكوّن لتعلّم عليه، أو أرسل القائمة لمن يشتري. لأكثر من وصفة اضغط «إلى المشتريات» في كل واحدة، فتُجمع كمياتها في قائمة واحدة.</li>
         <li><b>حضّر</b>كل التقطيع وخلط البهارات في صفحة واحدة، قبل أن تشعل النار.</li>
         <li><b>اطبخ</b>خطوة في كل شاشة. اضغط صحن الساعة ليبدأ العدّ وأكمل، فما تنتظره يبقى أعلى الشاشة وينبّهك حين يخلص. وما لا يتّسع دفعة واحدة تعدّه الساعة دفعةً دفعة.</li>
         <li><b>أكثر من شيء معًا</b>زر + في أعلى الخطوات يضيف صوصًا أو وصفة أخرى. تنتقل بينها من أعلى الشاشة، وكل واحدة تبقى عند خطوتها.</li>
@@ -906,6 +933,7 @@ textarea:focus-visible{outline-offset:0}
 <nav class="nav" aria-label="الأقسام">
   <a href="#recipes" id="nav-recipes" aria-current="page" aria-label="الوصفات"><svg class="ic" viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M19 3v12h-5c-.023-3.681.184-7.406 5-12m0 12v6h-1v-3M8 4v17M5 4v3a3 3 0 1 0 6 0V4"/></svg><span>الوصفات</span></a>
   <a href="#sauces" id="nav-sauces" aria-label="الصوصات"><svg class="ic" viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M10.300 2.800h3.400M10.800 2.800v3.400L8.600 9.300c-.7 1-1.100 1.900-1.100 3.100v6.300c0 1.400.9 2.300 2.300 2.300h4.400c1.400 0 2.300-.9 2.300-2.300v-6.300c0-1.200-.4-2.100-1.100-3.100l-2.200-3.100V2.800"/><path d="M7.500 13.500h9"/></svg><span>الصوصات</span></a>
+  <a href="#shop" id="nav-shop" aria-label="المشتريات"><svg class="ic" viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M5.500 8.500h13l1 10a2 2 0 0 1-2 2.200H6.500a2 2 0 0 1-2-2.200z"/><path d="M8.700 11V7a3.300 3.300 0 0 1 6.600 0v4"/></svg><span>المشتريات</span><i id="nav-shop-n" hidden></i></a>
   <a href="#mine" id="nav-mine" aria-label="وصفاتي"><svg class="ic" viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M12 20.300S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.900a4.600 4.600 0 0 1 8.500 2.400c0 6.200-8.500 11-8.500 11z"/></svg><span>وصفاتي</span><i id="nav-mine-n" hidden></i></a>
   <a href="#guide" id="nav-guide" aria-label="الدليل"><svg class="ic" viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M12 6.200C9.800 4.600 6.600 4.200 3.500 4.800v13.400c3.100-.6 6.300-.2 8.500 1.400 2.200-1.600 5.400-2 8.500-1.400V4.800C17.400 4.200 14.200 4.600 12 6.200z"/><path d="M12 6.200v13.400"/></svg><span>الدليل</span></a>
 </nav>
@@ -1552,7 +1580,7 @@ textarea:focus-visible{outline-offset:0}
   var UNITS = ['g', 'ml', 'tsp', 'pc', 'can'];
   // zest and slices come off a fruit that is on the list anyway: said there instead of in a line of their own
   var PEEL = [[/^قشر ليمون أخضر/, 'lime', 'مع قشرها'], [/^قشر ليمون/, 'lemon', 'مع قشرها'], [/^قشر برتقال/, 'orange', 'مع قشرها'], [/^شرائح ليمون/, 'lemon', 'ومعها ليمونة للشرائح']];
-  function needList(c) {
+  function needList(c, skip) {   // skip: sauces that are counted elsewhere
     var map = {}, order = [], n = c.n, wet = amountsOf(c).wet;
     function add(it, q, sauce) {
       var key = it[0], a = aisleOf(key) || (wet && !sauce ? SPICES : null), u = it[2] === 'tbsp' || it[2] === 'pinch' ? 'tsp' : it[2]; if (!a) return;
@@ -1562,7 +1590,10 @@ textarea:focus-visible{outline-offset:0}
       if (sauce) { if (e.so.indexOf(sauce) < 0) e.so.push(sauce); } else { e.own = 1; if (it[3] && !c.prep.length && e.notes.indexOf(it[3]) < 0) e.notes.push(it[3]); }
     }
     c.e.groups.forEach(function (g) { g[1].forEach(function (it) { add(it, it[1] * n + (it[5] || 0)); }); });
-    if (!c.sauce) selSauces(c.o).forEach(function (id) { var s = bySauce[id]; s.items.forEach(function (it) { add(it, it[1] * sq(s) * sauceN(id, c.o.id), lines(sl(s)[0]).join(' ')); }); });
+    if (!c.sauce) selSauces(c.o).forEach(function (id) { var s = bySauce[id]; if (skip) { if (skip[id]) return; if ((S.nums[SK + id] || {}).n) skip[id] = 1; } s.items.forEach(function (it) { add(it, it[1] * sq(s) * sauceN(id, c.o.id), lines(sl(s)[0]).join(' ')); }); });
+    return inOrder(order, map);
+  }
+  function inOrder(order, map) {
     PEEL.forEach(function (p) { order = order.filter(function (e) { if (!p[0].test(e.key) || !map[p[1]]) return true; map[p[1]].peel = p[2]; return false; }); });
     var A = AISLES.concat([SPICES]); order.forEach(function (e, i) { e.i = i; });
     return order.sort(function (a, b) { return A.indexOf(a.a) - A.indexOf(b.a) || a.i - b.i; });
@@ -1586,19 +1617,20 @@ textarea:focus-visible{outline-offset:0}
   'feta mozzarella cottage cheddar_light parmesan'.split(' ').forEach(function (k) { LABEL[k] = 'بعض الأجبان يُصنع بمنفحة حيوانية. ابحث عن علامة حلال أو علامة نباتي.'; });
   'harissa sriracha hot_sauce'.split(' ').forEach(function (k) { LABEL[k] = 'لا مشكلة فيها غالبًا. ابحث عن علامة حلال.'; });
   function needRow(e, i, h) {
-    var many = partsTxt(e.u).many, nm = ingName(e.key, many), par = /^(.+?) \((.+)\)$/.exec(nm), note = [], id = 'k' + i, ck = h + '|' + e.key, us = UNITS.filter(function (u) { return e.u[u] > 0; }), inp = '<input type="checkbox" id="' + id + '" data-ick="' + esc(ck) + '"' + (IC[ck] ? ' checked' : '') + '>';
+    var many = partsTxt(e.u).many, nm = ingName(e.key, many), par = /^(.+?) \((.+)\)$/.exec(nm), note = [], id = (h === 'shop' ? 'v' : 'k') + i, ck = h + '|' + e.key, us = UNITS.filter(function (u) { return e.u[u] > 0; }), inp = '<input type="checkbox" id="' + id + '" data-ick="' + esc(ck) + '"' + (IC[ck] ? ' checked' : '') + '>';
     if (e.a === SPICES) {
       var am0 = us.length ? amount(e.u[us[0]], us[0], 1) : {}, p = us.length ? parts(am0.t) : ['', 'حسب الذوق'];
       return '<label class="row" for="' + id + '">' + inp + dish(e.key) + '<span class="nm">' + esc(nameOf(e.key)) + (/اختياري/.test(e.key) ? '<small>اختياري</small>' : '') + '</span><span class="am">' + (p[0] ? '<b><bdi>' + p[0] + '</bdi></b> ' : '') + p[1].replace(/ملعقة |ملاعق /, '') + (am0.ml ? ' (' + am0.ml + ' مل)' : '') + '</span></label>';
     }
     if (par) { nm = par[1]; if (!/^نيئ|^نيء/.test(par[2])) note.push(par[2]); }
     note = note.concat(e.notes); if (citrusNote(e)) note.push(citrusNote(e)); if (e.peel) note.push(e.peel);
-    if (e.so.length) note.push((e.own ? 'المجموع مع ' : 'من مكوّنات ') + e.so.join(' و'));
+    if (e.so.length) note.push((e.own ? 'المجموع مع ' : 'من مكوّنات ') + e.so.join(' و')); if (e.had) note.push('عندك منها ' + e.had);
     var am = us.length ? us.map(function (u) { return amHtml(amount(e.u[u], u, 1), u); }).join('') : '<span class="am">حسب الذوق</span>';
     return '<li class="row"><label for="' + id + '">' + inp + dish(e.key) + '<span class="nm">' + esc(nm) + (note.length ? '<small>' + esc(note.join('، ')) + '</small>' : '') + '</span><span class="ams">' + am + '</span></label>' + (LABEL[e.key] ? '<button type="button" class="link lb" data-lab="1" aria-expanded="false">ماذا أقرأ على الملصق؟</button><p class="lbt" hidden>' + LABEL[e.key] + '</p>' : '') + '</li>';
   }
-  function needHtml(c) {
-    var list = needList(c), k = 0, h = here();
+  function needHtml(c) { return rowsHtml(needList(c), here()); }
+  function rowsHtml(list, h) {
+    var k = 0;
     return AISLES.concat([SPICES]).map(function (a) {
       var its = list.filter(function (e) { return e.a === a; }); if (!its.length) return '';
       return '<section class="aisle c-' + AC[a] + '"><h3>' + a + '</h3>' + (a === SPICES ? '<div class="sg">' : '<ul class="li">') + its.map(function (e) { return needRow(e, k++, h); }).join('') + (a === SPICES ? '</div>' : '</ul>') + '</section>';
@@ -1607,9 +1639,9 @@ textarea:focus-visible{outline-offset:0}
   // the sauces chosen with the dish, each with its number where that is another one
   function withSauces(c) { return c.sauce ? [] : selSauces(c.o).map(function (id) { var n = sauceN(id, c.o.id); return lines(sl(bySauce[id])[0]).join(' ') + (n !== c.n ? ' ' + forBoxes(n, 1) : ''); }); }
   // the list as a message: what is not ticked yet, section by section
-  function listText(c) {
-    var h = here(), all = needList(c), left_ = all.filter(function (e) { return !IC[h + '|' + e.key]; }), L = left_.length ? left_ : all, so = withSauces(c);
-    var out = ['*' + c.name + '*، ' + boxNom(c.n, c.sauce) + (so.length ? '، مع ' + so.join(' و') : '')];
+  function listText(c) { var so = withSauces(c); return listMsg(['*' + c.name + '*، ' + boxNom(c.n, c.sauce) + (so.length ? '، مع ' + so.join(' و') : '')], needList(c), here()); }
+  function listMsg(out, all, h) {
+    var left_ = all.filter(function (e) { return !IC[h + '|' + e.key]; }), L = left_.length ? left_ : all;
     AISLES.concat([SPICES]).forEach(function (a) {
       var its = L.filter(function (e) { return e.a === a; }); if (!its.length) return; out.push('', a + ':');
       its.forEach(function (e) { var p = partsTxt(e.u), cn = citrusNote(e); out.push('- ' + (p.t ? p.t + ' ' : '') + ingName(e.key, p.many) + (cn ? ' (' + cn + ')' : '') + (e.peel ? '، ' + e.peel : '')); });
@@ -1621,6 +1653,49 @@ textarea:focus-visible{outline-offset:0}
     if (navigator.share) { navigator.share(d).catch(function (e) { if (!e || e.name !== 'AbortError') copyTxt(d.url || d.text, okCopy || 'نُسخت القائمة'); }); return; }   // closed by the reader: nothing; refused: copied instead
     if (d.url) { copyTxt(d.url, okCopy); return; }
     window.open('https://wa.me/?text=' + encodeURIComponent(d.text), '_blank', 'noopener');
+  }
+
+  // ---------- one list for several dishes. Kept of it: what is on it (h), what he wrote in himself (x), and how much of a thing there was when he
+  // ticked it (q), so that the tick goes when more of it is needed. Each dish has the number, the goal and the sauces of its own page: a change
+  // there is a change here
+  var SHK = 'prepbook.ar.shop.v1', SH = (function () { var x = store(SHK) || {}; return { h: (x.h || []).filter(isKey), x: x.x || [], q: x.q || {} }; })();
+  function shSave() { store(SHK, SH); shMark(); }
+  function shMark() { var n = SH.h.length; $('nav-shop-n').textContent = n; $('nav-shop-n').hidden = !n; }
+  function shHas(h) { return SH.h.indexOf(h) >= 0 || isSauceKey(h) && SH.h.some(function (d) { return byId[d] && selSauces(byId[d]).indexOf(h.slice(SK.length)) >= 0; }); }
+  function shAdd(h) { if (shHas(h)) { home('shop'); return; } pin(h); SH.h.push(h); shSave(); renderScaled(); toast('أُضيفت إلى المشتريات', 'افتحها', shOpen); }
+  function shOpen() { home('shop'); }
+  function shDrop(h) { SH.h = SH.h.filter(function (x) { return x !== h; }); if (!SH.h.length && !SH.x.length) shWipe(); shSave(); if (S.view === 'shop') renderShop(); }
+  function shSnap() { var a = JSON.stringify(SH), b = JSON.stringify(IC); return function () { SH = JSON.parse(a); IC = JSON.parse(b); icSave(); shSave(); renderShop(); }; }   // the way back from a slip
+  function shWipe() { SH.q = {}; icClear('shop'); }
+  function shList() {
+    var map = {}, order = [], skip = {}, inDish = {};
+    SH.h.forEach(function (h) { if (byId[h]) selSauces(byId[h]).forEach(function (id) { inDish[id] = 1; }); });
+    SH.h.forEach(function (h) {
+      if (isSauceKey(h) && inDish[h.slice(SK.length)]) return;
+      needList(cOf(h), skip).forEach(function (e) {
+        var x = map[e.key]; if (!x) { x = map[e.key] = { key: e.key, a: e.a, u: {}, so: [], own: 1, notes: [] }; order.push(x); }
+        Object.keys(e.u).forEach(function (u) { x.u[u] = (x.u[u] || 0) + e.u[u]; }); if (e.taste) x.taste = 1; if (e.peel) x.peel = e.peel;
+        e.notes.forEach(function (t) { if (x.notes.indexOf(t) < 0) x.notes.push(t); });
+      });
+    });
+    order = inOrder(order, map);
+    order.forEach(function (e) {   // ticked, and now it takes more
+      var q = SH.q[e.key], ck = 'shop|' + e.key; if (!q) return; if (Object.keys(e.u).some(function (u) { return e.u[u] > (q[u] || 0) * 1.01; })) { if (IC[ck]) { delete IC[ck]; icSave(); } e.had = partsTxt(q).t; } });
+    return order;
+  }
+  function shTick(key, on) { delete SH.q[key]; var e = shList().filter(function (x) { return x.key === key; })[0]; if (on && e) SH.q[key] = e.u; store(SHK, SH); }
+  function renderShop() {
+    var any = SH.h.length || SH.x.length, el = $('v-dishes'), y = window.scrollY;
+    el.innerHTML = SH.h.map(function (h) {
+      var e = entry(h), c = cOf(h), so = withSauces(c);
+      return '<div class="vd c-' + e.c + (e.sauce ? ' so' : '') + '"><a href="#' + h + '" aria-label="' + esc(e.name) + '"><img src="' + e.img + '" alt=""></a><div><h3>' + esc(e.name) + '</h3><small>' + (so.length ? 'مع ' + esc(so.join(' و')) : e.sauce ? 'صوص، ' + boxWord(c.n, 1) : boxWord(c.n)) + '</small></div><div class="vn">' + rb((e.sauce ? 'حصة' : 'علبة') + ' أكثر', 'plus', 'data-vn="1" data-h="' + h + '"') + '<b>' + c.n + '</b>' + rb((e.sauce ? 'حصة' : 'علبة') + ' أقل', 'minus', 'data-vn="-1" data-h="' + h + '"') + '</div>' + rb('أزل ' + esc(e.name) + ' من القائمة', 'close', 'data-vdrop="' + h + '"', 'x') + '</div>';
+    }).join('') + (any ? '' : '<div class="none"><b>القائمة فارغة</b>افتح مكوّنات أي وصفة أو صوص واضغط «إلى المشتريات». كميات كل الوصفات تُجمع هنا في قائمة واحدة.<a class="go" href="#recipes"><span>الوصفات</span></a></div>');
+    $('v-list').innerHTML = rowsHtml(shList(), 'shop') + (SH.x.length ? '<section class="aisle c-plum"><h3>أغراض أخرى</h3><ul class="li">' + SH.x.map(function (x, i) { return '<li class="row"><label for="vx' + i + '"><input type="checkbox" id="vx' + i + '" data-ick="shop|+' + esc(x) + '"' + (IC['shop|+' + x] ? ' checked' : '') + '>' + plate(mot('box')) + '<span class="nm">' + esc(x) + '</span></label>' + rb('احذف ' + esc(x), 'close', 'data-vx="' + i + '"', 'x') + '</li>'; }).join('') + '</ul></section>' : '');
+    $('v-send').hidden = $('v-form').hidden = $('v-tools').hidden = !any; syncDone($('v-list')); shMark(); window.scrollTo(0, y);
+  }
+  function shText() {
+    var L = shList(), x = SH.x.filter(function (t) { return !IC['shop|+' + t]; });
+    return listMsg(['*المشتريات*' + (SH.h.length ? '، ' + SH.h.map(function (h) { return entry(h).name + ' ' + forBoxes(nOf(h), isSauceKey(h)); }).join(' و') : '')], L, 'shop') + (x.length ? '\n\nأغراض أخرى:\n' + x.map(function (t) { return '- ' + t; }).join('\n') : '');
   }
 
   // ---------- one recipe or sauce over the page it was opened from: its page, what it needs, getting it ready, then step by step
@@ -1702,10 +1777,10 @@ textarea:focus-visible{outline-offset:0}
     L.forEach(function (x) { var m = x[0].exec(s); if (m && m.index < at) { at = m.index; v = x[1](m); } });
     return v >= 20 && v <= 4 * 3600 ? v : 0;
   }
-  function cur() {   // what is open, with the numbers for the chosen count of boxes
-    if (openKind === 'recipe') { var r = byId[openId], e = eff(r); return { o: r, n: nOf(r.id), e: e, r: r, prep: r.prep || [], main: r.steps, L: rl(r), img: pic(r.id), name: r.name }; }
-    if (openKind === 'sauce') { var s = bySauce[openId]; return { o: s, n: nOf(SK + s.id), e: sauceE(s), r: { id: SK + s.id, foodi: { mode: 'none' } }, prep: s.prep || [], main: s.steps, L: sl(s), img: spic(s), name: s.name, sauce: 1 }; }
-    return null;
+  function cur() { return openKind ? cOf(here()) : null; }
+  function cOf(h) {   // a dish or a sauce with the numbers for the chosen count of boxes
+    var r = byId[h], s, e; if (r) { e = eff(r); return { o: r, n: nOf(h), e: e, r: r, prep: r.prep || [], main: r.steps, L: rl(r), img: pic(h), name: r.name }; }
+    s = bySauce[h.slice(SK.length)]; return { o: s, n: nOf(h), e: sauceE(s), r: { id: h, foodi: { mode: 'none' } }, prep: s.prep || [], main: s.steps, L: sl(s), img: spic(s), name: s.name, sauce: 1 };
   }
   // the steps as they are read out: the words with the amounts in them, the spices of a mix, the ingredients in play, the time to wait
   // "cover it, lowest heat, 12 minutes" and "off the heat, leave it covered": what is in the pot is the grain that went in last
@@ -1868,7 +1943,7 @@ textarea:focus-visible{outline-offset:0}
   }
   function headHtml(t, more, bare) { return '<div class="ph"><div><h2>' + t + '</h2><span class="s-for"></span></div>' + (more || '') + (bare ? '' : rb('رجوع', 'back', 'data-back="1"')) + '</div>'; }
   function needPane() {
-    return '<div class="pane" id="p-ings" hidden>' + headHtml('المكوّنات', rb('أرسل القائمة', 'share', 'id="s-send"')) + '<p class="mynote" hidden></p><div class="ckl" id="s-ings"></div><p class="ckdone" hidden>كل شيء جاهز</p><div class="tools"><label class="swt"><input type="checkbox" data-hidechk="1"' + (S.hideChk ? ' checked' : '') + '><span>أخفِ ما علّمت عليه</span></label><button type="button" class="link" id="s-copy">انسخ القائمة</button><button type="button" class="link" data-ckclr="1" hidden>امسح العلامات</button></div><div class="act"><button type="button" class="go" data-start="1"><span class="s-start"></span></button></div></div>';
+    return '<div class="pane" id="p-ings" hidden>' + headHtml('المكوّنات', rb('أرسل القائمة', 'share', 'id="s-send"')) + '<p class="mynote" hidden></p><div class="ckl" id="s-ings"></div><p class="ckdone" hidden>كل شيء جاهز</p><div class="tools"><label class="swt"><input type="checkbox" data-hidechk="1"' + (S.hideChk ? ' checked' : '') + '><span>أخفِ ما علّمت عليه</span></label><button type="button" class="link" id="s-copy">انسخ القائمة</button><button type="button" class="link" data-ckclr="1" hidden>امسح العلامات</button></div><div class="act"><button type="button" class="soft" data-shop="1"></button><button type="button" class="go" data-start="1"><span class="s-start"></span></button></div></div>';
   }
   function prepPane() { return '<div class="pane" id="p-prep" hidden>' + headHtml('التحضير', '', 1) + '<p class="mynote" hidden></p><ul class="pr ckl" id="s-prep"></ul><div class="act"><button type="button" class="go" data-tocook="1"><span id="s-tocook"></span></button></div></div>'; }
   function captions(mix, z) { return mix.map(function (x) { var p = parts(x.a.t); return '<div>' + dish(x.k, z) + '<span>' + esc(nameOf(x.k)) + '</span><p>' + (p[0] ? '<b><bdi>' + p[0] + '</bdi></b> ' : '') + p[1].replace(/ملعقة |ملاعق /, '') + '</p></div>'; }).join(''); }
@@ -1902,7 +1977,7 @@ textarea:focus-visible{outline-offset:0}
     each('.s-for', function (x) { x.textContent = forBoxes(n, c.sauce) + (x.closest('#p-prep') ? c.sauce ? '' : '، نحو ' + durTxt(five(c.o.tp, n)) : so.length ? '، مع ' + so.join(' و') : ''); });
     each('.s-start', function (x) { x.textContent = startTxt(c); x.parentNode.classList.toggle('lng', x.textContent.length > 10); });
     if (pane === 'i' || pane === 'p') { var nt = ((RT[here()] || {}).n || '').trim(); each('.mynote', function (x) { x.hidden = !nt; x.innerHTML = '<b>ملاحظتك</b>' + esc(nt); }); }
-    if (pane === 'i') { $('s-ings').innerHTML = needHtml(c); syncDone($('s-ings')); return; }
+    if (pane === 'i') { el = $('p-ings').querySelector('[data-shop]'); el.innerHTML = shHas(here()) ? ico('check', 22) + 'في المشتريات' : 'إلى المشتريات'; $('s-ings').innerHTML = needHtml(c); syncDone($('s-ings')); return; }
     if (pane === 'p') { $('s-prep').innerHTML = prepHtml(c); syncDone($('s-prep')); $('s-tocook').textContent = CK && CK.i ? CK.i >= idsOf(here()).length ? 'ارجع إليها' : 'كمّل من الخطوة ' + (CK.i + 1) : 'ابدأ الطبخ'; paintTimers(); return; }
     if ((el = $('s-n'))) { if (document.activeElement !== el) el.value = n; el.style.width = Math.max(.8, String(n).length * .56 + .24) + 'em'; }
     $('s-u').textContent = boxWord(n, c.sauce); $('s-stow').innerHTML = c.sauce ? 'يصمد في الثلاجة حتى ' + stow(c.o, n).last : timeHtml(c.o, n);
@@ -2326,7 +2401,7 @@ textarea:focus-visible{outline-offset:0}
   function finish() {
     var h = here(), k = CKS[h], run = 0, L, took = k && k.t0 ? (Date.now() - k.t0) / 6e4 : 0, T = byId[h] ? timeOf(byId[h])[0] : 0;
     if (T && took > T * .4 && took < T * 2.5) { (OWN[h] = OWN[h] || {}).d = [Math.round(took), nOf(h), today()]; store(OWNK, OWN); }
-    if (k) { Object.keys(k.t).forEach(function (j) { if (k.t[j].end && left(k.t[j]) > 0 && stands(h, j)) run = 1; else delete k.t[j]; }); if (run) k.fin = 1; else delete CKS[h]; } keep(); icClear(h); W.log[h] = today(); wSave(); delete S.nums[h]; persist(); renderMine();
+    if (k) { Object.keys(k.t).forEach(function (j) { if (k.t[j].end && left(k.t[j]) > 0 && stands(h, j)) run = 1; else delete k.t[j]; }); if (run) k.fin = 1; else delete CKS[h]; } keep(); icClear(h); W.log[h] = today(); wSave(); delete S.nums[h]; persist(); renderMine(); if (SH.h.indexOf(h) >= 0) shDrop(h);
     L = made().filter(function (x) { return !CKS[x].fin; }); if (!L.length) { ses(); home('mine'); return; }
     var w = waits().filter(function (x) { return L.indexOf(x.k) >= 0; })[0]; toDish(w ? w.k : L[0]);
   }
@@ -2430,11 +2505,11 @@ textarea:focus-visible{outline-offset:0}
   // /p (getting it ready) and /s (step by step). The state of an entry says how deep it lies (sheet). The kitchen, /p and /s of whatever is being
   // made, is one entry only (kit: how deep it lies; out: where the way out of it leads), so going from one dish to another leaves no trail, and
   // the back button leads out of the kitchen and not through it.
-  var VIEWS = { recipes: 1, sauces: 1, mine: 1, guide: 1 }, OLD = { tried: 'mine' }, booted = false, routed = '';
+  var VIEWS = { recipes: 1, sauces: 1, shop: 1, mine: 1, guide: 1 }, OLD = { tried: 'mine' }, booted = false, routed = '';
   function showView(v) {
     var changed = S.view !== v; S.view = v;
     Object.keys(VIEWS).forEach(function (k) { $('view-' + k).hidden = k !== v; var a = $('nav-' + k); if (k === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (v === 'mine') renderMine();
+    if (v === 'mine') renderMine(); if (v === 'shop') { if (toast.f === shOpen) $('toast').hidden = true; renderShop(); }
     pageColour(colourOf($('view-' + v))); return changed;
   }
   function route() {
@@ -2521,6 +2596,11 @@ textarea:focus-visible{outline-offset:0}
     else if (d.other) closeLayer(function () { home(d.other); });
     else if (d.tact) { t.parentNode.hidden = true; if (toast.f) toast.f(); }
     else if (d.fin) finish();
+    else if (d.shop) shAdd(here());
+    else if (d.vn) { setNum(d.h, nOf(d.h) + (+d.vn)); renderShop(); var vb = document.querySelector('[data-vn="' + d.vn + '"][data-h="' + d.h + '"]'); if (vb) vb.focus({ preventScroll: true }); }
+    else if (d.vdrop) { var vw = shSnap(); shDrop(d.vdrop); toast('أُزيلت من القائمة', 'تراجع', vw); }
+    else if (d.vx) { SH.x.splice(+d.vx, 1); shSave(); renderShop(); }
+    else if (d.vclear) { var v0 = shSnap(); SH = { h: [], x: [], q: {} }; shWipe(); shSave(); renderShop(); window.scrollTo(0, 0); toast('أُفرغت القائمة', 'تراجع', v0); }
     else if (d.ckclr) clearChecks(t);
     else if (d.lab) { var x = t.nextElementSibling; x.hidden = !x.hidden; t.setAttribute('aria-expanded', String(!x.hidden)); }
     else if (d.mstep) setNum(here(), nOf(here()) + (+d.mstep));
@@ -2529,6 +2609,8 @@ textarea:focus-visible{outline-offset:0}
     else if (d.way) setWay(+d.way, d.to === '1');
     else if (t.id === 's-share') { var sr = byId[openId], m = mOf(sr); shareTxt({ title: sr.name, text: sr.name + '، ' + m[0] + ' ' + kcalWord(m[0]) + ' و' + m[1] + ' غ بروتين', url: location.href.split('#')[0] + '#' + sr.id }, 'نُسخ رابط الوصفة'); }
     else if (t.id === 's-send') shareTxt({ text: listText(cur()) }, '');
+    else if (t.id === 'v-send') shareTxt({ text: shText() }, '');
+    else if (t.id === 'v-copy') copyTxt(shText().replace(/\*/g, ''), 'نُسخت القائمة');
     else if (t.id === 's-copy') copyTxt(listText(cur()).replace(/\*/g, ''), 'نُسخت القائمة');
     else if (d.ssel) { var y = W.sel[openId] = W.sel[openId] || {}; if (y[d.ssel]) delete y[d.ssel]; else y[d.ssel] = 1; wSave(); renderScaled(); }
     else if (d.again) { pickAt++; renderGrid(); }
@@ -2560,12 +2642,14 @@ textarea:focus-visible{outline-offset:0}
     else if (t.id === 'q') { S.q = t.value.trim(); S.qw = words(S.q); renderGrid(); }
   });
   document.addEventListener('error', function (e) { var t = e.target, p = t && t.tagName === 'IMG' && t.parentNode; if (p && p.classList.contains('ds')) p.removeChild(t); }, true);
+  $('v-form').addEventListener('submit', function (e) { e.preventDefault(); var i = $('v-x'), t = i.value.trim(); if (!t) return; if (SH.x.indexOf(t) < 0) SH.x.push(t); i.value = ''; shSave(); renderShop(); i.focus(); });
+  $('v-send').innerHTML = ico('share'); $('v-form').querySelector('.rb').innerHTML = ico('plus');
   document.addEventListener('focusout', function (e) { if (e.target && e.target.id === 's-note') flushNote(); });
   document.addEventListener('change', function (e) {
     if (e.target.id === 'bk-file') { if (e.target.files[0]) bkRead(e.target.files[0]); return; }
     var t = e.target, r = byId[openId]; if (!t || !t.dataset) return;
     if (t.dataset.sw && r) { var x = W.sw[r.id] = cleanSw(r, optsOf(r).sw); if (t.checked) x[t.dataset.sw] = 1; else delete x[t.dataset.sw]; wSave(); reopt(function (o) { o.sw = x; }); renderScaled(); }
-    else if (t.dataset.ick) { if (t.checked) IC[t.dataset.ick] = Date.now(); else delete IC[t.dataset.ick]; icSave(); syncDone(t.closest('.ckl')); }
+    else if (t.dataset.ick) { if (t.checked) IC[t.dataset.ick] = Date.now(); else delete IC[t.dataset.ick]; icSave(); if (/^shop\|[^+]/.test(t.dataset.ick)) shTick(t.dataset.ick.slice(5), t.checked); syncDone(t.closest('.ckl')); }
     else if (t.dataset.ptk) {
       var pk = t.dataset.ptk, was = idsOf(here(), CK), at = was[CK.i], c0 = cur(), now;
       if (t.checked) CK.pt[pk] = pk === 'h' ? heatOf(c0.o, c0.e) + 1 : 1; else delete CK.pt[pk];
@@ -2601,7 +2685,7 @@ textarea:focus-visible{outline-offset:0}
   var raf = 0; window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; stick(); }); }, { passive: true });
 
   if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function (p) { if (!p) return navigator.storage.persist(); }).catch(function () {});   // the phone does not clear it away when it runs out of room
-  function boot() { renderGuide(); bkPaint(); bkAfter(); renderControls(); renderGrid(); renderSauces(); renderMine(); route(); rtInit(); applyHide(); startBeat(); resume(); }
+  function boot() { renderGuide(); shMark(); bkPaint(); bkAfter(); renderControls(); renderGrid(); renderSauces(); renderMine(); route(); rtInit(); applyHide(); startBeat(); resume(); }
   (function () { var old = Date.now() - 864e6; Object.keys(S.nums).forEach(function (h) { if (!isKey(h) || (S.nums[h].at || 0) < old && !CKS[h]) delete S.nums[h]; }); })();
   boot();
   // sizes are measured with the real letters; if they arrive after the first drawing, draw again

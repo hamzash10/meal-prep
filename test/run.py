@@ -72,7 +72,9 @@ def off():
 print(sh('install','-r','test/MealPrep.apk',t=120).strip()); sh('reverse','tcp:8080','tcp:8080'); S('settings put system screen_off_timeout 600000'); S('settings put secure show_ime_with_hard_keyboard 1'); S('input keyevent 82'); S('wm dismiss-keyguard')
 print('WebView',re.findall(r'versionName=(\S+)',S('dumpsys package com.google.android.webview | grep versionName'))[:1])
 # ---- the first opening
-start(); chk('the page is there',P.open() and P.until("!!document.querySelector('.band')",60),True); time.sleep(4); shot('home'); chk('it knows the app',J("[MealPrepApp.version(),document.getElementById('g-bell').hidden,document.querySelector('#g-bell h2').textContent]"),[1,False,'الجرس'])
+start(); there=P.open() and P.until("!!document.querySelector('.band')",60); chk('the page is there',there,True)
+if not there: shot('nothing'); print(S('logcat -d | grep -iE "mealprep|AndroidRuntime" | tail -60')); sys.exit(1)
+time.sleep(4); shot('home'); chk('it knows the app',J("[MealPrepApp.version(),document.getElementById('g-bell').hidden,document.querySelector('#g-bell h2').textContent]"),[1,False,'الجرس'])
 chk('kept for later',P.until("navigator.serviceWorker.ready.then(()=>true)",40),True); print('  letters',J("[...document.fonts].filter(f=>f.status=='loaded').map(f=>f.family+f.weight).join()"))
 print('  size',J("[innerWidth,innerHeight,devicePixelRatio,visualViewport.height].join()"),'state',J("MealPrepApp.state()"))
 # ---- a clock of one minute
@@ -84,7 +86,7 @@ shot('step'); chk('a step with a clock',J("(document.querySelector('.clk')||{}).
 J("document.querySelector('#cook .clk').click()"); time.sleep(2.5); shot('first-clock')
 if API>=33:
     chk('asks for the notifications',S('dumpsys window | grep -E "mCurrentFocus" | head -2'),lambda g:'ermission' in g); press('Allow'); time.sleep(1.5)
-chk('may ring',json.loads(J("MealPrepApp.state()") or '{}'),{'notes':True,'exact':True,'full':True}); chk('the phone has the alarm',alarms(),lambda g:len(g)==1); print('  ',alarms()[:4],S('dumpsys alarm | grep -A3 -i "next alarm clock" | head -4').strip()); chk('the picture is kept',S(f'run-as {PK} ls files'),lambda g:'pic-' in g)
+chk('may ring',J("JSON.parse(MealPrepApp.state())"),{'notes':True,'exact':True,'full':True}); chk('the phone has the alarm',alarms(),lambda g:len(g)==1); print('  ',alarms()[:4],S('dumpsys alarm | grep -A3 -i "next alarm clock" | head -4').strip()); chk('the picture is kept',S(f'run-as {PK} ls files'),lambda g:'pic-' in g)
 left=J("(document.querySelector('.clk')||{}).innerText"); print('   left',left)
 # ---- he leaves the app: the time stands among the notifications, then the screen goes off
 S('input keyevent 3'); time.sleep(2); S('cmd statusbar expand-notifications'); time.sleep(2.5); shot('outside'); chk('it counts outside',notes(),lambda g:'channel=wait' in g or 'wait' in g); S('cmd statusbar collapse'); time.sleep(1); off(); chk('the screen is off',awake(),False)

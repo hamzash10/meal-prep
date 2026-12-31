@@ -4,15 +4,12 @@
 // and an unchanged one never is. In the installed app the page asks for all of them once ('warm').
 // Every file is checked against the hash it should have before it is kept, so a copy that is still
 // stale somewhere on the way (a cache, the CDN right after a change) is never stored as the new one.
-const VERSION = '3256e07011a2';
+const VERSION = '1f847b73780d';
 const CORE = {
-"index.html": "c6dafd9a52",
+"index.html": "5e8b368f7b",
 "data.js": "3cf557f992",
 "credits.js": "a3e484977d",
-"manifest.webmanifest": "082b1d5dd3",
-"icons/logo-32.png": "67e4becd32",
-"icons/logo2-192.png": "4439314508",
-"icons/logo2-mask-192.png": "f02c09163f",
+"manifest.webmanifest": "7f2836233d",
 "fonts/fonts.css": "45644c44f7",
 "fonts/rubik-hebrew-460.woff2": "f29693ee14",
 "fonts/baloo-bhaijaan-2-arabic-500-normal.woff2": "0d5a498481",
@@ -22,7 +19,12 @@ const CORE = {
 "fonts/baloo-bhaijaan-2-latin-500-normal.woff2": "bcefb0dc11",
 "fonts/baloo-bhaijaan-2-latin-600-normal.woff2": "62afec805c",
 "fonts/baloo-bhaijaan-2-latin-700-normal.woff2": "7a1cc893d3",
-"fonts/baloo-bhaijaan-2-latin-800-normal.woff2": "db67ceedbb"
+"fonts/baloo-bhaijaan-2-latin-800-normal.woff2": "db67ceedbb",
+"kitchen.css": "7239a5f1a2",
+"icons/tomato-32.png": "f1dbff7862",
+"icons/tomato-180.png": "db5b093728",
+"icons/tomato-192.png": "342516496d",
+"icons/tomato-512.png": "63f0ad1a8c"
 };
 const IMGS = {
 "cut/arayes-beef-pita.webp": "70b205a097",
@@ -448,10 +450,14 @@ self.addEventListener('fetch', e => {
 });
 
 let warming = null;
+async function missingImages() {
+  const cache = await caches.open(IMG_CACHE);
+  const saved = new Set((await cache.keys()).map(r => r.url));
+  return Object.keys(IMGS).filter(p => !saved.has(imgKey(p)));
+}
 function warm() {
   if (!warming) warming = (async () => {
-    const c = await caches.open(IMG_CACHE), todo = [];
-    for (const p of Object.keys(IMGS)) if (!(await c.match(imgKey(p)))) todo.push(p);
+    const todo = await missingImages();
     let i = 0;
     const worker = async () => { while (i < todo.length) { const p = todo[i++]; try { await picture(p); } catch (err) {} } };
     await Promise.all([worker(), worker(), worker()]);
@@ -459,4 +465,13 @@ function warm() {
   return warming;
 }
 
-self.addEventListener('message', e => { if (e.data === 'warm') e.waitUntil(warm()); });
+self.addEventListener('message', e => {
+  if (e.data === 'warm') e.waitUntil(warm());
+  if (e.data === 'cache-info' && e.ports[0]) {
+    e.waitUntil((async () => {
+      const busy = !!warming, total = Object.keys(IMGS).length;
+      const saved = total - (await missingImages()).length;
+      e.ports[0].postMessage({saved, total, busy});
+    })());
+  }
+});
